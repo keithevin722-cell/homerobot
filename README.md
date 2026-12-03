@@ -3,13 +3,13 @@
 An original, fully autonomous, 3D-printed robot that climbs and vacuums home stairs.
 
 ## Concept
-- **Climbing:** four retractable lead-screw legs (~210 mm stroke) lift the body, drive it onto the next step, then retract.
-- **Cleaning:** 12V blower vacuum, height-adjustable combo brush roll, printed dust bin. Works on carpet and hard floors.
-- **Arms:** two telescoping side arms with crevice nozzle + edge brush for corners and wall gaps.
-- **Reflex brain:** ESP32 — motors, legs, cliff/edge sensors, safety stops.
-- **Thinking brain:** Jetson Orin Nano + depth camera — stair detection, dirt spotting, pet/person avoidance, voice commands, docking.
-- **Software:** ROS 2 on the Jetson; firmware on the ESP32.
-- **Printer:** Creality CR-6 SE (PETG chassis, TPU grip pads).
+**Skitter** — an original crab-inspired home robot (see `docs/character.md`).
+- **Wheel-legs:** four 2-DOF legs with a motorized wheel on each foot. Drives on floors, walks up stairs.
+- **Arm:** one 4-DOF arm with a telescoping stage and vacuum through the arm.
+- **Tool changer:** swaps crevice, brush, floor head, edge brush, turbo head, stored in a belly carousel.
+- **Reflex brain:** ESP32 — servos, wheels, cliff sensors, safety interlocks.
+- **Thinking brain:** Jetson Orin Nano + depth camera — vision, planning, voice, tool selection.
+- **Printer:** Creality CR-6 SE (PETG body, TPU tires).
 
 ## Layout
 | Folder | Contents |

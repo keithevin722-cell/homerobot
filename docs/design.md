@@ -4,34 +4,41 @@
 - Rise (height): ___ mm
 - Run (depth): ___ mm
 - Width: ___ mm
-- Surface: carpet / hardwood / other: ___
+- Surface: carpet / hardwood / tile / other: ___
 
-## Climb cycle
-1. Approach riser (forward ToF detects it).
-2. Extend all legs above step height.
-3. Drive forward until front half is over the step.
-4. Retract front legs; front rests on step.
-5. Drive forward; retract rear legs.
-6. Clean the tread edge to edge; repeat.
-Descent is the reverse, gated by corner cliff sensors.
+## Wheel-legs
+- 4 legs, 2 DOF each (hip + knee) on ~35 kg·cm serial-bus servos.
+- Motorized wheel on each foot (small geared hub motor), lockable to act as a foot.
+- **Floors:** legs crouch low, drives on 4 wheels (fast, efficient, fits under furniture).
+- **Stairs:** walks up/down, front legs step first then rear; wheels lock while stepping and roll to reposition on the tread.
+- Crouch height targets furniture clearance; stand height clears one step.
+
+## Arm (one)
+- 4 DOF (shoulder yaw, shoulder pitch, elbow, wrist) + one telescoping stage for reach under furniture.
+- Vacuum hose routed through the arm to the tool tip.
+- Folds flat along the top of the shell when not in use.
+- Arm MUST be folded before any stepping (firmware interlock).
+
+## Tool changer
+- Bayonet twist-lock with magnets for alignment; pogo pins for powered tools.
+- Tools: crevice nozzle, dusting brush, wide floor head, spinning edge brush, pet-hair turbo head.
+
+## Belly storage
+- Rotating carousel under the shell holds the tools plus the dust bin.
+- Carousel turns to present a tool at a belly hatch; arm reaches down, twists to lock/unlock.
+- Camera + ID tag on each tool confirms the right one is attached.
 
 ## All-surface cleaning
-- Works on carpet, hardwood, tile, laminate.
-- Brush roll height set by servo: lowered for carpet, raised for hard floors.
-- Combo roller: bristles for carpet, rubber flaps for hard floors.
-- Surface detection: camera classification + brush motor current (carpet drags more).
+- Carpet, hardwood, tile, laminate.
+- Surface detection: camera + suction/brush motor current.
 - Suction modes: high on carpet, eco on hard floors.
-- Treads: TPU base with silicone grip pads (grip on wood, no carpet snagging).
+- Tool choice per surface (e.g. turbo head on carpet, floor head on wood).
 
-## Retractable arms
-- Two side arms (left/right), telescoping 2–3 stages, ~150 mm reach.
-- Drive: N20 gear motor + printed rack per arm; wrist servo to angle the tool.
-- Tool head: crevice nozzle + small spinning edge brush, fed by flexible hose from the main vacuum.
-- Targets: riser/tread corners, wall gaps, under balusters/railing.
-- Camera finds the corners; arms sweep the edge after the main pass.
-- Arms MUST be fully retracted before any leg movement (firmware interlock).
+## Electronics
+- Reflex brain: ESP32 — servos, wheels, cliff sensors, interlocks.
+- Thinking brain: Jetson Orin Nano + depth camera — vision, planning, voice, tool selection.
+- Battery: 4S Li-ion.
 
 ## Targets
-- Total mass < 2.7 kg (incl. Jetson, camera, arms)
-- Leg stroke ~210 mm
-- 30–60 s per step
+- Total mass ~3–3.5 kg
+- Step time 30–60 s; floor speed ~0.3 m/s
