@@ -6,6 +6,18 @@
 - Width: ___ mm
 - Surface: carpet / hardwood / tile / other: ___
 
+## Scope: whole home
+Skitter cleans every floor in the house, not just the stairs: all rooms, hallways, under furniture, and the stairs between floors.
+
+## Navigation & mapping
+- 2D lidar (in the copper top puck) + depth camera + IMU + wheel odometry.
+- ROS 2 `slam_toolbox` builds a map of each floor; `Nav2` plans routes room to room.
+- Multi-floor: separate map per floor, stairs are the link between them.
+- Room labels, no-go zones (pet bowls, cords), and cleaning schedules set from a phone app.
+- Coverage planning: drives in tidy lanes, then edges and corners with the arm.
+- Obstacles: legs let it step over thresholds, rug edges, and cords instead of getting stuck.
+- Crouches to drive under couches/beds; arm reaches further when it can't fit.
+
 ## Wheel-legs
 - 4 legs, 2 DOF each (hip + knee) on ~35 kg·cm serial-bus servos.
 - Motorized wheel on each foot (small geared hub motor), lockable to act as a foot.

@@ -1,9 +1,10 @@
 # homerobot
 
-An original, fully autonomous, 3D-printed robot that climbs and vacuums home stairs.
+An original, fully autonomous, 3D-printed robot that vacuums, washes, and scrubs every floor in the home — including the stairs.
 
 ## Concept
 **Skitter** — an original crab-inspired home robot (see `docs/character.md`).
+- **Whole-home navigation:** lidar + depth camera SLAM (ROS 2), multi-floor maps, room-by-room cleaning.
 - **Wheel-legs:** four 2-DOF legs with a motorized wheel on each foot. Drives on floors, walks up stairs.
 - **Arm:** one 4-DOF arm with a telescoping stage and vacuum through the arm.
 - **Wash & scrub:** clean + dirty water tanks, spray through the arm, scrub tools, wet pickup.
