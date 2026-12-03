@@ -6,6 +6,7 @@ An original, fully autonomous, 3D-printed robot that climbs and vacuums home sta
 **Skitter** — an original crab-inspired home robot (see `docs/character.md`).
 - **Wheel-legs:** four 2-DOF legs with a motorized wheel on each foot. Drives on floors, walks up stairs.
 - **Arm:** one 4-DOF arm with a telescoping stage and vacuum through the arm.
+- **Wash & scrub:** clean + dirty water tanks, spray through the arm, scrub tools, wet pickup.
 - **Tool changer:** swaps crevice, brush, floor head, edge brush, turbo head, stored in a belly carousel.
 - **Reflex brain:** ESP32 — servos, wheels, cliff sensors, safety interlocks.
 - **Thinking brain:** Jetson Orin Nano + depth camera — vision, planning, voice, tool selection.

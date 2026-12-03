@@ -23,8 +23,19 @@
 - Bayonet twist-lock with magnets for alignment; pogo pins for powered tools.
 - Tools: crevice nozzle, dusting brush, wide floor head, spinning edge brush, pet-hair turbo head.
 
+## Wash & scrub (wet cleaning)
+- Clean-water tank (~250 ml) with a small 12V diaphragm pump; spray line runs up the arm to the tool tip.
+- Wet tools: spinning scrub brush, microfiber scrub pad, carpet spot-extraction head.
+- Dirty water is sucked back up the arm into a separate recovery tank.
+- Water separator before the vacuum fan so the motor never ingests water.
+- Hard floors: spray -> scrub -> suck up. Carpet: spot-clean only (light spray + extraction), never soak.
+- Stairs: spray small amounts per tread and recover immediately so nothing drips onto the next step.
+- Optional cleaning solution in the clean tank (low-foam).
+- Waterproofing: sealed electronics bay, conformal-coated boards, drip edges on the shell, tanks in the lowest part of the belly.
+
 ## Belly storage
-- Rotating carousel under the shell holds the tools plus the dust bin.
+- Rotating carousel under the shell holds the dry + wet tools.
+- Fixed in the belly: dust bin, clean-water tank, recovery tank.
 - Carousel turns to present a tool at a belly hatch; arm reaches down, twists to lock/unlock.
 - Camera + ID tag on each tool confirms the right one is attached.
 
@@ -39,6 +50,9 @@
 - Thinking brain: Jetson Orin Nano + depth camera — vision, planning, voice, tool selection.
 - Battery: 4S Li-ion.
 
+## Future: base station
+- Charges, refills clean water, empties recovery tank and dust bin, dries scrub pads.
+
 ## Targets
-- Total mass ~3–3.5 kg
+- Total mass ~3.5–4 kg with full water tank
 - Step time 30–60 s; floor speed ~0.3 m/s
