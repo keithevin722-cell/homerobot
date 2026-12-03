@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Skitter control</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a shipped home-robot app — friendly, confident, a little cheeky like Skitter.
+   IDEA: the robot's own shell — graphite body, copper trim, one amber eye.
+   PICTURE: Skitter's live eye + a floor-plan map with its cleaning path.
+   COLOUR and TYPE: graphite, copper, amber; Sora titles, Inter body.
+   LAYOUT: status hero on top, map + controls, then tools, tanks, schedule, log. */
+:root{color-scheme:light dark;
+--bg:light-dark(#f4f1ec,#16181b);--card:light-dark(#ffffff,#202328);--ink:light-dark(#1d2025,#eceae6);
+--mute:light-dark(#6b6c6f,#9a9da3);--line:light-dark(#e3ded6,#2f3339);
+--shell:#2f343a;--shell2:#1c1f23;--cu:#c8794a;--cu2:light-dark(#a8613a,#e09a6c);--amber:#ffb347;--water:#4fb3d9;--ok:light-dark(#2f8a5b,#5cc48e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:Sora,Inter,sans-serif;margin:0;line-height:1.05;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,48px)}h2{font-size:20px;margin-bottom:12px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(4vw,16px)}
+.hero{background:var(--shell);color:#eceae6;padding:28px 0 32px;border-bottom:4px solid var(--cu)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;align-items:center}
+.sub{color:#b9b6b0;margin:8px 0 18px}
+.stats{display:flex;flex-wrap:wrap;gap:10px}
+.stat{background:var(--shell2);border-radius:12px;padding:10px 14px;min-width:110px}
+.stat b{display:block;font:700 22px Sora,sans-serif;color:#fff;white-space:nowrap}.stat span{font-size:13px;color:#a9a6a0}
+.eyebox{position:relative;aspect-ratio:16/10;max-height:280px;width:100%}
+.eyebox svg{width:100%;height:100%}
+#lid,#low{transition:transform .5s ease}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+button{font:600 15px Inter,sans-serif;min-height:44px;padding:0 18px;border-radius:22px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+button:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.hero button{background:#3d434a;color:#fff;border-color:#4a5058}
+.hero button.go{background:var(--cu);border-color:var(--cu)}
+button.on{background:var(--cu);color:#fff;border-color:var(--cu)}
+main .wrap{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:20px;padding-top:22px;padding-bottom:40px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.seg{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.seg button{min-height:38px;padding:0 14px;font-size:14px}
+.map{width:100%;height:auto;display:block}
+.room{cursor:pointer;transition:fill .2s}
+.room:hover{opacity:.85}
+.note{font-size:13px;color:var(--mute);margin:10px 0 0}
+.meter{margin:10px 0}.meter .lab{display:flex;justify-content:space-between;font-size:14px}
+.bar{height:10px;background:var(--line);border-radius:5px;overflow:hidden;margin-top:4px}.bar i{display:block;height:100%;border-radius:5px;transition:width .6s}
+.tools{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px}
+.tool{border:1px solid var(--line);border-radius:12px;padding:10px;text-align:center;font-size:13px;cursor:pointer;background:var(--card);color:var(--ink);min-height:84px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}
+.tool.on{border-color:var(--cu);box-shadow:inset 0 0 0 2px var(--cu)}
+.tool i{width:26px;height:26px;border-radius:50%;display:block}
+.sched li,.log li{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:10px;padding:8px 0;border-top:1px solid var(--line);font-size:15px}
+.sched ul,.log ul{list-style:none;margin:0;padding:0}
+.sched time,.log time{font:600 15px Sora,sans-serif;white-space:nowrap}
+.log{max-height:300px;overflow:auto}
+.side{display:grid;gap:20px;align-content:start}
+input[type=range]{width:100%;accent-color:var(--cu);height:32px}
+.pill{font-size:12px;padding:2px 10px;border-radius:10px;background:var(--line);white-space:nowrap}
+.sample{font-size:13px;color:var(--mute);text-align:center;padding:0 0 28px}
+@media(max-width:820px){.hero .wrap,main .wrap{grid-template-columns:minmax(0,1fr)}.eyebox{max-height:200px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<header class="hero"><div class="wrap">
+  <div>
+    <h1>Skitter</h1>
+    <p class="sub" id="say">Docked and charged. Point me at some dirt.</p>
+    <div class="stats">
+      <div class="stat"><b id="sBat">100%</b><span>Battery</span></div>
+      <div class="stat"><b id="sState">Docked</b><span>Status</span></div>
+      <div class="stat"><b id="sWhere">Hallway</b><span>Location</span></div>
+      <div class="stat"><b id="sArea">0 m²</b><span>Cleaned today</span></div>
+    </div>
+    <div class="btns">
+      <button class="go" id="bStart">Clean whole home</button>
+      <button id="bPause">Pause</button>
+      <button id="bDock">Send to dock</button>
+    </div>
+  </div>
+  <div class="eyebox" aria-label="Skitter's eye shows its mood">
+    <svg viewBox="0 0 320 200" role="img"><title>Skitter's eye</title>
+      <path d="M20 190 Q20 30 160 30 Q300 30 300 190 Z" fill="#3a3f45"/>
+      <path d="M50 70 Q160 10 270 70" fill="none" stroke="#c8794a" stroke-width="5" stroke-linecap="round"/>
+      <path d="M44 110 Q70 70 120 52" fill="none" stroke="#fff" stroke-width="5" opacity=".12" stroke-linecap="round"/>
+      <rect x="62" y="88" width="196" height="76" rx="38" fill="#0f1216"/>
+      <clipPath id="ec"><rect x="82" y="104" width="156" height="44" rx="22"/></clipPath>
+      <g clip-path="url(#ec)">
+        <rect x="82" y="104" width="156" height="44" rx="22" fill="#ffb347" id="iris"/>
+        <circle id="pup" cx="190" cy="120" r="8" fill="#ffe2b0"/>
+        <rect id="lid" x="76" y="70" width="168" height="34" fill="#0f1216"/>
+        <ellipse id="low" cx="160" cy="166" rx="90" ry="14" fill="#0f1216"/>
+      </g>
+      <rect x="20" y="182" width="280" height="12" rx="6" fill="#1c1f23"/>
+    </svg>
+  </div>
+</div></header>
+
+<main><div class="wrap">
+  <div style="display:grid;gap:20px;align-content:start">
+    <section class="card">
+      <div class="row" style="justify-content:space-between;margin-bottom:8px"><h2 style="margin:0">Home map</h2><span class="pill" id="selPill">Tap a room to clean it</span></div>
+      <div class="seg" id="floors"></div>
+      <svg class="map" id="map" viewBox="0 0 600 360" role="img" aria-label="Floor plan"></svg>
+      <div class="row" style="margin-top:12px">
+        <button id="bRoom" disabled>Clean selected room</button>
+        <button id="bNoGo">Mark as no-go</button>
+      </div>
+      <p class="note">Copper path = today's route. Hatched = no-go zone. The stairs link the two floors.</p>
+    </section>
+
+    <section class="card">
+      <h2>Cleaning mode</h2>
+      <div class="seg" id="modes"></div>
+      <div class="meter"><div class="lab"><span>Suction</span><span id="suctV">Auto</span></div>
+        <input type="range" id="suct" min="0" max="3" step="1" value="1" aria-label="Suction power"></div>
+      <div class="meter"><div class="lab"><span>Water flow</span><span id="flowV">Low</span></div>
+        <input type="range" id="flow" min="0" max="2" step="1" value="0" aria-label="Water flow"></div>
+      <h2 style="margin-top:16px">Tools in the belly</h2>
+      <div class="tools" id="tools"></div>
+      <p class="note">Skitter picks tools automatically by surface. Tap one to force it.</p>
+    </section>
+  </div>
+
+  <div class="side">
+    <section class="card">
+      <h2>Tanks and bin</h2>
+      <div id="meters"></div>
+    </section>
+    <section class="card sched">
+      <h2>Schedule</h2>
+      <ul id="sched"></ul>
+      <div class="row" style="margin-top:10px"><button id="bAddS">Add weekday 10:00</button></div>
+    </section>
+    <section class="card log">
+      <h2>Activity</h2>
+      <ul id="log"></ul>
+    </section>
+  </div>
+</div></main>
+<p class="sample">Sample data and a simulated robot — Skitter isn't built yet. This is the app it'll talk to.</p>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const floors={
+  "Ground floor":[
+    {n:"Living room",x:20,y:20,w:250,h:180,s:"Carpet"},
+    {n:"Kitchen",x:280,y:20,w:180,h:130,s:"Tile"},
+    {n:"Hallway",x:280,y:160,w:180,h:70,s:"Hardwood"},
+    {n:"Stairs",x:470,y:20,w:110,h:210,s:"Carpet",st:1},
+    {n:"Dining",x:20,y:210,w:250,h:130,s:"Hardwood"},
+    {n:"Mudroom",x:280,y:240,w:300,h:100,s:"Tile"}],
+  "Upstairs":[
+    {n:"Bedroom",x:20,y:20,w:260,h:190,s:"Carpet"},
+    {n:"Bathroom",x:290,y:20,w:170,h:120,s:"Tile"},
+    {n:"Landing",x:290,y:150,w:170,h:80,s:"Hardwood"},
+    {n:"Stairs",x:470,y:20,w:110,h:210,s:"Carpet",st:1},
+    {n:"Office",x:20,y:220,w:260,h:120,s:"Hardwood"},
+    {n:"Guest room",x:290,y:240,w:290,h:100,s:"Carpet"}]};
+const surfC={Carpet:"#d9c6b0",Tile:"#c9d8de",Hardwood:"#d8b48a"};
+const tools=[["Floor head","#8a8f96"],["Turbo (pet hair)","#c8794a"],["Crevice","#5dcaa5"],["Dust brush","#b4b2a9"],["Edge spinner","#ffb347"],["Scrub brush","#4fb3d9"],["Microfiber pad","#9fd3e6"],["Carpet spot","#7f77dd"]];
+const modes=["Vacuum","Vacuum + wash","Scrub","Spot clean"];
+let st={floor:"Ground floor",sel:null,nogo:new Set(["Ground floor|Mudroom"]),mode:0,tool:0,run:false,paused:false,bat:100,area:0,bin:22,clean:80,dirty:10,
+  sched:[["Mon–Fri 09:30","Whole home, vacuum"],["Sat 11:00","Kitchen + bathroom, scrub"],["Daily 19:00","Stairs, vacuum"]],log:[]};
+try{const s=JSON.parse(localStorage.getItem("skitter")||"null");if(s){st.mode=s.mode??0;st.sched=s.sched||st.sched;}}catch(e){}
+const save=()=>{try{localStorage.setItem("skitter",JSON.stringify({mode:st.mode,sched:st.sched}))}catch(e){}};
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const now=()=>{const d=new Date();return d.getHours().toString().padStart(2,"0")+":"+d.getMinutes().toString().padStart(2,"0")};
+function log(t){st.log.unshift([now(),t]);st.log=st.log.slice(0,30);$("log").innerHTML=st.log.map(l=>`<li><time>${l[0]}</time><span>${esc(l[1])}</span></li>`).join("")}
+function mood(m){
+  const lid=$("lid"),low=$("low"),pup=$("pup");
+  const M={idle:[0,0,190],happy:[0,-20,170],squint:[18,-8,200],focus:[10,0,200],sleepy:[26,0,160],surprised:[-20,20,160]}[m]||[0,0,190];
+  lid.style.transform=`translateY(${M[0]}px)`;low.style.transform=`translateY(${M[1]}px)`;pup.setAttribute("cx",M[2]);
+}
+function say(t,m){$("say").textContent=t;if(m)mood(m)}
+function drawMap(){
+  const rooms=floors[st.floor];
+  let h=`<defs><pattern id="hat" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="10" stroke="#a32d2d" stroke-width="3" opacity=".5"/></pattern></defs>`;
+  h+=rooms.map(r=>{const k=st.floor+"|"+r.n,sel=st.sel===r.n,ng=st.nogo.has(k);
+    const steps=r.st?Array.from({length:8},(_,i)=>`<line x1="${r.x+8}" x2="${r.x+r.w-8}" y1="${r.y+20+i*24}" y2="${r.y+20+i*24}" stroke="#8e6037" stroke-width="2" opacity=".5"/>`).join(""):"";
+    return `<g class="room" data-n="${esc(r.n)}" tabindex="0" role="button" aria-label="${esc(r.n)}, ${r.s}">
+      <rect x="${r.x}" y="${r.y}" width="${r.w}" height="${r.h}" rx="10" fill="${surfC[r.s]}" stroke="${sel?"#c8794a":"#7a756d"}" stroke-width="${sel?4:1}"/>
+      ${steps}${ng?`<rect x="${r.x}" y="${r.y}" width="${r.w}" height="${r.h}" rx="10" fill="url(#hat)"/>`:""}
+      <text x="${r.x+12}" y="${r.y+24}" font-family="Sora,sans-serif" font-size="15" font-weight="700" fill="#2a2520">${esc(r.n)}</text>
+      <text x="${r.x+12}" y="${r.y+42}" font-family="Inter,sans-serif" font-size="13" fill="#4a443c">${r.s}${ng?" · no-go":""}</text></g>`}).join("");
+  const p=st.floor==="Ground floor"?"M60 150 H240 V90 H60 V60 H240 M300 100 H440 M300 195 H440 M500 210 V40":"M60 150 H250 V90 H60 V60 H250 M310 80 H440 M310 190 H440 M500 210 V40";
+  h+=`<path d="${p}" fill="none" stroke="#c8794a" stroke-width="3" stroke-dasharray="6 6" stroke-linecap="round" pointer-events="none"/>`;
+  const here=rooms.find(r=>r.n===$("sWhere").textContent)||rooms[2];
+  h+=`<g pointer-events="none"><circle cx="${here.x+here.w-28}" cy="${here.y+here.h-24}" r="13" fill="#2f343a" stroke="#c8794a" stroke-width="3"/><rect x="${here.x+here.w-36}" y="${here.y+here.h-28}" width="16" height="7" rx="3.5" fill="#ffb347"/></g>`;
+  $("map").innerHTML=h;
+  $("map").querySelectorAll(".room").forEach(g=>{const f=()=>{st.sel=g.dataset.n;$("selPill").textContent=st.sel+" selected";$("bRoom").disabled=false;drawMap()};g.onclick=f;g.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();f()}}});
+}
+function drawFloors(){$("floors").innerHTML=Object.keys(floors).map(f=>`<button class="${f===st.floor?"on":""}" data-f="${f}">${f}</button>`).join("");
+  $("floors").querySelectorAll("button").forEach(b=>b.onclick=()=>{st.floor=b.dataset.f;st.sel=null;$("bRoom").disabled=true;$("selPill").textContent="Tap a room to clean it";drawFloors();drawMap()})}
+function drawModes(){$("modes").innerHTML=modes.map((m,i)=>`<button class="${i===st.mode?"on":""}" data-i="${i}">${m}</button>`).join("");
+  $("modes").querySelectorAll("button").forEach(b=>b.onclick=()=>{st.mode=+b.dataset.i;save();drawModes();log("Mode set to "+modes[st.mode]);say(st.mode===0?"Vacuum mode. Crumbs, beware.":"Wet mode on. Filling the scrubber.","happy")})}
+function drawTools(){$("tools").innerHTML=tools.map((t,i)=>`<button class="tool ${i===st.tool?"on":""}" data-i="${i}"><i style="background:${t[1]}"></i>${t[0]}</button>`).join("");
+  $("tools").querySelectorAll(".tool").forEach(b=>b.onclick=()=>{st.tool=+b.dataset.i;drawTools();log("Swapped to "+tools[st.tool][0]);say("Click, twist, locked. "+tools[st.tool][0]+" on.","focus")})}
+function drawMeters(){const m=[["Battery",st.bat,st.bat<25?"#e24b4a":"var(--ok)"],["Dust bin",st.bin,st.bin>80?"#e24b4a":"var(--cu)"],["Clean water",st.clean,"var(--water)"],["Dirty water",st.dirty,st.dirty>80?"#e24b4a":"#7b6a58"]];
+  $("meters").innerHTML=m.map(x=>`<div class="meter"><div class="lab"><span>${x[0]}</span><span>${Math.round(x[1])}%</span></div><div class="bar"><i style="width:${x[1]}%;background:${x[2]}"></i></div></div>`).join("");
+  $("sBat").textContent=Math.round(st.bat)+"%";$("sArea").textContent=Math.round(st.area)+" m²"}
+function drawSched(){$("sched").innerHTML=st.sched.map((s,i)=>`<li><time>${esc(s[0].split(" ").pop())}</time><span>${esc(s[0].split(" ").slice(0,-1).join(" "))} · ${esc(s[1])} <button style="min-height:32px;padding:0 10px;font-size:13px;margin-left:6px" data-i="${i}" aria-label="Remove">Remove</button></span></li>`).join("")||"<li><time>—</time><span>No schedules yet</span></li>";
+  $("sched").querySelectorAll("button").forEach(b=>b.onclick=()=>{st.sched.splice(+b.dataset.i,1);save();drawSched()})}
+const route={"Ground floor":["Hallway","Kitchen","Living room","Dining","Stairs"],"Upstairs":["Landing","Bedroom","Office","Guest room","Bathroom"]};
+let timer=null,queue=[];
+function tick(){
+  if(st.paused||!queue.length)return;
+  const [fl,room]=queue[0];
+  if(st.floor!==fl){st.floor=fl;drawFloors()}
+  $("sWhere").textContent=room;$("sState").textContent=room==="Stairs"?"Climbing":"Cleaning";
+  st.bat=Math.max(5,st.bat-1.2);st.area+=2.5;st.bin=Math.min(100,st.bin+1.5);
+  if(st.mode>0){st.clean=Math.max(0,st.clean-2);st.dirty=Math.min(100,st.dirty+2)}
+  const r=Math.random();
+  if(room==="Stairs")say("Step... step... wheels locked, legs up. I love stairs.","focus");
+  else if(r<.25)say("Found a dust bunny in the "+room.toLowerCase()+". Gotcha.","squint");
+  else if(r<.35)say("Dog spotted. Waiting politely.","surprised");
+  else say("Cleaning the "+room.toLowerCase()+" in tidy lanes.","happy");
+  log((room==="Stairs"?"Climbed ":"Cleaned ")+room+" ("+fl+")");
+  queue.shift();drawMap();drawMeters();
+  if(!queue.length){finish("All done. Doing my victory shuffle on the top step.")}
+}
+function finish(t){clearInterval(timer);timer=null;st.run=false;$("sState").textContent="Done";say(t,"happy");$("bStart").textContent="Clean whole home"}
+function start(list,label){
+  queue=list.filter(([f,r])=>!st.nogo.has(f+"|"+r));
+  if(!queue.length){say("That room is a no-go zone. I'll stay out.","sleepy");return}
+  st.run=true;st.paused=false;$("bPause").textContent="Pause";log("Started: "+label);
+  say("On it! Picking tools for each surface.","happy");$("sState").textContent="Starting";
+  clearInterval(timer);timer=setInterval(tick,1600);
+}
+$("bStart").onclick=()=>start([...route["Ground floor"].map(r=>["Ground floor",r]),...route["Upstairs"].map(r=>["Upstairs",r])],"whole home");
+$("bRoom").onclick=()=>st.sel&&start([[st.floor,st.sel]],st.sel);
+$("bPause").onclick=()=>{if(!st.run)return;st.paused=!st.paused;$("bPause").textContent=st.paused?"Resume":"Pause";$("sState").textContent=st.paused?"Paused":"Cleaning";say(st.paused?"Paused. Just say the word.":"Back to work.",st.paused?"sleepy":"focus");log(st.paused?"Paused":"Resumed")};
+$("bDock").onclick=()=>{clearInterval(timer);timer=null;queue=[];st.run=false;st.floor="Ground floor";$("sWhere").textContent="Hallway";$("sState").textContent="Docked";st.bat=100;st.bin=0;st.clean=100;st.dirty=0;drawFloors();drawMap();drawMeters();say("Home. Bin emptied, tanks swapped, charging.","sleepy");log("Returned to dock")};
+$("bNoGo").onclick=()=>{if(!st.sel){$("selPill").textContent="Select a room first";return}const k=st.floor+"|"+st.sel;st.nogo.has(k)?st.nogo.delete(k):st.nogo.add(k);log((st.nogo.has(k)?"No-go set: ":"No-go removed: ")+st.sel);drawMap()};
+$("bAddS").onclick=()=>{st.sched.push(["Mon–Fri 10:00","Whole home, "+modes[st.mode].toLowerCase()]);save();drawSched();log("Schedule added")};
+const sv=["Eco","Auto","Strong","Max"],fv=["Low","Medium","High"];
+$("suct").oninput=e=>$("suctV").textContent=sv[e.target.value];
+$("flow").oninput=e=>$("flowV").textContent=fv[e.target.value];
+drawFloors();drawMap();drawModes();drawTools();drawMeters();drawSched();
+log("Docked and charged");mood("idle");
+}
+</script>
+</body>
+</html>
