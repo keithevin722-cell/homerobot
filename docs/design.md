@@ -1,10 +1,17 @@
 # Design notes
 
-## Stair measurements (TODO)
-- Rise (height): ___ mm
-- Run (depth): ___ mm
-- Width: ___ mm
-- Surface: carpet / hardwood / tile / other: ___
+## Stairs: adapt to any step
+Skitter measures every step itself (depth camera + downward ToF) and adapts its leg motion; no fixed stair size is programmed in.
+Design envelope (covers US code stairs plus older/steeper homes):
+- Rise: 100–210 mm (code max ~196 mm / 7.75 in)
+- Run: 230–330 mm (code min ~254 mm / 10 in); also handles nosing overhang up to ~32 mm
+- Width: 600 mm+ (robot footprint must fit on one tread)
+- Surfaces: carpet, hardwood, tile, painted; open-riser stairs detected and handled slowly
+- Also: thresholds, rug edges, single steps between rooms, landings and winder (turning) steps
+Per step: measure rise/run/nosing -> plan foot placement -> step -> verify with IMU -> clean tread -> next.
+Unknown/out-of-range step: stop, alert the app, do not attempt.
+
+Footprint constraint: body length <= ~220 mm so it can sit fully on a 230 mm tread.
 
 ## Scope: whole home
 Skitter cleans every floor in the house, not just the stairs: all rooms, hallways, under furniture, and the stairs between floors.
