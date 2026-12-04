@@ -25,7 +25,16 @@ Skitter cleans every floor in the house, not just the stairs: all rooms, hallway
 - Obstacles: legs let it step over thresholds, rug edges, and cords instead of getting stuck.
 - Crouches to drive under couches/beds; arm reaches further when it can't fit.
 
-## Wheel-legs
+## Limbs v2: four identical swap-limbs (supersedes the 4-leg + 1-arm layout below)
+- 4 identical limbs, each: shoulder/hip yaw + pitch, elbow/knee, wrist, wheel foot, tool-changer at the wrist.
+- Any limb can be a leg or an arm at any moment; the controller assigns roles.
+- **Floor mode:** balances upright on 2 wheel-legs (self-balancing, like a two-wheeled balancer, using the IMU). The other 2 limbs are free arms: vacuum nozzle, scrub brush, etc.
+- **Stair / rough mode:** all 4 limbs go down for stable climbing; tools fold away.
+- **Recovery:** if balance is lost, the arms drop to the floor as legs to catch it.
+- Box body (chamfered) with the visor eye in the front face, lidar puck on top.
+- Cost: 16 actuators + 4 wheel motors; balancing on 2 needs fast control loops (ESP32 at ~500 Hz+).
+
+## Wheel-legs (v1 notes)
 - 4 legs, 2 DOF each (hip + knee) on ~35 kg·cm serial-bus servos.
 - Motorized wheel on each foot (small geared hub motor), lockable to act as a foot.
 - **Floors:** legs crouch low, drives on 4 wheels (fast, efficient, fits under furniture).
