@@ -61,7 +61,18 @@ Skitter cleans every floor in the house, not just the stairs: all rooms, hallway
 - Optional cleaning solution in the clean tank (low-foam).
 - Waterproofing: sealed electronics bay, conformal-coated boards, drip edges on the shell, tanks in the lowest part of the belly.
 
-## Belly storage
+## Retractable body + internal lazy-susan tool carousel (v3)
+- **Telescoping body:** upper shell slides over the lower shell on a central lead screw.
+  - Collapsed ~12 cm tall: drives under couches/beds.
+  - Extended ~25 cm tall: stair clearance, reach countertop edges and step backs.
+  - Cables in a coiled/folding cable track; water lines in kink-proof flexible tubing.
+- **Tool carousel inside the body:** a lazy-susan turntable in the waist, fully enclosed by the shell. One small motor indexes it.
+  - Two sliding side doors (left/right). The carousel turns the requested tool to a door, the door opens, a limb's wrist docks onto it and twists to lock, door closes.
+  - Nothing sticks out, so nothing snags on furniture; tools stay clean and dry.
+  - Collapsing the body lowers the carousel with it; tool slots are short enough to fit the collapsed height.
+  - Battery and water tanks sit below the carousel, in the base, for a low center of gravity.
+
+## Belly storage (v2 notes, superseded by the internal carousel above)
 - Rotating carousel under the shell holds the dry + wet tools.
 - Fixed in the belly: dust bin, clean-water tank, recovery tank.
 - Carousel turns to present a tool at a belly hatch; arm reaches down, twists to lock/unlock.
