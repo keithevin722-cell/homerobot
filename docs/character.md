@@ -13,3 +13,6 @@ An original crab-inspired home robot.
 - Bops while idle or docked; while cleaning it just adds a little bounce between rooms. Never on stairs or while carrying water.
 - Bigger groove for a strong steady beat, small nod for quiet music; stops when the music stops.
 - Can be muted or limited to certain hours from the app.
+
+## Shell mode
+- Startled, charging, or sleepy: tucks its limbs in, collapses, and closes its copper shutter like a crab hiding in its shell. Peeks out carefully before unfolding.

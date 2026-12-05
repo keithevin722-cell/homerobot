@@ -74,11 +74,18 @@ Skitter cleans every floor in the house, not just the stairs: all rooms, hallway
   - Battery and water tanks sit below the carousel, in the base, for a low center of gravity.
 
 ## Control panel (outside, top deck)
-- Recessed panel on the top deck beside the lidar puck, flush so it still fits under furniture.
-- Big red stop button (cuts all motors), Clean / Dock buttons, a mode dial (vacuum, wash, scrub, spot), volume/mute for bopping.
-- Status light ring around the lidar puck: battery level + mode color, visible from across the room.
-- Small OLED strip for status text (tool, tank levels, errors).
-- Buttons sealed against water; panel works even if the app/Wi-Fi is down.
+- Flush touchscreen (~3.5 in, sealed, glove/wet-tolerant) beside the lidar puck: on-screen buttons for Clean, Dock, mode (vacuum, wash, scrub, spot), mute, plus tool, tank levels and errors.
+- One physical red stop button stays (safety: must work even if the screen or software freezes).
+- Status light ring around the lidar puck: battery level + mode color.
+- Works without the app or Wi-Fi.
+
+## Shell mode (Skitter's hide-in-its-shell move)
+Like a crab pulling into its shell, Skitter tucks into a closed box:
+- Limbs fold flat against the sides, body collapses, copper shutter closes over the eye.
+- **When startled:** a loud bang, a fall, the dog lunging, or being picked up. Peeks back out after a few seconds of quiet (shutter lifts a crack first, eye glances around, then it unfolds).
+- **When charging:** settles onto the dock and closes up; the light ring slowly breathes with charge level.
+- **When idle at night:** optional quiet mode.
+- Safety bonus: tucked-in limbs and stopped motors is also the safe state for any fault.
 
 ## Belly storage (v2 notes, superseded by the internal carousel above)
 - Rotating carousel under the shell holds the dry + wet tools.
