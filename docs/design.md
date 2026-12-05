@@ -75,7 +75,9 @@ Skitter cleans every floor in the house, not just the stairs: all rooms, hallway
 
 ## Tidy-up: pet toys back in their places
 - **New tool in the carousel:** two-finger gripper with soft TPU pads (wipe-clean; toys are often slobbery).
-- **Finding toys:** depth camera + an object-detection model trained on the household's own toys (snap a few photos of each toy in the app to teach it).
+- **Learning toys by asking (no setup):** when Skitter finds something that looks like a pet toy but he doesn't know it yet, he stops, takes a photo, and asks — by voice if you're nearby, or a phone notification with the photo: *"Found this by the couch. Whose is it?"* Answers: Dog's / Cat's / Not a toy / Leave it alone (or say a name out loud).
+- He remembers the answer (stores the photo + a visual fingerprint) and recognizes that toy from then on — no asking again.
+- Unknown things he isn't sure are toys (socks, cables, shoes): asks too, and "not a toy" teaches him to clean around it. If nobody answers, he leaves it where it is.
 - **Their places:** mark each spot on the map in the app (dog toy basket, cat toy bin). Each toy can have its own home, or a default bin per pet.
 - **Pick up:** stops, aims the arm with the camera, grips, lifts. Limit ~250 g and about ball/plush size; heavier or bigger toys get left and reported.
 - **Polite rules:** only picks up a toy that hasn't moved for ~10 min (so it never steals a toy mid-game); waits if a pet is near it or playing; never tug-of-war — if a pet grabs the toy, Skitter lets go.
