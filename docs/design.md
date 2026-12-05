@@ -73,6 +73,16 @@ Skitter cleans every floor in the house, not just the stairs: all rooms, hallway
   - Collapsing the body lowers the carousel with it; tool slots are short enough to fit the collapsed height.
   - Battery and water tanks sit below the carousel, in the base, for a low center of gravity.
 
+## Tidy-up: pet toys back in their places
+- **New tool in the carousel:** two-finger gripper with soft TPU pads (wipe-clean; toys are often slobbery).
+- **Finding toys:** depth camera + an object-detection model trained on the household's own toys (snap a few photos of each toy in the app to teach it).
+- **Their places:** mark each spot on the map in the app (dog toy basket, cat toy bin). Each toy can have its own home, or a default bin per pet.
+- **Pick up:** stops, aims the arm with the camera, grips, lifts. Limit ~250 g and about ball/plush size; heavier or bigger toys get left and reported.
+- **Polite rules:** only picks up a toy that hasn't moved for ~10 min (so it never steals a toy mid-game); waits if a pet is near it or playing; never tug-of-war — if a pet grabs the toy, Skitter lets go.
+- **Pick-up before cleaning:** a tidy pass clears the floor first, then vacuums.
+- **Carrying:** holds the toy in the gripper (no storage inside), one at a time; walks it to its bin and drops it in.
+- **Report:** "Put away 6 toys. The squeaky duck is under the couch out of reach."
+
 ## Control panel (outside, top deck)
 - Flush touchscreen (~3.5 in, sealed, glove/wet-tolerant) beside the lidar puck: on-screen buttons for Clean, Dock, mode (vacuum, wash, scrub, spot), mute, plus tool, tank levels and errors.
 - One physical red stop button stays (safety: must work even if the screen or software freezes).
