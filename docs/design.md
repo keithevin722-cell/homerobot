@@ -64,7 +64,7 @@ Skitter cleans every floor in the house, not just the stairs: all rooms, hallway
 ## Retractable body + internal lazy-susan tool carousel (v3)
 - **Telescoping body:** upper shell slides over the lower shell on a central lead screw.
   - Collapsed ~12 cm tall: drives under couches/beds.
-  - Face (visor + eye) lives on the upper shell, which is the outer layer, so it is never covered; visor is the same size collapsed or extended. Collapsed height must fit the full visor.
+  - **Hide-away face:** when Skitter ducks down, a curved copper shutter slides down over the visor and the eye goes dark, so the face disappears into a smooth box. When it rises, the shutter lifts and the eye blinks back on.
   - Extended ~25 cm tall: stair clearance, reach countertop edges and step backs.
   - Cables in a coiled/folding cable track; water lines in kink-proof flexible tubing.
 - **Tool carousel inside the body:** a lazy-susan turntable in the waist, fully enclosed by the shell. One small motor indexes it.
@@ -72,6 +72,13 @@ Skitter cleans every floor in the house, not just the stairs: all rooms, hallway
   - Nothing sticks out, so nothing snags on furniture; tools stay clean and dry.
   - Collapsing the body lowers the carousel with it; tool slots are short enough to fit the collapsed height.
   - Battery and water tanks sit below the carousel, in the base, for a low center of gravity.
+
+## Control panel (outside, top deck)
+- Recessed panel on the top deck beside the lidar puck, flush so it still fits under furniture.
+- Big red stop button (cuts all motors), Clean / Dock buttons, a mode dial (vacuum, wash, scrub, spot), volume/mute for bopping.
+- Status light ring around the lidar puck: battery level + mode color, visible from across the room.
+- Small OLED strip for status text (tool, tank levels, errors).
+- Buttons sealed against water; panel works even if the app/Wi-Fi is down.
 
 ## Belly storage (v2 notes, superseded by the internal carousel above)
 - Rotating carousel under the shell holds the dry + wet tools.
