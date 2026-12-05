@@ -87,6 +87,19 @@ Like a crab pulling into its shell, Skitter tucks into a closed box:
 - **When idle at night:** optional quiet mode.
 - Safety bonus: tucked-in limbs and stopped motors is also the safe state for any fault.
 
+### Shell mode = shipping mode
+- Ships folded in shell mode, limbs latched by a removable copper transport pin through the body.
+- Battery switch OFF / main connector unplugged; LiPo at storage charge (~3.8 V/cell) for transport.
+- First power-on: "unboxing" sequence — shutter cracks open, eye peeks, limbs unfold.
+
+### Shell mode = protect mode (falls)
+- **Prevention first:** step/cliff sensors at every corner, IMU tilt limits, never step without all four limbs planted on stairs.
+- **Fall detection:** IMU free-fall (accel magnitude < ~0.3 g for > ~40 ms) or sudden tilt past ~35°.
+- **Reflex (ESP32, < 20 ms to start):** stop wheels; servos switch to soft/compliant torque so gears don't strip on impact; limbs tuck as far as they can; shutter snaps closed (spring-loaded, released by a small latch — faster than a motor); pump off.
+- A one-step fall takes ~0.2 s, so the tuck may only be partly done: the **shell itself must protect him passively.**
+- **Passive protection:** TPU corner bumpers and rubber edge strips on the chamfers; electronics bay on rubber shock mounts; Jetson and battery strapped low and central; water tanks with check valves so they don't spill; lidar puck recessed.
+- **After a fall:** stays shelled, checks every joint and sensor, sends a phone alert ("I took a tumble on step 6 — all OK / left knee servo not responding"), then peeks out and only unfolds if everything checks out.
+
 ## Belly storage (v2 notes, superseded by the internal carousel above)
 - Rotating carousel under the shell holds the dry + wet tools.
 - Fixed in the belly: dust bin, clean-water tank, recovery tank.
