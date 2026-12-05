@@ -64,6 +64,7 @@ Skitter cleans every floor in the house, not just the stairs: all rooms, hallway
 ## Retractable body + internal lazy-susan tool carousel (v3)
 - **Telescoping body:** upper shell slides over the lower shell on a central lead screw.
   - Collapsed ~12 cm tall: drives under couches/beds.
+  - Face (visor + eye) lives on the upper shell, which is the outer layer, so it is never covered; visor is the same size collapsed or extended. Collapsed height must fit the full visor.
   - Extended ~25 cm tall: stair clearance, reach countertop edges and step backs.
   - Cables in a coiled/folding cable track; water lines in kink-proof flexible tubing.
 - **Tool carousel inside the body:** a lazy-susan turntable in the waist, fully enclosed by the shell. One small motor indexes it.
