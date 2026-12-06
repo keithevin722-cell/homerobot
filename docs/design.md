@@ -81,7 +81,9 @@ Each limb ends in a **wheel-hand**: a motorized wheel that flips up and tucks be
 - **Fingers:** tendon-driven, one small servo per hand closes all four together (underactuated, so they wrap around odd shapes); springs open them. Soft TPU fingertip pads, wipe-clean.
 - **Flip:** one small servo per limb swings the wheel up/down; locks in both positions.
 - **Tools:** the tool-changer moves to the back of the hand's palm plate, so a hand can still lock on a nozzle or brush from the carousel.
-- **Cost:** +2 small servos per limb (8 total), ~+40 g per limb.
+- **Picking up flat things (papers, mail, receipts):** fingers can't get under paper lying flat, so each palm has a **soft suction cup** fed from the vacuum line. Palm presses down, a valve opens, the sheet sticks; fingers close around it to hold it. Thin fingernail edges help peel up a sheet's corner as backup.
+- **Papers are never thrown away:** Skitter stacks them neatly in one "paper spot" you choose on the map (desk tray, counter basket). Anything that looks like trash (wrappers, receipts) he asks about first.
+- **Cost:** +2 small servos per limb (8 total) + 4 small solenoid valves, ~+45 g per limb.
 
 ## Tidy-up: pet toys back in their places
 - **Grabbing:** uses the 4-finger wheel-hands (no separate gripper tool).
