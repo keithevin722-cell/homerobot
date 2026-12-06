@@ -102,6 +102,17 @@ Each limb ends in a **wheel-hand**: a motorized wheel that flips up and tucks be
 - Stages retract fully before walking, stepping or shell mode (firmware interlock).
 - **First test:** print a pinch-valve + duct test coupon and check that it holds vacuum before printing whole limbs.
 
+## Nitinol (shape-memory) actuators & springs
+Nitinol wire contracts ~4% when heated by current; superelastic nitinol makes tough, fatigue-resistant springs. Very light, but **slow to relax (cooling ~1–3 s), power-hungry, and only on/off.** So: use it for latches and two-position jobs, never for legs or balance.
+- **Use nitinol for:**
+  - Shutter latch release (protect mode): a short wire pull frees the spring-loaded shutter — fast enough since heating is quick (~50–100 ms).
+  - Carousel side-door latches and the wheel-hand flip lock.
+  - Palm suction pinch valves (alternative to the finger-servo cam).
+  - Superelastic finger return springs and bumper springs (passive, no power).
+- **Keep servos/motors for:** hips, knees, wrists, finger closing (needs a quick release when a pet grabs the toy), wheels, telescoping stages, body lift.
+- **Savings:** roughly 6–8 g per replaced micro servo; maybe 60–100 g total.
+- Drive each wire through a MOSFET with current limiting; never hold a wire hot for long (it overheats and loses its memory).
+
 ## Tidy-up: pet toys back in their places
 - **Grabbing:** uses the 4-finger wheel-hands (no separate gripper tool).
 - **Learning toys by asking (no setup):** when Skitter finds something that looks like a pet toy but he doesn't know it yet, he stops, takes a photo, and asks — by voice if you're nearby, or a phone notification with the photo: *"Found this by the couch. Whose is it?"* Answers: Dog's / Cat's / Not a toy / Leave it alone (or say a name out loud).
