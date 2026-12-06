@@ -71,6 +71,14 @@ Skitter cleans every floor in the house, not just the stairs: all rooms, hallway
 - Optional cleaning solution in the clean tank (low-foam).
 - Waterproofing: sealed electronics bay, conformal-coated boards, drip edges on the shell, tanks in the lowest part of the belly.
 
+## Body lift: 2 telescoping rings (current)
+- Lower shell + 2 nested rings + upper shell. Body height ~6 in collapsed → ~15 in fully up (was 6 → 10 in with one stage).
+- One motor + small winch; a cable runs over pulleys through both rings so all stages rise together (forklift-mast style); gravity lowers, the motor controls speed. Rings have printed guide rails and PTFE/felt glide pads.
+- Wires and water lines in coiled cable inside the column.
+- Personality use: pops up tall when curious/excited, squishes down when shy.
+- Max reach with an arm pointed up and body fully up ≈ 31 in (79 cm).
+- Printing: shell and rings are larger than the CR-6 SE bed (235 mm), so they print in quarter sections joined with pins + glue at hidden seams.
+
 ## Body shape (current): soft square
 - Squircle (superellipse, n≈4) footprint: square-ish, but every corner and edge rounded — no sharp edges anywhere. ~13.4 in across the upper shell, ~12 in the lower.
 - Six identical limbs spaced every 60° around the rim (face between the two front limbs).

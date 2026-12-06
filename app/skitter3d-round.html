@@ -45,7 +45,7 @@ ul{margin:0;padding-left:18px}li{margin:4px 0}
 <div class="stage" id="stage">
   <div class="phase" id="phase">Shell mode</div>
   <div class="say" id="say">…</div>
-  <div class="tag" id="tagBody">Body: 12 → 25 cm tall</div>
+  <div class="tag" id="tagBody">Body: 6&quot; → 15&quot; tall (2 rings)</div>
   <div class="tag" id="tagArm">Limb up: +20 cm</div>
   <div class="tag" id="tagLeg">Limb out: +20 cm</div>
   <div class="hint">Drag to spin · scroll or pinch to zoom</div>
@@ -62,9 +62,9 @@ ul{margin:0;padding-left:18px}li{margin:4px 0}
   <section class="card"><h2>Round layout</h2>
     <table><thead><tr><th>Part</th><th>Detail</th><th style="text-align:right">Size</th></tr></thead><tbody>
       <tr><td>Shell</td><td>Rounded square, telescoping</td><td class="n">≈ 34 cm across</td></tr>
-      <tr><td>Height</td><td>Collapsed → extended</td><td class="n">12 → 25 cm</td></tr>
+      <tr><td>Height</td><td>2 telescoping rings, one winch</td><td class="n">≈ 6 → 15 in (15 → 38 cm)</td></tr>
       <tr><td>Limbs</td><td>6 identical, every 60°</td><td class="n">+20 cm each, 3 stages</td></tr>
-      <tr><td>High reach</td><td>Any limb pointed up, body up</td><td class="n">≈ 65 cm off the floor</td></tr>
+      <tr><td>High reach</td><td>Any limb pointed up, body up</td><td class="n">≈ 31 in (79 cm) off the floor</td></tr>
       <tr><td>Side reach</td><td>Any limb out along the floor</td><td class="n">≈ 50 cm from his rim</td></tr>
     </tbody></table>
     <p style="color:var(--mute);font-size:14px;margin:10px 0 0"><b>Steam demo:</b> he finds a stuck-on spot on sealed tile, checks for pets, steams it in short bursts, swaps to the sponge and scrubs it clean. <b>Stairs demo:</b> he cleans top-down, vacuuming each step with one front hand while a spinning sponge in the other lightly scrubs the riser, standing on the steps below the one he's cleaning (10&quot; deep, 7.75&quot; tall steps, to scale). The face sits between the two front limbs. The eye shutter slides around the rim like an observatory dome. Concept numbers only.</p>
@@ -118,6 +118,10 @@ const upperG=new THREE.Group();lowerG.add(upperG);
 const top=0.23,FZ=0.56;
 upperG.add(sqBody(0.5,0.34,0.06,graph));
 const uring=sqLedge(0.57,0.54,cu);uring.position.y=-0.105;upperG.add(uring);
+const rings=[];
+for(const [a,col] of [[0.43,0xf0e4cc],[0.41,0xe3cfae]]){const g=new THREE.Group();lowerG.add(g);const m=sqBody(a,0.27,0.02,M(col,{roughness:0.6,metalness:0.05}));g.add(m);
+  const lip=sqLedge(a+0.03,a-0.01,cu);lip.position.y=0.135;g.add(lip);shadowAll(g);rings.push(g)}
+function setLift(k){upperG.position.y=lerp(0.04,0.82,k);rings[0].position.y=lerp(0.0,0.345,k);rings[1].position.y=lerp(0.0,0.585,k)}
 const deckG=new THREE.ShapeGeometry(sqShape(0.44),4);deckG.rotateX(-Math.PI/2);const deck=new THREE.Mesh(deckG,cream);deck.position.y=top+0.001;upperG.add(deck);
 const visorM=new THREE.MeshStandardMaterial({color:0x2a1f19,roughness:0.12,metalness:0.4});
 const visor=new THREE.Mesh(new THREE.ExtrudeGeometry(rr(0.58,0.24,0.12),{depth:0.02,bevelEnabled:true,bevelThickness:0.005,bevelSize:0.005,bevelSegments:3,curveSegments:14}),visorM);visor.position.set(0,0.03,FZ-0.012);upperG.add(visor);
@@ -237,7 +241,7 @@ function frame(now){
   if(t>17.6&&t<22.3){bounce=Math.sin(t*Math.PI*4)*0.035*p.arms;sway=Math.sin(t*Math.PI*2)*0.08*p.arms}
   const lowerY=lerp(0.225,0.6,1-p.tuck)+bounce;
   lowerG.position.y=lowerY;lowerG.rotation.z=sway;
-  upperG.position.y=lerp(0.04,0.42,p.lift);upperG.rotation.z=p.tilt*0.12;
+  setLift(lerp(p.lift*0.45,1,p.reach));upperG.rotation.z=p.tilt*0.12;
   let x=0,z=0,yaw=0;
   if(t>=7.2&&t<=12.2){const ph=2*Math.PI*ss((t-7.2)/5),Rr=0.75;x=Rr*(1-Math.cos(ph));z=Rr*Math.sin(ph);yaw=ph}
   bot.position.set(x,0,z);bot.rotation.y=yaw;
@@ -292,7 +296,7 @@ function stairsFrame(now,dt){
   const bounce=S.done?Math.sin(now/120)*0.03:0;
   const lowerY=Math.max(0,S.s-1)*RISE+0.305+bounce;
   bot.position.set(0,0,c);bot.rotation.y=Math.PI;lowerG.position.y=lowerY;lowerG.rotation.z=S.done?Math.sin(now/240)*0.08:0;
-  upperG.position.y=0.27;upperG.rotation.z=0;
+  setLift(0.3);upperG.rotation.z=0;
   face({tuck:0,shut:0,look:S.clean?Math.sin(now/700)*0.5:0,happy:S.done?1:0.2,curious:S.clean?0.5:0.2,wink:0},now,bounce);
   const hipY=lowerY-0.1,k=Math.min(1,dt*10);
   for(const L of limbs){
@@ -333,7 +337,7 @@ function steamFrame(now,dt){
   else if(u<10.8){label='Scrubbing it away';say='*swish-swish-swish*';look=1;hdT=1;tool='sponge';handY=0.1;scrub=1;stainO=lerp(0.45,0,ss((u-8.2)/2.6))}
   else{label='Spotless!';say='*bip-bip-bwah!*  (Gone. You\u2019re welcome.)';happy=1;cur=0.2;stainO=0;hdT=0}
   const bounce=u>=10.8?Math.sin(now/120)*0.025:0;
-  bot.position.set(0,0,0);bot.rotation.y=0;const lowerY=0.6+bounce;lowerG.position.y=lowerY;lowerG.rotation.z=0;upperG.position.y=0.3;upperG.rotation.z=u<1.6?0.08:0;
+  bot.position.set(0,0,0);bot.rotation.y=0;const lowerY=0.6+bounce;lowerG.position.y=lowerY;lowerG.rotation.z=0;setLift(u<1.6?0.55:0.3);upperG.rotation.z=u<1.6?0.08:0;
   face({tuck:0,shut:0,look,happy,curious:cur,wink:0},now,bounce);
   const hipY=lowerY-0.1;
   for(const L of limbs){
