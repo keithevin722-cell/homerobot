@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Skitter round concept</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a product reveal for a homemade robot with a big personality.
+   IDEA: a showroom turntable where Skitter performs his routine and a reach test.
+   PICTURE: live 3D Skitter: shell, peek, wink, scuttle, reach (with measurements), bop, duck.
+   COLOUR and TYPE: graphite, cream deck, copper, amber eye; Sora titles, Inter body.
+   LAYOUT: graphite header, big stage with phase pill and reach tags, pose buttons, reach table. */
+:root{color-scheme:light dark;--bg:light-dark(#efeae3,#141619);--ink:light-dark(#1d2025,#eceae6);--mute:light-dark(#6b6c6f,#9a9da3);--line:light-dark(#ddd6cc,#2c3036);--card:light-dark(#fff,#1e2125);--cu:#c8794a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+header{background:#2f343a;color:#eceae6;border-bottom:4px solid var(--cu);padding:20px max(4vw,16px)}
+h1{font:700 clamp(30px,5vw,44px)/1.05 Sora,Inter,sans-serif;margin:0}
+h2{font:700 20px Sora,Inter,sans-serif;margin:0 0 8px}
+header p{margin:6px 0 0;color:#b9b6b0}
+.stage{position:relative;height:clamp(380px,64vh,660px);background:light-dark(#e6dfd5,#1b1e22);overflow:hidden}
+.stage canvas{display:block;width:100%;height:100%;touch-action:none}
+.phase{position:absolute;left:16px;top:14px;background:#2f343a;color:#ffd08a;font:600 15px Sora,sans-serif;padding:6px 14px;border-radius:18px;border:1px solid var(--cu)}
+.say{position:absolute;left:16px;top:54px;max-width:70%;background:#fffaf2;color:#2a2520;font-size:14px;padding:6px 12px;border-radius:14px;border:1px solid #e0cdb8}
+.tag{position:absolute;transform:translate(-50%,-130%);background:#2f343a;color:#fff;font:600 13px Inter,sans-serif;padding:3px 9px;border-radius:10px;border:1px solid #ffb347;white-space:nowrap;pointer-events:none;opacity:0}
+.hint{position:absolute;right:16px;bottom:12px;font-size:13px;color:var(--mute)}
+.bar{display:flex;flex-wrap:wrap;gap:8px;padding:16px max(4vw,16px);align-items:center}
+button{font:600 15px Inter,sans-serif;min-height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+button:focus-visible{outline:3px solid #ffb347;outline-offset:2px}
+#play{background:#2f343a;color:#fff;border-color:#2f343a}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;padding:0 max(4vw,16px) 28px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+td,th{text-align:left;padding:7px 6px;border-top:1px solid var(--line)}th{color:var(--mute);font-weight:500;border-top:0}
+td.n{text-align:right;white-space:nowrap}
+ul{margin:0;padding-left:18px}li{margin:4px 0}
+@media(max-width:700px){.cols{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<header><h1>Skitter, round edition</h1><p>A smooth round shell with six identical limbs spaced evenly around him, like a crab.</p></header>
+<div class="stage" id="stage">
+  <div class="phase" id="phase">Shell mode</div>
+  <div class="say" id="say">…</div>
+  <div class="tag" id="tagBody">Body: 12 → 25 cm tall</div>
+  <div class="tag" id="tagArm">Limb up: +20 cm</div>
+  <div class="tag" id="tagLeg">Limb out: +20 cm</div>
+  <div class="hint">Drag to spin · scroll or pinch to zoom</div>
+</div>
+<div class="bar">
+  <button id="play">Pause</button>
+  <button data-t="0">Shell</button><button data-t="2">Peek</button><button data-t="4.4">Unfold</button>
+  <button data-t="5.6">Hello</button><button data-t="7.2">Scuttle</button><button data-t="12.3">Reach test</button>
+  <button data-t="17.6">Bop</button><button data-t="22.3">Duck</button>
+</div>
+<div class="cols">
+  <section class="card"><h2>Round layout</h2>
+    <table><thead><tr><th>Part</th><th>Detail</th><th style="text-align:right">Size</th></tr></thead><tbody>
+      <tr><td>Shell</td><td>Round, telescoping</td><td class="n">≈ 34 cm across</td></tr>
+      <tr><td>Height</td><td>Collapsed → extended</td><td class="n">12 → 25 cm</td></tr>
+      <tr><td>Limbs</td><td>6 identical, every 60°</td><td class="n">+20 cm each, 3 stages</td></tr>
+      <tr><td>High reach</td><td>Any limb pointed up, body up</td><td class="n">≈ 65 cm off the floor</td></tr>
+      <tr><td>Side reach</td><td>Any limb out along the floor</td><td class="n">≈ 50 cm from his rim</td></tr>
+    </tbody></table>
+    <p style="color:var(--mute);font-size:14px;margin:10px 0 0">The face sits between the two front limbs. The eye shutter slides around the rim like an observatory dome. Concept numbers only.</p>
+  </section>
+  <section class="card"><h2>Why round?</h2>
+    <ul>
+      <li><b>Any limb can lead:</b> he can scuttle in any direction without turning.</li>
+      <li><b>Stable on stairs:</b> six feet means he always keeps at least three planted.</li>
+      <li><b>Nothing to snag:</b> a round rim slides off chair legs and door frames.</li>
+      <li><b>Trade-off:</b> round parts are harder to print flat, and the tool carousel gets a little smaller.</li>
+    </ul>
+  </section>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+{
+const stage=document.getElementById('stage');
+if(!window.THREE){document.getElementById('phase').textContent='3D failed to load';}
+else{
+const R=new THREE.WebGLRenderer({antialias:true,alpha:true});
+R.setPixelRatio(Math.min(2,devicePixelRatio));R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;
+stage.prepend(R.domElement);
+const scene=new THREE.Scene();
+const cam=new THREE.PerspectiveCamera(38,1,0.05,50);cam.position.set(2.6,1.9,3.1);
+const ctl=THREE.OrbitControls?new THREE.OrbitControls(cam,R.domElement):null;
+if(ctl){ctl.target.set(0,0.5,0);ctl.enableDamping=true;ctl.minDistance=1.6;ctl.maxDistance=8;ctl.maxPolarAngle=1.5;ctl.autoRotate=true;ctl.autoRotateSpeed=0.5;}
+else cam.lookAt(0,0.5,0);
+scene.add(new THREE.HemisphereLight(0xfff4e6,0x5a4a3c,0.75));
+const sun=new THREE.DirectionalLight(0xffffff,0.95);sun.position.set(2.5,4.5,3);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);
+Object.assign(sun.shadow.camera,{left:-3,right:3,top:3,bottom:-3});scene.add(sun);
+const fill=new THREE.DirectionalLight(0xffd9b8,0.35);fill.position.set(-3,2,-2);scene.add(fill);
+const floor=new THREE.Mesh(new THREE.CircleGeometry(4.5,64),new THREE.MeshStandardMaterial({color:0xb9824f,roughness:0.8}));
+floor.rotation.x=-Math.PI/2;floor.receiveShadow=true;scene.add(floor);
+const M=(c,o={})=>new THREE.MeshStandardMaterial(Object.assign({color:c,roughness:0.5,metalness:0.2},o));
+const graph=M(0x3a3f45),dark=M(0x24282d),low=M(0x2e3237),cu=M(0xc8794a,{metalness:0.45,roughness:0.32}),cream=M(0xe6dccd,{roughness:0.6});
+const basic=(c,o={})=>new THREE.MeshBasicMaterial(Object.assign({color:c},o));
+const shadowAll=o=>o.traverse(m=>{if(m.isMesh){m.castShadow=true;m.receiveShadow=true}});
+function puckGeo(r,h,b){const pts=[new THREE.Vector2(0,-h/2)];
+  for(let i=0;i<=10;i++){const a=-Math.PI/2+i/10*Math.PI/2;pts.push(new THREE.Vector2(r-b+b*Math.cos(a),-h/2+b+b*Math.sin(a)))}
+  for(let i=0;i<=10;i++){const a=i/10*Math.PI/2;pts.push(new THREE.Vector2(r-b+b*Math.cos(a),h/2-b+b*Math.sin(a)))}
+  pts.push(new THREE.Vector2(0,h/2));return new THREE.LatheGeometry(pts,72)}
+const band=(r,h,start,len,mat)=>new THREE.Mesh(new THREE.CylinderGeometry(r,r,h,48,1,true,start,len),mat);
+
+const bot=new THREE.Group();scene.add(bot);
+const lowerG=new THREE.Group();bot.add(lowerG);
+const lowerM=new THREE.Mesh(puckGeo(0.5,0.45,0.1),low);lowerG.add(lowerM);
+const lring=new THREE.Mesh(new THREE.TorusGeometry(0.502,0.008,8,72),cu);lring.rotation.x=Math.PI/2;lring.position.y=-0.08;lowerG.add(lring);
+const upperG=new THREE.Group();lowerG.add(upperG);
+const RU=0.56,top=0.23;
+upperG.add(new THREE.Mesh(puckGeo(RU,0.46,0.14),graph));
+const uring=new THREE.Mesh(new THREE.TorusGeometry(RU-0.002,0.012,8,72),cu);uring.rotation.x=Math.PI/2;uring.position.y=-0.1;upperG.add(uring);
+const deck=new THREE.Mesh(new THREE.CircleGeometry(0.42,64),cream);deck.rotation.x=-Math.PI/2;deck.position.y=top+0.001;upperG.add(deck);
+const visorM=new THREE.MeshStandardMaterial({color:0x0f1216,roughness:0.12,metalness:0.4,side:THREE.DoubleSide});
+const visor=band(RU+0.006,0.2,-0.62,1.24,visorM);visor.position.y=0.03;upperG.add(visor);
+const eyeG=new THREE.Group();eyeG.position.y=0.03;upperG.add(eyeG);
+const eye=band(RU+0.012,0.09,-0.42,0.84,basic(0xffb347,{side:THREE.DoubleSide}));eyeG.add(eye);
+const pupil=band(RU+0.015,0.03,0.12,0.07,basic(0xffe2b0,{side:THREE.DoubleSide}));pupil.position.y=0.018;eyeG.add(pupil);
+const smile=band(RU+0.016,0.045,-0.26,0.52,basic(0x0f1216,{side:THREE.DoubleSide}));smile.position.y=-0.035;eyeG.add(smile);
+const brow=band(RU+0.012,0.018,-0.2,0.4,basic(0xffb347,{side:THREE.DoubleSide}));brow.position.y=0.085;upperG.add(brow);
+const cheekM=basic(0xf08a6b,{transparent:true,opacity:0});
+for(const a of[-0.52,0.52]){const c=new THREE.Mesh(new THREE.SphereGeometry(0.024,16,10),cheekM);c.scale.z=0.4;c.position.set((RU+0.012)*Math.sin(a),-0.02,(RU+0.012)*Math.cos(a));c.rotation.y=a;upperG.add(c)}
+const shutG=new THREE.Group();upperG.add(shutG);
+const shutter=band(RU+0.03,0.28,-0.78,1.56,new THREE.MeshStandardMaterial({color:0xc8794a,metalness:0.45,roughness:0.32,side:THREE.DoubleSide}));shutter.position.y=0.02;shutG.add(shutter);
+const puck=new THREE.Group();puck.position.set(0,top,0.02);upperG.add(puck);
+const pk=new THREE.Mesh(new THREE.CylinderGeometry(0.1,0.11,0.08,32),dark);pk.position.y=0.04;puck.add(pk);
+const dome=new THREE.Mesh(new THREE.SphereGeometry(0.1,32,12,0,Math.PI*2,0,Math.PI/2),cu);dome.scale.y=0.35;dome.position.y=0.08;puck.add(dome);
+const ringM=basic(0x5dcaa5);const ring=new THREE.Mesh(new THREE.TorusGeometry(0.135,0.013,10,40),ringM);ring.rotation.x=Math.PI/2;ring.position.y=0.012;puck.add(ring);
+const scr=document.createElement('canvas');scr.width=256;scr.height=128;const g2=scr.getContext('2d');
+g2.fillStyle='#10161c';g2.fillRect(0,0,256,128);g2.fillStyle='#c8794a';g2.fillRect(10,12,110,44);g2.fillStyle='#3a3f45';g2.fillRect(136,12,110,44);
+g2.fillStyle='#fff';g2.font='bold 26px Inter, sans-serif';g2.fillText('Clean',30,44);g2.fillText('Dock',160,44);g2.fillStyle='#5dcaa5';g2.font='22px Inter, sans-serif';g2.fillText('Vacuum · 82%',14,96);
+const screen=new THREE.Mesh(new THREE.PlaneGeometry(0.3,0.15),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(scr)}));screen.rotation.x=-Math.PI/2;screen.position.set(-0.06,top+0.003,-0.26);upperG.add(screen);
+const stop=new THREE.Mesh(new THREE.CylinderGeometry(0.04,0.04,0.008,32),M(0xd7362f,{roughness:0.3}));stop.position.set(0.2,top+0.003,-0.26);upperG.add(stop);
+const feelers=[];
+for(const s of[-1,1]){const f=new THREE.Group();f.position.set(0.24*s,top,0.3);upperG.add(f);
+  const st=new THREE.Mesh(new THREE.CylinderGeometry(0.009,0.012,0.24,10),dark);st.position.y=0.12;f.add(st);
+  const tip=new THREE.Mesh(new THREE.SphereGeometry(0.028,16,12),basic(0xffb347));tip.position.y=0.25;f.add(tip);
+  feelers.push({f,s})}
+shadowAll(upperG);shadowAll(lowerM);
+
+function tele(parent,outerLen,n,len,slide,t,mat){const st=[];let par=parent,x0=outerLen-len;
+  for(let i=0;i<n;i++){const g=new THREE.Group();g.position.x=x0;par.add(g);const th=t-0.01*(i+1);const m=new THREE.Mesh(new THREE.BoxGeometry(len,th,th),i%2?mat:cu);m.position.x=len/2;g.add(m);st.push(g);par=g;x0=0}
+  const tip=new THREE.Group();tip.position.x=len;par.add(tip);return{st,tip,outerLen,len,slide}}
+function setTele(T,k){T.st.forEach((g,i)=>g.position.x=(i?0:T.outerLen-T.len)+k*T.slide)}
+const L1=0.33,L2=0.36,WR=0.1,limbs=[];
+for(let i=0;i<6;i++){
+  const th=(30+60*i)*Math.PI/180,phi=th-Math.PI/2;
+  const role=i===0||i===5?'front':(i===2||i===3?'back':'side');
+  const root=new THREE.Group();root.rotation.y=phi;lowerG.add(root);
+  const motor=new THREE.Mesh(new THREE.CylinderGeometry(0.065,0.065,0.1,20),dark);motor.rotation.x=Math.PI/2;root.add(motor);
+  const sh=new THREE.Group();root.add(sh);
+  const up=new THREE.Mesh(new THREE.BoxGeometry(L1,0.075,0.075),dark);up.position.x=L1/2;sh.add(up);
+  const kn=new THREE.Group();kn.position.x=L1;sh.add(kn);
+  kn.add(new THREE.Mesh(new THREE.SphereGeometry(0.052,20,14),cu));
+  const lo=new THREE.Mesh(new THREE.BoxGeometry(L2,0.068,0.068),graph);lo.position.x=L2/2;kn.add(lo);
+  const T=tele(kn,L2,3,0.24,0.22,0.066,graph);
+  const wr=new THREE.Group();T.tip.add(wr);
+  const wheelG=new THREE.Group();wr.add(wheelG);const spin=new THREE.Group();wheelG.add(spin);
+  const tire=new THREE.Mesh(new THREE.CylinderGeometry(WR,WR,0.06,28),M(0x1a1d21,{roughness:0.9}));tire.rotation.z=Math.PI/2;spin.add(tire);
+  const hub=new THREE.Mesh(new THREE.CylinderGeometry(0.045,0.045,0.066,18),cu);hub.rotation.z=Math.PI/2;spin.add(hub);
+  spin.add(new THREE.Mesh(new THREE.BoxGeometry(0.068,0.16,0.02),cu));
+  const fingers=new THREE.Group();fingers.position.x=0.02;wr.add(fingers);
+  for(const[fy,fzz]of[[0.03,0.03],[0.03,-0.03],[-0.03,0.03],[-0.03,-0.03]]){const f=new THREE.Mesh(new THREE.CylinderGeometry(0.014,0.012,0.12,10),cu);f.rotation.z=-Math.PI/2;f.position.set(0.06,fy,fzz);fingers.add(f)}
+  fingers.scale.setScalar(0.001);shadowAll(root);
+  limbs.push({th,phi,role,i,root,sh,kn,T,wr,wheelG,spin,fingers});
+}
+
+const D={lift:0,shut:1,tuck:1,arms:0,look:0,happy:0,reach:0,tilt:0,wink:0,curious:0,wave:0};
+const P=o=>Object.assign({},D,o);const UP={lift:1,shut:0,tuck:0};
+const K=[[0,P({})],[2,P({})],[2.6,P({shut:.55,look:-1,curious:1})],[3.3,P({shut:.55,look:1,curious:1})],[4.0,P({shut:.55,curious:.6})],
+[5.6,P(UP)],[6.0,P({...UP,tilt:1,happy:.6,wave:1})],[6.4,P({...UP,tilt:1,wink:1,happy:.9,wave:1})],[6.9,P({...UP,happy:.4,wave:1})],[7.2,P(UP)],
+[12.2,P(UP)],[13.2,P({...UP,reach:1,curious:.6,look:.6})],[16.8,P({...UP,reach:1,curious:.6,look:.6})],[17.6,P({...UP,happy:.5})],
+[18.3,P({...UP,arms:1,happy:1})],[21.5,P({...UP,arms:1,happy:1})],[22.3,P(UP)],[24,P({})],[24.5,P({})]];
+const LOOP=24.5,ss=x=>x*x*(3-2*x);
+function poseAt(t){for(let i=0;i<K.length-1;i++){const[a,pa]=K[i],[b,pb]=K[i+1];if(t>=a&&t<=b){const k=ss((t-a)/(b-a)),o={};for(const key in pa)o[key]=pa[key]+(pb[key]-pa[key])*k;return o}}return K[0][1]}
+const phases=[[2,'Shell mode','*soft whirr… zzz*'],[4.0,'Peeking out','*dwee?*  (Is it safe?)'],[5.6,'Unfolding','*brrt-brrt!*  (Fine, I\u2019m up!)'],[7.2,'Hello!','*tweedle-wee!*  (Hi! *wink*)'],[12.2,'Scuttling','*trrrip-trip*  (Out of my way, crumbs.)'],[17.2,'Reach test','*whoooo-eep!*  (Look how far I go!)'],[22.3,'Bopping','*bip-bip-bwah!*  (I love this one!)'],[24.5,'Ducking into his shell','*low warble*  (Nap time. Don\u2019t touch my stuff.)']];
+const lerp=(a,b,k)=>a+(b-a)*k,clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+function ik(dx,dy){const d=Math.min(Math.hypot(dx,dy),L1+L2-0.002);const a2=Math.acos(clamp((d*d-L1*L1-L2*L2)/(2*L1*L2),-1,1));const a1=Math.atan2(dy,dx)+Math.acos(clamp((d*d+L1*L1-L2*L2)/(2*L1*d),-1,1));return[a1,-a2]}
+const tags={body:document.getElementById('tagBody'),arm:document.getElementById('tagArm'),leg:document.getElementById('tagLeg')};
+const v=new THREE.Vector3();
+function place(el,obj,op){obj.getWorldPosition(v);v.project(cam);el.style.left=((v.x+1)/2*stage.clientWidth)+'px';el.style.top=((1-v.y)/2*stage.clientHeight)+'px';el.style.opacity=op}
+let t=0,playing=true,last=performance.now(),wheelRot=0,prevX=0,prevZ=0,shown='';
+const phaseEl=document.getElementById('phase'),sayEl=document.getElementById('say');
+function frame(now){
+  const dt=Math.min(0.05,(now-last)/1000);last=now;if(playing)t=(t+dt)%LOOP;
+  const p=poseAt(t);
+  let bounce=0,sway=0;
+  if(t>17.6&&t<22.3){bounce=Math.sin(t*Math.PI*4)*0.035*p.arms;sway=Math.sin(t*Math.PI*2)*0.08*p.arms}
+  const lowerY=lerp(0.225,0.6,1-p.tuck)+bounce;
+  lowerG.position.y=lowerY;lowerG.rotation.z=sway;
+  upperG.position.y=lerp(0.04,0.42,p.lift);upperG.rotation.z=p.tilt*0.12;
+  let x=0,z=0,yaw=0;
+  if(t>=7.2&&t<=12.2){const ph=2*Math.PI*ss((t-7.2)/5),Rr=0.75;x=Rr*(1-Math.cos(ph));z=Rr*Math.sin(ph);yaw=ph}
+  bot.position.set(x,0,z);bot.rotation.y=yaw;
+  wheelRot+=Math.hypot(x-prevX,z-prevZ)/WR;prevX=x;prevZ=z;
+  puck.position.y=lerp(top,top-0.095,p.tuck);
+  shutG.rotation.y=lerp(Math.PI,0,p.shut);
+  const blink=(t%4.7)<0.12&&p.shut<0.2?0.1:1;
+  eyeG.rotation.y=p.look*0.12;eye.scale.y=(1-0.85*p.wink)*blink*(1+0.15*p.curious);
+  smile.visible=p.happy>0.05;smile.scale.y=Math.max(0.01,p.happy);
+  brow.position.y=0.085+p.happy*0.008;brow.rotation.y=p.look*0.1;brow.rotation.z=p.curious*0.12-p.wink*0.1;
+  cheekM.opacity=p.happy*0.85;
+  feelers.forEach(({f,s},i)=>{const wig=Math.sin(now/280+i*1.7)*(0.18+0.25*p.curious+0.3*p.arms);
+    f.rotation.x=lerp(-0.15,-Math.PI/2+0.02,p.tuck)+bounce*2;f.rotation.z=(1-p.tuck)*(wig+0.12*s);f.scale.y=lerp(1,0.85,p.tuck)});
+  const pulse=0.5+0.5*Math.sin(now/300);
+  ringM.color.setRGB(lerp(0.36,1,p.happy),lerp(0.79,0.7*(0.7+0.3*pulse),p.happy),lerp(0.65,0.28,p.happy));
+  const hipH=lowerY-0.1;
+  for(const L of limbs){
+    let[a1,a2]=ik(0.3,-(hipH-WR));
+    a1=lerp(a1,1.45,p.tuck);a2=lerp(a2,-2.95,p.tuck);
+    let hand=0,ext=0;
+    if(L.role!=='side'){const w=Math.sin(now/260+L.i)*0.25;a1=lerp(a1,0.95+w*p.arms,p.arms);a2=lerp(a2,0.55,p.arms);hand=p.arms}
+    if(L.i===0){a1=lerp(a1,1.1+Math.sin(now/150)*0.35,p.wave);a2=lerp(a2,0.5,p.wave);hand=Math.max(hand,p.wave)}
+    if(L.role==='front'){a1=lerp(a1,-0.3,p.reach);a2=lerp(a2,0.2,p.reach);hand=Math.max(hand,p.reach);ext=p.reach}
+    if(L.role==='back'){a1=lerp(a1,1.35,p.reach);a2=lerp(a2,0.1,p.reach);hand=Math.max(hand,p.reach);ext=p.reach}
+    const rad=lerp(0.52,0.3,p.tuck);L.root.position.set(rad*Math.sin(L.th),-0.1,rad*Math.cos(L.th));
+    L.sh.rotation.z=a1;L.kn.rotation.z=a2;L.wr.rotation.z=-(a1+a2);setTele(L.T,ext);
+    L.wheelG.position.set(lerp(0,-0.14,hand),lerp(0,0.1,hand),0);L.wheelG.rotation.y=-L.phi*(1-hand);
+    L.fingers.scale.setScalar(Math.max(0.001,hand));L.spin.rotation.x=wheelRot;
+  }
+  const ph=phases.find(([e])=>t<e)||phases[phases.length-1];
+  if(ph[1]!==shown){phaseEl.textContent=ph[1];sayEl.textContent='\u201c'+ph[2]+'\u201d';shown=ph[1]}
+  if(ctl)ctl.update();R.render(scene,cam);
+  const op=String(clamp(p.reach*1.4-0.2,0,1));
+  place(tags.body,puck,op);place(tags.arm,limbs[2].T.tip,op);place(tags.leg,limbs[0].T.tip,op);
+  requestAnimationFrame(frame);
+}
+const fit=()=>{const w=stage.clientWidth,h=stage.clientHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()};
+new ResizeObserver(fit).observe(stage);fit();
+const playBtn=document.getElementById('play');
+playBtn.onclick=()=>{playing=!playing;playBtn.textContent=playing?'Pause':'Play';if(ctl)ctl.autoRotate=playing};
+document.querySelectorAll('button[data-t]').forEach(b=>b.onclick=()=>{t=+b.dataset.t;prevX=prevZ=0;if(!playing){playing=true;playBtn.textContent='Pause';if(ctl)ctl.autoRotate=true}});
+requestAnimationFrame(frame);
+}
+}
+</script>
+</body>
+</html>
