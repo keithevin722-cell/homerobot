@@ -67,7 +67,7 @@ ul{margin:0;padding-left:18px}li{margin:4px 0}
       <tr><td>High reach</td><td>Any limb pointed up, body up</td><td class="n">≈ 65 cm off the floor</td></tr>
       <tr><td>Side reach</td><td>Any limb out along the floor</td><td class="n">≈ 50 cm from his rim</td></tr>
     </tbody></table>
-    <p style="color:var(--mute);font-size:14px;margin:10px 0 0"><b>Stairs demo:</b> he cleans top-down, standing on the steps below the one he's cleaning (10&quot; deep, 7.75&quot; tall steps, to scale). The face sits between the two front limbs. The eye shutter slides around the rim like an observatory dome. Concept numbers only.</p>
+    <p style="color:var(--mute);font-size:14px;margin:10px 0 0"><b>Stairs demo:</b> he cleans top-down, vacuuming each step with one front hand while a spinning sponge in the other lightly scrubs the riser, standing on the steps below the one he's cleaning (10&quot; deep, 7.75&quot; tall steps, to scale). The face sits between the two front limbs. The eye shutter slides around the rim like an observatory dome. Concept numbers only.</p>
   </section>
   <section class="card"><h2>Why round?</h2>
     <ul>
@@ -173,6 +173,17 @@ for(let i=0;i<6;i++){
 }
 
 
+const spongeG=new THREE.Group();spongeG.position.x=0.03;limbs[0].wr.add(spongeG);spongeG.visible=false;
+const sp=new THREE.Group();spongeG.add(sp);
+const foam=new THREE.Mesh(new THREE.CylinderGeometry(0.075,0.075,0.04,28),M(0xe8d35a,{roughness:0.95}));foam.rotation.x=Math.PI/2;sp.add(foam);
+const pad=new THREE.Mesh(new THREE.CylinderGeometry(0.075,0.075,0.012,28),M(0x3f8f5a,{roughness:0.9}));pad.rotation.x=Math.PI/2;pad.position.z=0.026;sp.add(pad);
+const mark=new THREE.Mesh(new THREE.BoxGeometry(0.12,0.012,0.004),basic(0xf2f6ef));mark.position.z=0.034;sp.add(mark);
+const hubS=new THREE.Mesh(new THREE.CylinderGeometry(0.025,0.025,0.06,12),cu);hubS.rotation.x=Math.PI/2;hubS.position.z=-0.04;sp.add(hubS);
+shadowAll(spongeG);
+const sudM=new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:0.8});const suds=[];
+for(let i=0;i<10;i++){const b=new THREE.Mesh(new THREE.SphereGeometry(0.012+Math.random()*0.01,8,6),sudM);b.visible=false;scene.add(b);suds.push({b,a:Math.random()*6.28,r:0.04+Math.random()*0.06,y:(Math.random()-0.5)*0.16})}
+const wp=new THREE.Vector3(),lookT=new THREE.Vector3();
+
 const RUN=0.847,RISE=0.656,NST=5;
 const stairs=new THREE.Group();scene.add(stairs);stairs.visible=false;
 const riserM=M(0xf4f0e9,{roughness:0.7}),treadM=M(0xb27c48,{roughness:0.6});
@@ -271,7 +282,8 @@ function stairsFrame(now,dt){
     const hipZ=c+0.52*dz;
     let rd,dy,handT=0;
     const cleaning=L.role==='front'&&S.clean;
-    if(cleaning){const tz=-(T-0.5)*RUN;rd=(tz-hipZ)/dz+Math.sin(now/170+L.i)*0.12;dy=Math.min(T,NST+1)*RISE+0.07-hipY;handT=1}
+    if(cleaning&&L.i===0){const tz=-(T-1)*RUN+0.055;rd=(tz-hipZ)/dz;dy=(T-1)*RISE+RISE*0.5+Math.sin(now/260)*0.13-hipY;handT=1}
+    else if(cleaning){const tz=-(T-0.5)*RUN;rd=(tz-hipZ)/dz+Math.sin(now/170+L.i)*0.12;dy=Math.min(T,NST+1)*RISE+0.07-hipY;handT=1}
     else{rd=L.role==='back'?0.2:0.3;const fz=hipZ+rd*dz;const target=stepH(fz)+WR;if(L.fh===undefined)L.fh=target;L.fh+=(target-L.fh)*k;
       let lift=0;if(S.tr)lift=(L.i%2?Math.max(0,Math.sin(Math.PI*S.u*2)):Math.max(0,-Math.sin(Math.PI*S.u*2)))*0.18;dy=L.fh+lift-hipY}
     if(L.hd===undefined)L.hd=0;L.hd+=(handT-L.hd)*Math.min(1,dt*6);
@@ -279,10 +291,14 @@ function stairsFrame(now,dt){
     const[a1,a2]=ik(rd,dy,L2+ext);
     L.root.position.set(0.52*Math.sin(L.th),-0.1,0.52*Math.cos(L.th));
     L.sh.rotation.z=a1;L.kn.rotation.z=a2;L.wr.rotation.z=-(a1+a2);setTele(L.T,ext/0.66);
-    L.wheelG.position.set(lerp(0,-0.14,L.hd),lerp(0,0.1,L.hd),0);L.wheelG.rotation.y=0;L.fingers.scale.setScalar(Math.max(0.001,L.hd));
+    L.wheelG.position.set(lerp(0,-0.14,L.hd),lerp(0,0.1,L.hd),0);L.wheelG.rotation.y=0;L.fingers.scale.setScalar(Math.max(0.001,L.i===0&&cleaning?0:L.hd));
+    if(L.i===0){spongeG.visible=cleaning&&L.hd>0.5;
+      if(spongeG.visible){bot.updateMatrixWorld(true);spongeG.getWorldPosition(wp);lookT.set(wp.x,wp.y,-(T-1)*RUN-1);spongeG.lookAt(lookT);sp.rotation.z+=dt*16;
+        suds.forEach((q,j)=>{q.a+=dt*3;q.b.visible=true;q.b.position.set(wp.x+Math.cos(q.a)*q.r,wp.y+q.y+Math.sin(now/200+j)*0.02,-(T-1)*RUN+0.015);sudM.opacity=0.55+0.25*Math.sin(now/150)})}
+      else suds.forEach(q=>q.b.visible=false)}
   }
   const label=S.done?'Done! All steps clean':S.clean?('Cleaning step '+T+(T>1?' (standing on '+(T-1)+(T-2>0?' and '+(T-2):' and the floor')+')':' (from the floor)')):'Stepping down';
-  if(label!==shown){phaseEl.textContent=label;sayEl.textContent='\u201c'+(S.done?sayTxt[2]:S.clean&&T===6?sayTxt[0]:S.clean?['*whirr-whirr*  (Corners, nosing, riser…)']:sayTxt[1])+'\u201d';shown=label}
+  if(label!==shown){phaseEl.textContent=label;sayEl.textContent='\u201c'+(S.done?sayTxt[2]:S.clean&&T===6?sayTxt[0]:S.clean?['*whirr-swish-swish*  (Vacuum on top, sponge on the front.)']:sayTxt[1])+'\u201d';shown=label}
   if(ctl){const old=ctl.target.clone();ctl.target.lerp(new THREE.Vector3(0,lowerY+0.2,c-0.5),Math.min(1,dt*2));cam.position.add(ctl.target.clone().sub(old));ctl.update()}
   R.render(scene,cam);
   for(const k2 in tags)tags[k2].style.opacity='0';
@@ -291,8 +307,8 @@ function stairsFrame(now,dt){
 function setMode(m){mode=m;document.getElementById('modeR').classList.toggle('on',m==='routine');document.getElementById('modeS').classList.toggle('on',m==='stairs');
   document.getElementById('routineBtns').style.display=m==='routine'?'contents':'none';
   stairs.visible=bigFloor.visible=m==='stairs';floor.visible=m!=='stairs';shown='';
-  limbs.forEach(L=>{L.fh=undefined;L.hd=0});
-  if(m==='stairs'){ts=0;if(ctl){ctl.target.set(0,3.6,-3.9);ctl.autoRotate=false}cam.position.set(3.4,5.6,-6.4)}
+  limbs.forEach(L=>{L.fh=undefined;L.hd=0});spongeG.visible=false;suds.forEach(q=>q.b.visible=false);
+  if(m==='stairs'){ts=0;if(ctl){ctl.target.set(0,3.6,-3.9);ctl.autoRotate=false}cam.position.set(-3.3,4.3,-1.4)}
   else{t=0;bot.position.set(0,0,0);bot.rotation.y=0;cam.position.set(2.6,1.9,3.1);if(ctl){ctl.target.set(0,0.5,0);ctl.autoRotate=playing}}}
 document.getElementById('modeR').onclick=()=>setMode('routine');document.getElementById('modeS').onclick=()=>setMode('stairs');
 document.getElementById('modeR').classList.add('on');

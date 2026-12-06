@@ -18,6 +18,7 @@ Footprint: the body never needs to sit on a single tread. Skitter stands on his 
 2. Clean **top-down**: stand with his feet on the two steps below the target step, body level above them.
 3. Reach up and forward with the front limbs (telescoping) and clean the target step's tread, nosing, corners, and riser.
 4. Step down one step and repeat.
+- **Riser scrub:** while one front hand vacuums the tread, the other holds a **rotating sponge** (soft foam disc with a light scrub pad, spun by a small motor) and lightly scrubs the riser (front face of the step) in up-and-down passes, staying clear of the nosing. Light pressure only (force-limited), damp not wet; drips are caught on the uncleaned step below.
 - Top-down means dust and any drips fall onto steps not cleaned yet, never onto clean ones.
 - Reach needed per step: up ~8 in (rise) + forward ~10–12 in (run): within a front limb's ~16 in total reach.
 - The top landing is cleaned from the top step like a floor; the bottom step from the floor.
@@ -58,7 +59,7 @@ Skitter cleans every floor in the house, not just the stairs: all rooms, hallway
 
 ## Tool changer
 - Bayonet twist-lock with magnets for alignment; pogo pins for powered tools.
-- Tools: crevice nozzle, dusting brush, wide floor head, spinning edge brush, pet-hair turbo head.
+- Tools: crevice nozzle, dusting brush, wide floor head, spinning edge brush, pet-hair turbo head, rotating riser sponge.
 
 ## Wash & scrub (wet cleaning)
 - Clean-water tank (~250 ml) with a small 12V diaphragm pump; spray line runs up the arm to the tool tip.
