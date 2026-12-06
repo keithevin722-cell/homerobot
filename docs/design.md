@@ -59,7 +59,7 @@ Skitter cleans every floor in the house, not just the stairs: all rooms, hallway
 
 ## Tool changer
 - Bayonet twist-lock with magnets for alignment; pogo pins for powered tools.
-- Tools: crevice nozzle, dusting brush, wide floor head, spinning edge brush, pet-hair turbo head, rotating riser sponge.
+- Tools: crevice nozzle, dusting brush, wide floor head, spinning edge brush, pet-hair turbo head, rotating riser sponge, spot steamer.
 
 ## Wash & scrub (wet cleaning)
 - Clean-water tank (~250 ml) with a small 12V diaphragm pump; spray line runs up the arm to the tool tip.
@@ -165,6 +165,19 @@ Like a crab pulling into its shell, Skitter tucks into a closed box:
 - A one-step fall takes ~0.2 s, so the tuck may only be partly done: the **shell itself must protect him passively.**
 - **Passive protection:** TPU corner bumpers and rubber edge strips on the chamfers; electronics bay on rubber shock mounts; Jetson and battery strapped low and central; water tanks with check valves so they don't spill; lidar puck recessed.
 - **After a fall:** stays shelled, checks every joint and sensor, sends a phone alert ("I took a tumble on step 6 — all OK / left knee servo not responding"), then peeks out and only unfolds if everything checks out.
+
+## Spot steamer (stubborn dirt)
+- **Tool head in the carousel:** a small "flash" steamer — a tiny aluminum heater block (~150 W) that turns a few drops of clean water into steam on demand, through a short nozzle with a soft brush ring. No boiler, so little hot water is ever on board.
+- **Use:** only for marked stubborn spots (dried mud, sticky spills): steam bursts 10–20 s, let it soak, then scrub with the sponge/brush and vacuum up the moisture.
+- **Power reality:** steam is power-hungry. ~150 W from the 4S pack ≈ 2–3% battery per spot; heat-up ~20–30 s. Not for whole-floor steaming. Optional: top up the battery at the dock afterward.
+- **Floors:** sealed tile, stone, vinyl, and carpet spots only. **Never on hardwood, laminate, or unsealed floors** (steam warps them); floor type from the map/camera.
+- **Safety (pets & people):**
+  - Steam only when the camera/lidar see no pet or person within ~1 m; stops instantly if one approaches.
+  - Nozzle points down only, shielded by the brush ring; never above floor level.
+  - Thermal fuse + temperature sensor on the heater; auto-off after 30 s per burst.
+  - Protect mode (fall/tip): heater cut instantly, steam valve closes.
+  - Hot tool returns to the carousel only after cooling below ~45°C; carousel slot is insulated.
+- Asks first: "Found a sticky spot in the kitchen. Steam it?" (optional setting).
 
 ## Belly storage (v2 notes, superseded by the internal carousel above)
 - Rotating carousel under the shell holds the dry + wet tools.
