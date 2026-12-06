@@ -73,7 +73,14 @@ Skitter cleans every floor in the house, not just the stairs: all rooms, hallway
   - Collapsing the body lowers the carousel with it; tool slots are short enough to fit the collapsed height.
   - Battery and water tanks sit below the carousel, in the base, for a low center of gravity.
 
-## Wheel-hand feet (every limb)
+## Shoulder arms (v4: six limbs)
+- Two extra arms mounted on the sides of the **upper shell**, so they rise with the telescoping body and reach higher (counter edges, shelves, door handles).
+- Each: shoulder swivel + lift, elbow, wrist, and a 4-finger hand with palm suction (no wheel). 5 servos per arm.
+- The 4 lower limbs keep wheel-hands for driving/walking/climbing; the shoulder arms do the handling, so Skitter can drive and work at the same time.
+- Tuck flat against the upper shell sides in shell mode; folded before stepping (interlock).
+- Cost: +10 servos, ~+400 g.
+
+## Wheel-hand feet (every lower limb)
 Each limb ends in a **wheel-hand**: a motorized wheel that flips up and tucks behind the wrist, uncovering a 4-finger hand.
 - **Wheel mode:** wheel down, fingers folded flat around the hub. Fast, quiet driving on floors.
 - **Walk mode:** wheel tucked, fingers spread into a 4-point foot with TPU pads. Fingertips can hook a stair nose for extra grip when climbing; better on carpet edges and thresholds.

@@ -44,7 +44,7 @@ button.on{background:var(--cu);border-color:var(--cu);color:#fff}
   <button data-t="11">Bop</button>
   <button data-t="15.5">Duck</button>
 </div>
-<p class="note">A concept model of the current design: telescoping graphite body, copper shutter over the eye, sensor puck with light ring, touchscreen and stop button on top, carousel door on the side, and four limbs with wheel-hands (front hands show fingers when used as arms).</p>
+<p class="note">A concept model of the current design: telescoping graphite body, copper shutter over the eye, sensor puck with light ring, touchscreen and stop button on top, carousel door on the side, four lower limbs with wheel-hands (front hands show fingers when used as arms), and two shoulder arms with four-finger hands on the upper body.</p>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
 <script>
@@ -128,6 +128,20 @@ for(const sx of[1,-1])for(const sz of[1,-1]){
   shadowAll(root);
   limbs.push({front:sz>0,sh,kn,wr,wheelG,spin,fingers});
 }
+const UA1=0.28,UA2=0.26,uArms=[];
+for(const sx of[1,-1]){
+  const root=new THREE.Group();root.position.set(0.56*sx,-0.02,0.12);if(sx<0)root.rotation.y=Math.PI;upperG.add(root);
+  const mt=new THREE.Mesh(new THREE.CylinderGeometry(0.06,0.06,0.09,20),dark);mt.rotation.x=Math.PI/2;root.add(mt);
+  const sh=new THREE.Group();root.add(sh);
+  const a=new THREE.Mesh(new THREE.BoxGeometry(UA1,0.065,0.065),dark);a.position.x=UA1/2;sh.add(a);
+  const el=new THREE.Group();el.position.x=UA1;sh.add(el);
+  el.add(new THREE.Mesh(new THREE.SphereGeometry(0.045,18,12),cu));
+  const b=new THREE.Mesh(new THREE.BoxGeometry(UA2,0.055,0.055),graph);b.position.x=UA2/2;el.add(b);
+  const hand=new THREE.Group();hand.position.x=UA2;el.add(hand);
+  hand.add(new THREE.Mesh(new THREE.SphereGeometry(0.04,16,10),dark));
+  for(const[fy,fzz]of[[0.025,0.025],[0.025,-0.025],[-0.025,0.025],[-0.025,-0.025]]){const f=new THREE.Mesh(new THREE.CylinderGeometry(0.012,0.01,0.09,10),cu);f.rotation.z=-Math.PI/2;f.position.set(0.06,fy,fzz);hand.add(f)}
+  shadowAll(root);uArms.push({sh,el,hand});
+}
 const P=(lift,shut,tuck,arms,look,happy)=>({lift,shut,tuck,arms,look,happy});
 const K=[[0,P(0,1,1,0,0,0)],[2,P(0,1,1,0,0,0)],[2.7,P(0,0.55,1,0,-1,0)],[3.4,P(0,0.55,1,0,1,0)],[4.1,P(0,0.55,1,0,0,0)],[5.8,P(1,0,0,0,0,0)],[11,P(1,0,0,0,0,0)],[11.8,P(1,0,0,1,0,1)],[15,P(1,0,0,1,0,1)],[15.8,P(1,0,0,0,0,0)],[17.5,P(0,1,1,0,0,0)],[18,P(0,1,1,0,0,0)]];
 const LOOP=18,ss=x=>x*x*(3-2*x);
@@ -166,6 +180,12 @@ function frame(now){
     L.fingers.scale.setScalar(Math.max(0.001,arm));
     L.spin.rotation.x=wheelRot;
   }
+  uArms.forEach((U,i)=>{
+    let s1=lerp(-1.25,-1.55,p.tuck),s2=lerp(1.1,3.0,p.tuck);
+    const wave=Math.sin(now/220+i*Math.PI)*0.35;
+    s1=lerp(s1,0.6+wave,p.arms);s2=lerp(s2,0.9,p.arms);
+    U.sh.rotation.z=s1;U.el.rotation.z=s2;U.hand.rotation.x=p.arms*Math.sin(now/180)*0.6;
+  });
   const label=(phases.find(([e])=>t<e)||phases[phases.length-1])[1];
   if(label!==shownPhase){phaseEl.textContent=label;shownPhase=label}
   if(ctl)ctl.update();R.render(scene,cam);requestAnimationFrame(frame);
