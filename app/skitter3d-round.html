@@ -16,13 +16,13 @@
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
-header{background:#2f343a;color:#eceae6;border-bottom:4px solid var(--cu);padding:20px max(4vw,16px)}
+header{background:#4b3b2f;color:#f3eadb;border-bottom:4px solid #d9a441;padding:20px max(4vw,16px)}
 h1{font:700 clamp(30px,5vw,44px)/1.05 Sora,Inter,sans-serif;margin:0}
 h2{font:700 20px Sora,Inter,sans-serif;margin:0 0 8px}
 header p{margin:6px 0 0;color:#b9b6b0}
 .stage{position:relative;height:clamp(380px,64vh,660px);background:light-dark(#e6dfd5,#1b1e22);overflow:hidden}
 .stage canvas{display:block;width:100%;height:100%;touch-action:none}
-.phase{position:absolute;left:16px;top:14px;background:#2f343a;color:#ffd08a;font:600 15px Sora,sans-serif;padding:6px 14px;border-radius:18px;border:1px solid var(--cu)}
+.phase{position:absolute;left:16px;top:14px;background:#4b3b2f;color:#ffd08a;font:600 15px Sora,sans-serif;padding:6px 14px;border-radius:18px;border:1px solid var(--cu)}
 .say{position:absolute;left:16px;top:54px;max-width:70%;background:#fffaf2;color:#2a2520;font-size:14px;padding:6px 12px;border-radius:14px;border:1px solid #e0cdb8}
 .tag{position:absolute;transform:translate(-50%,-130%);background:#2f343a;color:#fff;font:600 13px Inter,sans-serif;padding:3px 9px;border-radius:10px;border:1px solid #ffb347;white-space:nowrap;pointer-events:none;opacity:0}
 .hint{position:absolute;right:16px;bottom:12px;font-size:13px;color:var(--mute)}
@@ -41,7 +41,7 @@ ul{margin:0;padding-left:18px}li{margin:4px 0}
 </style>
 </head>
 <body>
-<header><h1>Skitter, round edition</h1><p>A smooth round shell with six identical limbs spaced evenly around him, like a crab.</p></header>
+<header><h1>Skitter, round edition</h1><p>A smooth round shell with six identical limbs spaced evenly around him, like a crab. Now in sage, terracotta and sand.</p></header>
 <div class="stage" id="stage">
   <div class="phase" id="phase">Shell mode</div>
   <div class="say" id="say">…</div>
@@ -100,7 +100,7 @@ const fill=new THREE.DirectionalLight(0xffd9b8,0.35);fill.position.set(-3,2,-2);
 const floor=new THREE.Mesh(new THREE.CircleGeometry(4.5,64),new THREE.MeshStandardMaterial({color:0xb9824f,roughness:0.8}));
 floor.rotation.x=-Math.PI/2;floor.receiveShadow=true;scene.add(floor);
 const M=(c,o={})=>new THREE.MeshStandardMaterial(Object.assign({color:c,roughness:0.5,metalness:0.2},o));
-const graph=M(0x3a3f45),dark=M(0x24282d),low=M(0x2e3237),cu=M(0xc8794a,{metalness:0.45,roughness:0.32}),cream=M(0xe6dccd,{roughness:0.6});
+const graph=M(0x93a88c,{roughness:0.55,metalness:0.05}),dark=M(0x5c4535,{roughness:0.6,metalness:0.05}),low=M(0xc47a55,{roughness:0.6,metalness:0.05}),cu=M(0xd9a441,{metalness:0.25,roughness:0.4}),cream=M(0xf0e4cc,{roughness:0.65});
 const basic=(c,o={})=>new THREE.MeshBasicMaterial(Object.assign({color:c},o));
 const shadowAll=o=>o.traverse(m=>{if(m.isMesh){m.castShadow=true;m.receiveShadow=true}});
 function puckGeo(r,h,b){const pts=[new THREE.Vector2(0,-h/2)];
@@ -118,17 +118,17 @@ const RU=0.56,top=0.23;
 upperG.add(new THREE.Mesh(puckGeo(RU,0.46,0.14),graph));
 const uring=new THREE.Mesh(new THREE.TorusGeometry(RU-0.002,0.012,8,72),cu);uring.rotation.x=Math.PI/2;uring.position.y=-0.1;upperG.add(uring);
 const deck=new THREE.Mesh(new THREE.CircleGeometry(0.42,64),cream);deck.rotation.x=-Math.PI/2;deck.position.y=top+0.001;upperG.add(deck);
-const visorM=new THREE.MeshStandardMaterial({color:0x0f1216,roughness:0.12,metalness:0.4,side:THREE.DoubleSide});
+const visorM=new THREE.MeshStandardMaterial({color:0x2a1f19,roughness:0.12,metalness:0.4,side:THREE.DoubleSide});
 const visor=band(RU+0.006,0.2,-0.62,1.24,visorM);visor.position.y=0.03;upperG.add(visor);
 const eyeG=new THREE.Group();eyeG.position.y=0.03;upperG.add(eyeG);
 const eye=band(RU+0.012,0.09,-0.42,0.84,basic(0xffb347,{side:THREE.DoubleSide}));eyeG.add(eye);
 const pupil=band(RU+0.015,0.03,0.12,0.07,basic(0xffe2b0,{side:THREE.DoubleSide}));pupil.position.y=0.018;eyeG.add(pupil);
-const smile=band(RU+0.016,0.045,-0.26,0.52,basic(0x0f1216,{side:THREE.DoubleSide}));smile.position.y=-0.035;eyeG.add(smile);
+const smile=band(RU+0.016,0.045,-0.26,0.52,basic(0x2a1f19,{side:THREE.DoubleSide}));smile.position.y=-0.035;eyeG.add(smile);
 const brow=band(RU+0.012,0.018,-0.2,0.4,basic(0xffb347,{side:THREE.DoubleSide}));brow.position.y=0.085;upperG.add(brow);
 const cheekM=basic(0xf08a6b,{transparent:true,opacity:0});
 for(const a of[-0.52,0.52]){const c=new THREE.Mesh(new THREE.SphereGeometry(0.024,16,10),cheekM);c.scale.z=0.4;c.position.set((RU+0.012)*Math.sin(a),-0.02,(RU+0.012)*Math.cos(a));c.rotation.y=a;upperG.add(c)}
 const shutG=new THREE.Group();upperG.add(shutG);
-const shutter=band(RU+0.03,0.28,-0.78,1.56,new THREE.MeshStandardMaterial({color:0xc8794a,metalness:0.45,roughness:0.32,side:THREE.DoubleSide}));shutter.position.y=0.02;shutG.add(shutter);
+const shutter=band(RU+0.03,0.28,-0.78,1.56,new THREE.MeshStandardMaterial({color:0xb5653f,metalness:0.1,roughness:0.5,side:THREE.DoubleSide}));shutter.position.y=0.02;shutG.add(shutter);
 const puck=new THREE.Group();puck.position.set(0,top,0.02);upperG.add(puck);
 const pk=new THREE.Mesh(new THREE.CylinderGeometry(0.1,0.11,0.08,32),dark);pk.position.y=0.04;puck.add(pk);
 const dome=new THREE.Mesh(new THREE.SphereGeometry(0.1,32,12,0,Math.PI*2,0,Math.PI/2),cu);dome.scale.y=0.35;dome.position.y=0.08;puck.add(dome);
@@ -163,7 +163,7 @@ for(let i=0;i<6;i++){
   const T=tele(kn,L2,3,0.24,0.22,0.066,graph);
   const wr=new THREE.Group();T.tip.add(wr);
   const wheelG=new THREE.Group();wr.add(wheelG);const spin=new THREE.Group();wheelG.add(spin);
-  const tire=new THREE.Mesh(new THREE.CylinderGeometry(WR,WR,0.06,28),M(0x1a1d21,{roughness:0.9}));tire.rotation.z=Math.PI/2;spin.add(tire);
+  const tire=new THREE.Mesh(new THREE.CylinderGeometry(WR,WR,0.06,28),M(0x3b2f27,{roughness:0.9}));tire.rotation.z=Math.PI/2;spin.add(tire);
   const hub=new THREE.Mesh(new THREE.CylinderGeometry(0.045,0.045,0.066,18),cu);hub.rotation.z=Math.PI/2;spin.add(hub);
   spin.add(new THREE.Mesh(new THREE.BoxGeometry(0.068,0.16,0.02),cu));
   const fingers=new THREE.Group();fingers.position.x=0.02;wr.add(fingers);

@@ -28,3 +28,13 @@ An original crab-inspired home robot.
 
 ## Expressive features
 - One wide amber eye with a tilting light "brow", glowing cheeks, and two wiggly copper-tipped feelers (crab antennae) on the top corners; head tilt via the upper shell.
+
+## Paint (earth tones)
+- Upper shell: soft sage green (#93A88C), satin
+- Lower shell: warm terracotta (#C47A55)
+- Top deck: sand/cream (#F0E4CC)
+- Limbs: cocoa brown (#5C4535) upper segments, sage forearms
+- Joints, rims, feeler tips: ochre/mustard (#D9A441)
+- Eye shutter: deep terracotta (#B5653F); visor: espresso (#2A1F19) so the amber eye pops
+- Tires: dark walnut (#3B2F27); cheeks: soft coral glow
+- Finish: matte-satin, no gloss; rounded edges catch light softly
