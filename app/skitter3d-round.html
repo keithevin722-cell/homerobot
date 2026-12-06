@@ -30,6 +30,7 @@ header p{margin:6px 0 0;color:#b9b6b0}
 button{font:600 15px Inter,sans-serif;min-height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
 button:focus-visible{outline:3px solid #ffb347;outline-offset:2px}
 #play{background:#2f343a;color:#fff;border-color:#2f343a}
+button.mode.on{background:var(--cu);border-color:var(--cu);color:#fff}
 .cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;padding:0 max(4vw,16px) 28px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
 table{width:100%;border-collapse:collapse;font-size:15px}
@@ -51,9 +52,11 @@ ul{margin:0;padding-left:18px}li{margin:4px 0}
 </div>
 <div class="bar">
   <button id="play">Pause</button>
+  <button id="modeR" class="mode">Routine</button><button id="modeS" class="mode">Stairs demo</button>
+  <span id="routineBtns" style="display:contents">
   <button data-t="0">Shell</button><button data-t="2">Peek</button><button data-t="4.4">Unfold</button>
   <button data-t="5.6">Hello</button><button data-t="7.2">Scuttle</button><button data-t="12.3">Reach test</button>
-  <button data-t="17.6">Bop</button><button data-t="22.3">Duck</button>
+  <button data-t="17.6">Bop</button><button data-t="22.3">Duck</button></span>
 </div>
 <div class="cols">
   <section class="card"><h2>Round layout</h2>
@@ -64,7 +67,7 @@ ul{margin:0;padding-left:18px}li{margin:4px 0}
       <tr><td>High reach</td><td>Any limb pointed up, body up</td><td class="n">≈ 65 cm off the floor</td></tr>
       <tr><td>Side reach</td><td>Any limb out along the floor</td><td class="n">≈ 50 cm from his rim</td></tr>
     </tbody></table>
-    <p style="color:var(--mute);font-size:14px;margin:10px 0 0">The face sits between the two front limbs. The eye shutter slides around the rim like an observatory dome. Concept numbers only.</p>
+    <p style="color:var(--mute);font-size:14px;margin:10px 0 0"><b>Stairs demo:</b> he cleans top-down, standing on the steps below the one he's cleaning (10&quot; deep, 7.75&quot; tall steps, to scale). The face sits between the two front limbs. The eye shutter slides around the rim like an observatory dome. Concept numbers only.</p>
   </section>
   <section class="card"><h2>Why round?</h2>
     <ul>
@@ -169,6 +172,18 @@ for(let i=0;i<6;i++){
   limbs.push({th,phi,role,i,root,sh,kn,T,wr,wheelG,spin,fingers});
 }
 
+
+const RUN=0.847,RISE=0.656,NST=5;
+const stairs=new THREE.Group();scene.add(stairs);stairs.visible=false;
+const riserM=M(0xf4f0e9,{roughness:0.7}),treadM=M(0xb27c48,{roughness:0.6});
+for(let i=1;i<=NST+1;i++){const d=i<=NST?RUN:3.0,zc=i<=NST?-(i-0.5)*RUN:-(NST*RUN+1.5);
+  const b=new THREE.Mesh(new THREE.BoxGeometry(2.6,i*RISE-0.035,d),riserM);b.position.set(0,(i*RISE-0.035)/2,zc);b.receiveShadow=b.castShadow=true;stairs.add(b);
+  const tr=new THREE.Mesh(new THREE.BoxGeometry(2.6,0.035,d+0.06),treadM);tr.position.set(0,i*RISE-0.0175,zc+0.03);tr.receiveShadow=tr.castShadow=true;stairs.add(tr)}
+const bigFloor=new THREE.Mesh(new THREE.PlaneGeometry(14,14),new THREE.MeshStandardMaterial({color:0xb9824f,roughness:0.8}));bigFloor.rotation.x=-Math.PI/2;bigFloor.position.z=-2;bigFloor.receiveShadow=true;bigFloor.visible=false;scene.add(bigFloor);
+function stepH(z){if(z>=0)return 0;return Math.min(NST+1,Math.floor(-z/RUN)+1)*RISE}
+const TCL=3.2,TTR=1.6,SLOOP=6*TCL+5*TTR+3;
+function stairState(ts){for(let k=0;k<6;k++){const T=6-k;if(ts<TCL)return{s:T,T,clean:true,u:ts/TCL,tr:false};ts-=TCL;
+  if(k<5){if(ts<TTR)return{s:T-ss(ts/TTR),T,clean:false,u:ts/TTR,tr:true};ts-=TTR}}return{s:1,T:1,clean:false,u:ts/3,tr:false,done:true}}
 const D={lift:0,shut:1,tuck:1,arms:0,look:0,happy:0,reach:0,tilt:0,wink:0,curious:0,wave:0};
 const P=o=>Object.assign({},D,o);const UP={lift:1,shut:0,tuck:0};
 const K=[[0,P({})],[2,P({})],[2.6,P({shut:.55,look:-1,curious:1})],[3.3,P({shut:.55,look:1,curious:1})],[4.0,P({shut:.55,curious:.6})],
@@ -179,14 +194,15 @@ const LOOP=24.5,ss=x=>x*x*(3-2*x);
 function poseAt(t){for(let i=0;i<K.length-1;i++){const[a,pa]=K[i],[b,pb]=K[i+1];if(t>=a&&t<=b){const k=ss((t-a)/(b-a)),o={};for(const key in pa)o[key]=pa[key]+(pb[key]-pa[key])*k;return o}}return K[0][1]}
 const phases=[[2,'Shell mode','*soft whirr… zzz*'],[4.0,'Peeking out','*dwee?*  (Is it safe?)'],[5.6,'Unfolding','*brrt-brrt!*  (Fine, I\u2019m up!)'],[7.2,'Hello!','*tweedle-wee!*  (Hi! *wink*)'],[12.2,'Scuttling','*trrrip-trip*  (Out of my way, crumbs.)'],[17.2,'Reach test','*whoooo-eep!*  (Look how far I go!)'],[22.3,'Bopping','*bip-bip-bwah!*  (I love this one!)'],[24.5,'Ducking into his shell','*low warble*  (Nap time. Don\u2019t touch my stuff.)']];
 const lerp=(a,b,k)=>a+(b-a)*k,clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
-function ik(dx,dy){const d=Math.min(Math.hypot(dx,dy),L1+L2-0.002);const a2=Math.acos(clamp((d*d-L1*L1-L2*L2)/(2*L1*L2),-1,1));const a1=Math.atan2(dy,dx)+Math.acos(clamp((d*d+L1*L1-L2*L2)/(2*L1*d),-1,1));return[a1,-a2]}
+function ik(dx,dy,l2=L2){const d=Math.min(Math.hypot(dx,dy),L1+l2-0.002);const a2=Math.acos(clamp((d*d-L1*L1-l2*l2)/(2*L1*l2),-1,1));const a1=Math.atan2(dy,dx)+Math.acos(clamp((d*d+L1*L1-l2*l2)/(2*L1*d),-1,1));return[a1,-a2]}
 const tags={body:document.getElementById('tagBody'),arm:document.getElementById('tagArm'),leg:document.getElementById('tagLeg')};
 const v=new THREE.Vector3();
 function place(el,obj,op){obj.getWorldPosition(v);v.project(cam);el.style.left=((v.x+1)/2*stage.clientWidth)+'px';el.style.top=((1-v.y)/2*stage.clientHeight)+'px';el.style.opacity=op}
-let t=0,playing=true,last=performance.now(),wheelRot=0,prevX=0,prevZ=0,shown='';
+let mode='routine',ts=0,t=0,playing=true,last=performance.now(),wheelRot=0,prevX=0,prevZ=0,shown='';
 const phaseEl=document.getElementById('phase'),sayEl=document.getElementById('say');
 function frame(now){
-  const dt=Math.min(0.05,(now-last)/1000);last=now;if(playing)t=(t+dt)%LOOP;
+  const dt=Math.min(0.05,(now-last)/1000);last=now;if(playing){if(mode==='stairs')ts=(ts+dt)%SLOOP;else t=(t+dt)%LOOP}
+  if(mode==='stairs'){stairsFrame(now,dt);return}
   const p=poseAt(t);
   let bounce=0,sway=0;
   if(t>17.6&&t<22.3){bounce=Math.sin(t*Math.PI*4)*0.035*p.arms;sway=Math.sin(t*Math.PI*2)*0.08*p.arms}
@@ -229,10 +245,61 @@ function frame(now){
   place(tags.body,puck,op);place(tags.arm,limbs[2].T.tip,op);place(tags.leg,limbs[0].T.tip,op);
   requestAnimationFrame(frame);
 }
+
+const sayTxt=[['*dwee-oo…*  (Top step first. Dirt falls down, not on my clean steps.)'],['*brrt.*  (Down one.)'],['*bip-bip-bwah!*  (Whole staircase! Victory shuffle.)']];
+function face(p,now,bounce){
+  puck.position.y=lerp(top,top-0.095,p.tuck);shutG.rotation.y=lerp(Math.PI,0,p.shut);
+  const blink=(now/1000%4.7)<0.12?0.1:1;
+  eyeG.rotation.y=p.look*0.12;eye.scale.y=(1-0.85*p.wink)*blink*(1+0.15*p.curious);
+  smile.visible=p.happy>0.05;smile.scale.y=Math.max(0.01,p.happy);
+  brow.position.y=0.085+p.happy*0.008;brow.rotation.y=p.look*0.1;brow.rotation.z=p.curious*0.12;
+  cheekM.opacity=p.happy*0.85;
+  feelers.forEach(({f,s},i)=>{const wig=Math.sin(now/280+i*1.7)*(0.18+0.25*p.curious+0.3*p.happy);f.rotation.x=-0.15+bounce*2;f.rotation.z=wig+0.12*s;f.scale.y=1});
+  const pulse=0.5+0.5*Math.sin(now/300);ringM.color.setRGB(lerp(0.36,1,p.happy),lerp(0.79,0.7*(0.7+0.3*pulse),p.happy),lerp(0.65,0.28,p.happy));
+}
+function stairsFrame(now,dt){
+  const S=stairState(ts),T=S.T;
+  const c=-(S.s-2)*RUN+0.15;
+  const bounce=S.done?Math.sin(now/120)*0.03:0;
+  const lowerY=Math.max(0,S.s-1)*RISE+0.305+bounce;
+  bot.position.set(0,0,c);bot.rotation.y=Math.PI;lowerG.position.y=lowerY;lowerG.rotation.z=S.done?Math.sin(now/240)*0.08:0;
+  upperG.position.y=0.27;upperG.rotation.z=0;
+  face({tuck:0,shut:0,look:S.clean?Math.sin(now/700)*0.5:0,happy:S.done?1:0.2,curious:S.clean?0.5:0.2,wink:0},now,bounce);
+  const hipY=lowerY-0.1,k=Math.min(1,dt*10);
+  for(const L of limbs){
+    const dx=-Math.sin(L.th),dz=-Math.cos(L.th);
+    const hipZ=c+0.52*dz;
+    let rd,dy,handT=0;
+    const cleaning=L.role==='front'&&S.clean;
+    if(cleaning){const tz=-(T-0.5)*RUN;rd=(tz-hipZ)/dz+Math.sin(now/170+L.i)*0.12;dy=Math.min(T,NST+1)*RISE+0.07-hipY;handT=1}
+    else{rd=L.role==='back'?0.2:0.3;const fz=hipZ+rd*dz;const target=stepH(fz)+WR;if(L.fh===undefined)L.fh=target;L.fh+=(target-L.fh)*k;
+      let lift=0;if(S.tr)lift=(L.i%2?Math.max(0,Math.sin(Math.PI*S.u*2)):Math.max(0,-Math.sin(Math.PI*S.u*2)))*0.18;dy=L.fh+lift-hipY}
+    if(L.hd===undefined)L.hd=0;L.hd+=(handT-L.hd)*Math.min(1,dt*6);
+    const d=Math.hypot(rd,dy),ext=clamp(d-(L1+L2-0.03),0,0.66);
+    const[a1,a2]=ik(rd,dy,L2+ext);
+    L.root.position.set(0.52*Math.sin(L.th),-0.1,0.52*Math.cos(L.th));
+    L.sh.rotation.z=a1;L.kn.rotation.z=a2;L.wr.rotation.z=-(a1+a2);setTele(L.T,ext/0.66);
+    L.wheelG.position.set(lerp(0,-0.14,L.hd),lerp(0,0.1,L.hd),0);L.wheelG.rotation.y=0;L.fingers.scale.setScalar(Math.max(0.001,L.hd));
+  }
+  const label=S.done?'Done! All steps clean':S.clean?('Cleaning step '+T+(T>1?' (standing on '+(T-1)+(T-2>0?' and '+(T-2):' and the floor')+')':' (from the floor)')):'Stepping down';
+  if(label!==shown){phaseEl.textContent=label;sayEl.textContent='\u201c'+(S.done?sayTxt[2]:S.clean&&T===6?sayTxt[0]:S.clean?['*whirr-whirr*  (Corners, nosing, riser…)']:sayTxt[1])+'\u201d';shown=label}
+  if(ctl){const old=ctl.target.clone();ctl.target.lerp(new THREE.Vector3(0,lowerY+0.2,c-0.5),Math.min(1,dt*2));cam.position.add(ctl.target.clone().sub(old));ctl.update()}
+  R.render(scene,cam);
+  for(const k2 in tags)tags[k2].style.opacity='0';
+  requestAnimationFrame(frame);
+}
+function setMode(m){mode=m;document.getElementById('modeR').classList.toggle('on',m==='routine');document.getElementById('modeS').classList.toggle('on',m==='stairs');
+  document.getElementById('routineBtns').style.display=m==='routine'?'contents':'none';
+  stairs.visible=bigFloor.visible=m==='stairs';floor.visible=m!=='stairs';shown='';
+  limbs.forEach(L=>{L.fh=undefined;L.hd=0});
+  if(m==='stairs'){ts=0;if(ctl){ctl.target.set(0,3.6,-3.9);ctl.autoRotate=false}cam.position.set(3.4,5.6,-6.4)}
+  else{t=0;bot.position.set(0,0,0);bot.rotation.y=0;cam.position.set(2.6,1.9,3.1);if(ctl){ctl.target.set(0,0.5,0);ctl.autoRotate=playing}}}
+document.getElementById('modeR').onclick=()=>setMode('routine');document.getElementById('modeS').onclick=()=>setMode('stairs');
+document.getElementById('modeR').classList.add('on');
 const fit=()=>{const w=stage.clientWidth,h=stage.clientHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()};
 new ResizeObserver(fit).observe(stage);fit();
 const playBtn=document.getElementById('play');
-playBtn.onclick=()=>{playing=!playing;playBtn.textContent=playing?'Pause':'Play';if(ctl)ctl.autoRotate=playing};
+playBtn.onclick=()=>{playing=!playing;playBtn.textContent=playing?'Pause':'Play';if(ctl)ctl.autoRotate=playing&&mode==='routine'};
 document.querySelectorAll('button[data-t]').forEach(b=>b.onclick=()=>{t=+b.dataset.t;prevX=prevZ=0;if(!playing){playing=true;playBtn.textContent='Pause';if(ctl)ctl.autoRotate=true}});
 requestAnimationFrame(frame);
 }
