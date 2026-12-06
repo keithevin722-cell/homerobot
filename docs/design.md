@@ -90,7 +90,9 @@ Each limb ends in a **wheel-hand**: a motorized wheel that flips up and tucks be
 - **Pinch valves (palm suction):** a short TPU tube section printed into the palm; a cam presses it shut. The cam rides on the finger servo: first ~20° of travel opens suction, the rest closes the fingers (suction stays on) — no extra valve motor.
 - **Rotary selector valve (body):** printed plug valve under the carousel routes the vacuum to: main nozzle / limb 1–4 palms / dirty-water tank. One small servo turns it.
 - **Check valves (water):** printed TPU duckbill valves on the clean and dirty tanks so they can't spill in a fall (protect mode).
-- **Making prints airtight/watertight:** PETG at 100% infill for valve bodies, 4+ walls, slightly hotter nozzle (~245°C), 0.15 mm layers; water parts get a thin epoxy coat inside. TPU 95A for seals, sleeves and flexures.
+- **Air parts (vacuum, palm suction):** small leaks are OK — a strong, high-flow blower makes up for them. Print normally (PETG, 3–4 walls, 30–40% infill); only the valve seats need to be smooth.
+- **Water parts must stay sealed** (they sit near electronics): PETG at 100% infill, 4+ walls, ~245°C, 0.15 mm layers, thin epoxy coat inside. TPU 95A for seals, sleeves and flexures.
+- Leak budget: aim for <15% suction loss from ducts so battery runtime and noise stay reasonable.
 - **First test:** print a pinch-valve + duct test coupon and check that it holds vacuum before printing whole limbs.
 
 ## Tidy-up: pet toys back in their places
