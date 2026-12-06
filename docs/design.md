@@ -83,7 +83,15 @@ Each limb ends in a **wheel-hand**: a motorized wheel that flips up and tucks be
 - **Tools:** the tool-changer moves to the back of the hand's palm plate, so a hand can still lock on a nozzle or brush from the carousel.
 - **Picking up flat things (papers, mail, receipts):** fingers can't get under paper lying flat, so each palm has a **soft suction cup** fed from the vacuum line. Palm presses down, a valve opens, the sheet sticks; fingers close around it to hold it. Thin fingernail edges help peel up a sheet's corner as backup.
 - **Papers are never thrown away:** Skitter stacks them neatly in one "paper spot" you choose on the map (desk tray, counter basket). Anything that looks like trash (wrappers, receipts) he asks about first.
-- **Cost:** +2 small servos per limb (8 total) + 4 small solenoid valves, ~+45 g per limb.
+- **Cost:** +2 small servos per limb (8 total), ~+40 g per limb (valves are printed — see below).
+
+## Printed-in air & water channels and valves
+- **Internal ducts:** suction channels printed inside each limb segment (no loose hoses). Short TPU sleeves seal across each joint; the wrist uses a printed rotary seal.
+- **Pinch valves (palm suction):** a short TPU tube section printed into the palm; a cam presses it shut. The cam rides on the finger servo: first ~20° of travel opens suction, the rest closes the fingers (suction stays on) — no extra valve motor.
+- **Rotary selector valve (body):** printed plug valve under the carousel routes the vacuum to: main nozzle / limb 1–4 palms / dirty-water tank. One small servo turns it.
+- **Check valves (water):** printed TPU duckbill valves on the clean and dirty tanks so they can't spill in a fall (protect mode).
+- **Making prints airtight/watertight:** PETG at 100% infill for valve bodies, 4+ walls, slightly hotter nozzle (~245°C), 0.15 mm layers; water parts get a thin epoxy coat inside. TPU 95A for seals, sleeves and flexures.
+- **First test:** print a pinch-valve + duct test coupon and check that it holds vacuum before printing whole limbs.
 
 ## Tidy-up: pet toys back in their places
 - **Grabbing:** uses the 4-finger wheel-hands (no separate gripper tool).
