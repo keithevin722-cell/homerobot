@@ -11,7 +11,16 @@ Design envelope (covers US code stairs plus older/steeper homes):
 Per step: measure rise/run/nosing -> plan foot placement -> step -> verify with IMU -> clean tread -> next.
 Unknown/out-of-range step: stop, alert the app, do not attempt.
 
-Footprint constraint: body length <= ~220 mm so it can sit fully on a 230 mm tread.
+Footprint: the body never needs to sit on a single tread. Skitter stands on his legs (body ~4.3 in / 11 cm above the steps), feet spread across the two steps below the one he's cleaning, so the round ~13.4 in (34 cm) shell is fine.
+
+### Stair cleaning method: work from the step below
+1. Climb to the top without cleaning (or start at the top landing).
+2. Clean **top-down**: stand with his feet on the two steps below the target step, body level above them.
+3. Reach up and forward with the front limbs (telescoping) and clean the target step's tread, nosing, corners, and riser.
+4. Step down one step and repeat.
+- Top-down means dust and any drips fall onto steps not cleaned yet, never onto clean ones.
+- Reach needed per step: up ~8 in (rise) + forward ~10–12 in (run): within a front limb's ~16 in total reach.
+- The top landing is cleaned from the top step like a floor; the bottom step from the floor.
 
 ## Scope: whole home
 Skitter cleans every floor in the house, not just the stairs: all rooms, hallways, under furniture, and the stairs between floors.
