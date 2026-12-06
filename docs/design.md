@@ -73,8 +73,18 @@ Skitter cleans every floor in the house, not just the stairs: all rooms, hallway
   - Collapsing the body lowers the carousel with it; tool slots are short enough to fit the collapsed height.
   - Battery and water tanks sit below the carousel, in the base, for a low center of gravity.
 
+## Wheel-hand feet (every limb)
+Each limb ends in a **wheel-hand**: a motorized wheel that flips up and tucks behind the wrist, uncovering a 4-finger hand.
+- **Wheel mode:** wheel down, fingers folded flat around the hub. Fast, quiet driving on floors.
+- **Walk mode:** wheel tucked, fingers spread into a 4-point foot with TPU pads. Fingertips can hook a stair nose for extra grip when climbing; better on carpet edges and thresholds.
+- **Grab mode:** wheel tucked, fingers close around an object. Picks up pet toys, socks, etc. with any limb — no separate gripper tool needed.
+- **Fingers:** tendon-driven, one small servo per hand closes all four together (underactuated, so they wrap around odd shapes); springs open them. Soft TPU fingertip pads, wipe-clean.
+- **Flip:** one small servo per limb swings the wheel up/down; locks in both positions.
+- **Tools:** the tool-changer moves to the back of the hand's palm plate, so a hand can still lock on a nozzle or brush from the carousel.
+- **Cost:** +2 small servos per limb (8 total), ~+40 g per limb.
+
 ## Tidy-up: pet toys back in their places
-- **New tool in the carousel:** two-finger gripper with soft TPU pads (wipe-clean; toys are often slobbery).
+- **Grabbing:** uses the 4-finger wheel-hands (no separate gripper tool).
 - **Learning toys by asking (no setup):** when Skitter finds something that looks like a pet toy but he doesn't know it yet, he stops, takes a photo, and asks — by voice if you're nearby, or a phone notification with the photo: *"Found this by the couch. Whose is it?"* Answers: Dog's / Cat's / Not a toy / Leave it alone (or say a name out loud).
 - He remembers the answer (stores the photo + a visual fingerprint) and recognizes that toy from then on — no asking again.
 - Unknown things he isn't sure are toys (socks, cables, shoes): asks too, and "not a toy" teaches him to clean around it. If nobody answers, he leaves it where it is.
