@@ -71,6 +71,12 @@ Skitter cleans every floor in the house, not just the stairs: all rooms, hallway
 - Optional cleaning solution in the clean tank (low-foam).
 - Waterproofing: sealed electronics bay, conformal-coated boards, drip edges on the shell, tanks in the lowest part of the belly.
 
+## Body shape (current): soft square
+- Squircle (superellipse, n≈4) footprint: square-ish, but every corner and edge rounded — no sharp edges anywhere. ~13.4 in across the upper shell, ~12 in the lower.
+- Six identical limbs spaced every 60° around the rim (face between the two front limbs).
+- Flat front face carries the visor; hinged copper/terracotta shutter folds down over it.
+- 3D: app/skitter3d-round.html (routine, stairs demo, steam demo).
+
 ## Smooth everywhere (styling rule)
 - **Shape:** squarish box with generously rounded corners and edges (≈15–20 mm corner radius, soft fillets on every edge) — still reads as a box, never sharp.
 - **Tucked limbs close flush:** each limb folds into a fitted pocket in the shell; a curved sliding cover (or the limb's own outer panel, shaped to match the shell) closes over it, so shell mode is one smooth, unbroken box.
