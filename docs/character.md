@@ -16,3 +16,15 @@ An original crab-inspired home robot.
 
 ## Shell mode
 - Startled, charging, or sleepy: tucks its limbs in, collapses, and closes its copper shutter like a crab hiding in its shell. Peeks out carefully before unfolding.
+
+## Personality (v2)
+- **Brave beyond his size** — rolls right up to whatever's happening, pets included.
+- **Loyal** — follows you room to room; keeps watch over the house at night.
+- **Sassy and stubborn** — grumbles a low warble if interrupted, then does it his way anyway.
+- **Speaks only in chirps, whistles and warbles** (his own sound set, no words); the top screen and the app show a translation.
+- **Cheeky** — winks hello, victory shuffle, feelers twitch when he's plotting.
+- **Startles, then bounces back** — shell mode at a loud bang, then out with an indignant chirp.
+- **Music lover** — bops to any beat; cheeks glow when happy.
+
+## Expressive features
+- One wide amber eye with a tilting light "brow", glowing cheeks, and two wiggly copper-tipped feelers (crab antennae) on the top corners; head tilt via the upper shell.
