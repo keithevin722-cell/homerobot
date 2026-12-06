@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Skitter in 3D</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a product reveal for a homemade robot — playful, confident.
+   IDEA: a turntable showroom where Skitter performs his routine.
+   PICTURE: live 3D Skitter running shell -> peek -> unfold -> scuttle -> bop -> duck.
+   COLOUR and TYPE: graphite, copper, amber eye; Sora titles, Inter body.
+   LAYOUT: graphite header, big stage, pose buttons and phase caption below. */
+:root{color-scheme:light dark;--bg:light-dark(#efeae3,#141619);--ink:light-dark(#1d2025,#eceae6);--mute:light-dark(#6b6c6f,#9a9da3);--line:light-dark(#ddd6cc,#2c3036);--card:light-dark(#fff,#1e2125);--cu:#c8794a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+header{background:#2f343a;color:#eceae6;border-bottom:4px solid var(--cu);padding:20px max(4vw,16px)}
+h1{font:700 clamp(30px,5vw,44px)/1.05 Sora,Inter,sans-serif;margin:0}
+header p{margin:6px 0 0;color:#b9b6b0}
+.stage{position:relative;height:clamp(360px,62vh,640px);background:light-dark(#e6dfd5,#1b1e22)}
+.stage canvas{display:block;width:100%;height:100%;touch-action:none}
+.phase{position:absolute;left:16px;top:14px;background:#2f343a;color:#ffd08a;font:600 15px Sora,sans-serif;padding:6px 14px;border-radius:18px;border:1px solid var(--cu)}
+.hint{position:absolute;right:16px;bottom:12px;font-size:13px;color:var(--mute)}
+.loading{position:absolute;inset:0;display:grid;place-items:center;color:var(--mute)}
+.bar{display:flex;flex-wrap:wrap;gap:8px;padding:16px max(4vw,16px);align-items:center}
+button{font:600 15px Inter,sans-serif;min-height:44px;padding:0 18px;border-radius:22px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+button:focus-visible{outline:3px solid #ffb347;outline-offset:2px}
+button.on{background:var(--cu);border-color:var(--cu);color:#fff}
+#play{background:#2f343a;color:#fff;border-color:#2f343a}
+.note{padding:0 max(4vw,16px) 24px;color:var(--mute);font-size:14px;max-width:760px}
+</style>
+</head>
+<body>
+<header><h1>Skitter in 3D</h1><p>Shell mode, peek, unfold, scuttle, bop, duck — on a loop.</p></header>
+<div class="stage" id="stage"><div class="loading" id="loading">Loading 3D…</div><div class="phase" id="phase">Shell mode</div><div class="hint">Drag to spin · scroll or pinch to zoom</div></div>
+<div class="bar">
+  <button id="play">Pause</button>
+  <button data-t="0">Shell mode</button>
+  <button data-t="2">Peek</button>
+  <button data-t="4">Unfold</button>
+  <button data-t="6">Scuttle</button>
+  <button data-t="11">Bop</button>
+  <button data-t="15.5">Duck</button>
+</div>
+<p class="note">A concept model of the current design: telescoping graphite body, copper shutter over the eye, sensor puck with light ring, touchscreen and stop button on top, carousel door on the side, and four limbs with wheel-hands (front hands show fingers when used as arms).</p>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+{
+const stage=document.getElementById('stage');
+if(!window.THREE){document.getElementById('loading').textContent='3D failed to load.';}
+else{
+document.getElementById('loading').remove();
+const R=new THREE.WebGLRenderer({antialias:true,alpha:true});
+R.setPixelRatio(Math.min(2,devicePixelRatio));R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;
+stage.prepend(R.domElement);
+const scene=new THREE.Scene();
+const cam=new THREE.PerspectiveCamera(38,1,0.05,50);cam.position.set(2.4,1.7,2.9);
+const ctl=THREE.OrbitControls?new THREE.OrbitControls(cam,R.domElement):null;
+if(ctl){ctl.target.set(0,0.45,0);ctl.enableDamping=true;ctl.minDistance=1.6;ctl.maxDistance=7;ctl.maxPolarAngle=1.5;ctl.autoRotate=true;ctl.autoRotateSpeed=0.6;}
+else cam.lookAt(0,0.45,0);
+scene.add(new THREE.HemisphereLight(0xfff4e6,0x5a4a3c,0.75));
+const sun=new THREE.DirectionalLight(0xffffff,0.95);sun.position.set(2.5,4.5,3);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);
+Object.assign(sun.shadow.camera,{left:-3,right:3,top:3,bottom:-3});scene.add(sun);
+const fill=new THREE.DirectionalLight(0xffd9b8,0.35);fill.position.set(-3,2,-2);scene.add(fill);
+const floor=new THREE.Mesh(new THREE.CircleGeometry(4,64),new THREE.MeshStandardMaterial({color:0xb9824f,roughness:0.8}));
+floor.rotation.x=-Math.PI/2;floor.receiveShadow=true;scene.add(floor);
+const M=(c,o={})=>new THREE.MeshStandardMaterial(Object.assign({color:c,roughness:0.55,metalness:0.25},o));
+const graph=M(0x3a3f45),dark=M(0x24282d),low=M(0x2e3237),cu=M(0xc8794a,{metalness:0.45,roughness:0.35}),visorM=M(0x0f1216,{roughness:0.15,metalness:0.4});
+const cham=(w,h,c)=>{const s=new THREE.Shape();s.moveTo(-w/2+c,-h/2);s.lineTo(w/2-c,-h/2);s.lineTo(w/2,-h/2+c);s.lineTo(w/2,h/2-c);s.lineTo(w/2-c,h/2);s.lineTo(-w/2+c,h/2);s.lineTo(-w/2,h/2-c);s.lineTo(-w/2,-h/2+c);s.closePath();return s};
+const rr=(w,h,r)=>{const s=new THREE.Shape(),x=-w/2,y=-h/2;s.moveTo(x+r,y);s.lineTo(x+w-r,y);s.quadraticCurveTo(x+w,y,x+w,y+r);s.lineTo(x+w,y+h-r);s.quadraticCurveTo(x+w,y+h,x+w-r,y+h);s.lineTo(x+r,y+h);s.quadraticCurveTo(x,y+h,x,y+h-r);s.lineTo(x,y+r);s.quadraticCurveTo(x,y,x+r,y);return s};
+const box=(w,h,d,c,m)=>{const g=new THREE.ExtrudeGeometry(cham(w,h,c),{depth:d,bevelEnabled:true,bevelThickness:0.015,bevelSize:0.015,bevelSegments:2});g.translate(0,0,-d/2);const o=new THREE.Mesh(g,m);o.castShadow=o.receiveShadow=true;return o};
+const trim=(w,h,c)=>{const s=cham(w-0.04,h-0.04,c);s.holes.push(cham(w-0.09,h-0.09,c*0.8));return new THREE.Mesh(new THREE.ExtrudeGeometry(s,{depth:0.01,bevelEnabled:false}),cu)};
+const shadowAll=o=>o.traverse(m=>{if(m.isMesh){m.castShadow=true;m.receiveShadow=true}});
+
+const bot=new THREE.Group();scene.add(bot);
+const lowerG=new THREE.Group();bot.add(lowerG);
+const lower=box(1.0,0.5,0.8,0.08,low);lowerG.add(lower);
+const stripe=new THREE.Mesh(new THREE.BoxGeometry(0.7,0.025,0.01),cu);stripe.position.set(0,-0.12,0.416);lowerG.add(stripe);
+const door=new THREE.Mesh(new THREE.PlaneGeometry(0.34,0.26),M(0x0f1216));door.position.set(0.517,-0.02,0.05);door.rotation.y=Math.PI/2;lowerG.add(door);
+const dframe=new THREE.Mesh(new THREE.BoxGeometry(0.012,0.29,0.37),cu);dframe.position.set(0.512,-0.02,0.05);lowerG.add(dframe);
+lowerG.add(door);
+const upperG=new THREE.Group();lowerG.add(upperG);
+const upper=box(1.08,0.55,0.86,0.09,graph);upperG.add(upper);
+const tr=trim(1.08,0.55,0.09);tr.position.z=0.446;upperG.add(tr);
+const fz=0.445;
+const visor=new THREE.Mesh(new THREE.ExtrudeGeometry(rr(0.56,0.24,0.12),{depth:0.03,bevelEnabled:false}),visorM);visor.position.set(0,0.04,fz);upperG.add(visor);
+const eyeG=new THREE.Group();eyeG.position.set(0,0.04,fz+0.032);upperG.add(eyeG);
+const eye=new THREE.Mesh(new THREE.ShapeGeometry(rr(0.42,0.13,0.065)),new THREE.MeshBasicMaterial({color:0xffb347}));eyeG.add(eye);
+const pupil=new THREE.Mesh(new THREE.CircleGeometry(0.022,20),new THREE.MeshBasicMaterial({color:0xffe2b0}));pupil.position.set(0.09,0.025,0.002);eye.add(pupil);
+const smile=new THREE.Mesh(new THREE.CircleGeometry(0.2,40),new THREE.MeshBasicMaterial({color:0x0f1216}));smile.scale.set(1.05,0.22,1);smile.position.set(0,-0.075,0.004);eyeG.add(smile);
+const top=0.29;
+const puck=new THREE.Group();puck.position.set(0,top,-0.1);upperG.add(puck);
+const pk=new THREE.Mesh(new THREE.CylinderGeometry(0.1,0.11,0.08,32),dark);pk.position.y=0.04;puck.add(pk);
+const pkTop=new THREE.Mesh(new THREE.CylinderGeometry(0.095,0.1,0.025,32),cu);pkTop.position.y=0.092;puck.add(pkTop);
+const ringM=new THREE.MeshBasicMaterial({color:0x5dcaa5});const ring=new THREE.Mesh(new THREE.TorusGeometry(0.135,0.014,10,40),ringM);ring.rotation.x=Math.PI/2;ring.position.y=0.012;puck.add(ring);
+const cv=document.createElement('canvas');cv.width=256;cv.height=128;const cx=cv.getContext('2d');
+cx.fillStyle='#10161c';cx.fillRect(0,0,256,128);cx.fillStyle='#c8794a';cx.fillRect(10,12,110,44);cx.fillStyle='#3a3f45';cx.fillRect(136,12,110,44);
+cx.fillStyle='#fff';cx.font='bold 26px Inter, sans-serif';cx.fillText('Clean',30,44);cx.fillText('Dock',160,44);cx.fillStyle='#5dcaa5';cx.font='22px Inter, sans-serif';cx.fillText('Vacuum · 82%',14,96);
+const screen=new THREE.Mesh(new THREE.PlaneGeometry(0.34,0.17),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(cv)}));screen.rotation.x=-Math.PI/2;screen.position.set(-0.08,top+0.003,-0.3);upperG.add(screen);
+const stop=new THREE.Mesh(new THREE.CylinderGeometry(0.045,0.05,0.035,24),M(0xd7362f,{roughness:0.4}));stop.position.set(0.3,top+0.018,-0.3);upperG.add(stop);
+const shutP=new THREE.Group();shutP.position.set(0,top+0.05,fz);upperG.add(shutP);
+const hinge=new THREE.Mesh(new THREE.CylinderGeometry(0.02,0.02,0.6,12),cu);hinge.rotation.z=Math.PI/2;shutP.add(hinge);
+const plate=new THREE.Mesh(new THREE.ExtrudeGeometry(rr(0.64,0.42,0.12),{depth:0.02,bevelEnabled:false}),cu);plate.position.set(0,-0.21,0.04);shutP.add(plate);
+for(const yy of[-0.12,-0.2,-0.28]){const l=new THREE.Mesh(new THREE.BoxGeometry(0.5,0.008,0.004),M(0x9e5a33));l.position.set(0,yy,0.062);shutP.add(l)}
+shadowAll(upperG);
+
+const L1=0.35,L2=0.38,WR=0.1;
+const limbs=[];
+for(const sx of[1,-1])for(const sz of[1,-1]){
+  const root=new THREE.Group();root.position.set(0.52*sx,-0.1,0.25*sz);if(sx<0)root.rotation.y=Math.PI;lowerG.add(root);
+  const motor=new THREE.Mesh(new THREE.CylinderGeometry(0.07,0.07,0.1,20),dark);motor.rotation.x=Math.PI/2;root.add(motor);
+  const sh=new THREE.Group();root.add(sh);
+  const up=new THREE.Mesh(new THREE.BoxGeometry(L1,0.08,0.08),dark);up.position.x=L1/2;sh.add(up);
+  const kn=new THREE.Group();kn.position.x=L1;sh.add(kn);
+  kn.add(new THREE.Mesh(new THREE.SphereGeometry(0.055,20,14),cu));
+  const lo=new THREE.Mesh(new THREE.BoxGeometry(L2,0.07,0.07),graph);lo.position.x=L2/2;kn.add(lo);
+  const wr=new THREE.Group();wr.position.x=L2;kn.add(wr);
+  const wheelG=new THREE.Group();wr.add(wheelG);const spin=new THREE.Group();wheelG.add(spin);
+  const tire=new THREE.Mesh(new THREE.CylinderGeometry(WR,WR,0.06,28),M(0x1a1d21,{roughness:0.9}));tire.rotation.z=Math.PI/2;spin.add(tire);
+  const hub=new THREE.Mesh(new THREE.CylinderGeometry(0.045,0.045,0.066,18),cu);hub.rotation.z=Math.PI/2;spin.add(hub);
+  const spoke=new THREE.Mesh(new THREE.BoxGeometry(0.068,0.16,0.02),cu);spin.add(spoke);
+  const fingers=new THREE.Group();fingers.position.x=0.02;wr.add(fingers);
+  for(const[fy,fzz]of[[0.03,0.03],[0.03,-0.03],[-0.03,0.03],[-0.03,-0.03]]){const f=new THREE.Mesh(new THREE.CylinderGeometry(0.014,0.012,0.12,10),cu);f.rotation.z=-Math.PI/2;f.position.set(0.06,fy,fzz);fingers.add(f)}
+  fingers.scale.setScalar(0.001);
+  shadowAll(root);
+  limbs.push({front:sz>0,sh,kn,wr,wheelG,spin,fingers});
+}
+const P=(lift,shut,tuck,arms,look,happy)=>({lift,shut,tuck,arms,look,happy});
+const K=[[0,P(0,1,1,0,0,0)],[2,P(0,1,1,0,0,0)],[2.7,P(0,0.55,1,0,-1,0)],[3.4,P(0,0.55,1,0,1,0)],[4.1,P(0,0.55,1,0,0,0)],[5.8,P(1,0,0,0,0,0)],[11,P(1,0,0,0,0,0)],[11.8,P(1,0,0,1,0,1)],[15,P(1,0,0,1,0,1)],[15.8,P(1,0,0,0,0,0)],[17.5,P(0,1,1,0,0,0)],[18,P(0,1,1,0,0,0)]];
+const LOOP=18,ss=x=>x*x*(3-2*x);
+function poseAt(t){for(let i=0;i<K.length-1;i++){const[a,pa]=K[i],[b,pb]=K[i+1];if(t>=a&&t<=b){const k=ss((t-a)/(b-a)),o={};for(const key in pa)o[key]=pa[key]+(pb[key]-pa[key])*k;return o}}return K[0][1]}
+const phases=[[2,'Shell mode'],[4.1,'Peeking out'],[5.9,'Unfolding'],[11,'Scuttling'],[15,'Bopping'],[18,'Ducking into his shell']];
+const lerp=(a,b,k)=>a+(b-a)*k,clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+function ik(dx,dy){const d=Math.min(Math.hypot(dx,dy),L1+L2-0.002);const a2=Math.acos(clamp((d*d-L1*L1-L2*L2)/(2*L1*L2),-1,1));const a1=Math.atan2(dy,dx)+Math.acos(clamp((d*d+L1*L1-L2*L2)/(2*L1*d),-1,1));return[a1,-a2]}
+let t=0,playing=true,last=performance.now(),wheelRot=0,prevX=0,prevZ=0;
+const phaseEl=document.getElementById('phase');let shownPhase='';
+function frame(now){
+  const dt=Math.min(0.05,(now-last)/1000);last=now;if(playing)t=(t+dt)%LOOP;
+  const p=poseAt(t);
+  let bounce=0,sway=0;
+  if(t>11&&t<15.8){bounce=Math.sin(t*Math.PI*4)*0.035*p.arms;sway=Math.sin(t*Math.PI*2)*0.09*p.arms}
+  const stand=1-p.tuck;const lowerY=lerp(0.265,0.62,stand)+bounce;
+  lowerG.position.y=lowerY;lowerG.rotation.z=sway;
+  upperG.position.y=lerp(0.06,0.5,p.lift);
+  let x=0,z=0,yaw=0;
+  if(t>=6&&t<=11){const ph=2*Math.PI*ss((t-6)/5),Rr=0.75;x=Rr*(1-Math.cos(ph));z=Rr*Math.sin(ph);yaw=ph}
+  bot.position.set(x,0,z);bot.rotation.y=yaw;
+  const dist=Math.hypot(x-prevX,z-prevZ);prevX=x;prevZ=z;wheelRot+=dist/WR;
+  shutP.rotation.x=lerp(Math.PI/2,0,p.shut);
+  eye.scale.y=lerp(1,0.35,p.happy*0.3);eyeG.position.x=p.look*0.06;eye.position.y=p.happy*0.012;
+  smile.visible=p.happy>0.05;smile.scale.x=1.05*p.happy;
+  const blink=(t%4.7)<0.12&&p.shut<0.2?0.1:1;eye.scale.y*=blink;
+  const pulse=0.5+0.5*Math.sin(now/300);
+  ringM.color.setRGB(lerp(0.36,1,p.happy),lerp(0.79,0.7*(0.7+0.3*pulse),p.happy),lerp(0.65,0.28,p.happy));
+  const hipH=lowerY-0.1;
+  for(const L of limbs){
+    let[a1,a2]=ik(0.3,-(hipH-WR));
+    a1=lerp(a1,1.45,p.tuck);a2=lerp(a2,-2.95,p.tuck);
+    if(L.front){a1=lerp(a1,0.95+Math.sin(now/260)*0.25*p.arms,p.arms);a2=lerp(a2,0.55,p.arms)}
+    L.sh.rotation.z=a1;L.kn.rotation.z=a2;L.wr.rotation.z=-(a1+a2);
+    const arm=L.front?p.arms:0;
+    L.wheelG.position.set(lerp(0,-0.14,arm),lerp(0,0.1,arm),0);
+    L.fingers.scale.setScalar(Math.max(0.001,arm));
+    L.spin.rotation.x=wheelRot;
+  }
+  const label=(phases.find(([e])=>t<e)||phases[phases.length-1])[1];
+  if(label!==shownPhase){phaseEl.textContent=label;shownPhase=label}
+  if(ctl)ctl.update();R.render(scene,cam);requestAnimationFrame(frame);
+}
+const fit=()=>{const w=stage.clientWidth,h=stage.clientHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()};
+new ResizeObserver(fit).observe(stage);fit();
+const playBtn=document.getElementById('play');
+playBtn.onclick=()=>{playing=!playing;playBtn.textContent=playing?'Pause':'Play';if(ctl)ctl.autoRotate=playing};
+document.querySelectorAll('button[data-t]').forEach(b=>b.onclick=()=>{t=+b.dataset.t;prevX=prevZ=0;if(!playing){playing=true;playBtn.textContent='Pause';if(ctl)ctl.autoRotate=true}});
+requestAnimationFrame(frame);
+}
+}
+</script>
+</body>
+</html>
