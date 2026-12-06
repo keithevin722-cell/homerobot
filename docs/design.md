@@ -61,6 +61,14 @@ Skitter cleans every floor in the house, not just the stairs: all rooms, hallway
 - Optional cleaning solution in the clean tank (low-foam).
 - Waterproofing: sealed electronics bay, conformal-coated boards, drip edges on the shell, tanks in the lowest part of the belly.
 
+## Smooth everywhere (styling rule)
+- **Shape:** squarish box with generously rounded corners and edges (≈15–20 mm corner radius, soft fillets on every edge) — still reads as a box, never sharp.
+- **Tucked limbs close flush:** each limb folds into a fitted pocket in the shell; a curved sliding cover (or the limb's own outer panel, shaped to match the shell) closes over it, so shell mode is one smooth, unbroken box.
+- **Sensor puck retracts flush** into the top deck in shell mode; rises when active.
+- **Touchscreen under flush glass**, no bezel lip. **Stop button sits flush** in a slightly recessed ring so it can't be bumped by accident but leaves no bump.
+- **Doors, shutter, seams:** flush panels, hidden hinges, tight even gaps; no exposed screws (screws go in from inside or under covers).
+- Printing: fillets on all CAD edges, 0.12–0.16 mm layers on visible shell parts, light sanding + primer + paint for a smooth finish.
+
 ## Retractable body + internal lazy-susan tool carousel (v3)
 - **Telescoping body:** upper shell slides over the lower shell on a central lead screw.
   - Collapsed ~12 cm tall: drives under couches/beds.
