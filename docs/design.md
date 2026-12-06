@@ -93,6 +93,13 @@ Each limb ends in a **wheel-hand**: a motorized wheel that flips up and tucks be
 - **Air parts (vacuum, palm suction):** small leaks are OK — a strong, high-flow blower makes up for them. Print normally (PETG, 3–4 walls, 30–40% infill); only the valve seats need to be smooth.
 - **Water parts must stay sealed** (they sit near electronics): PETG at 100% infill, 4+ walls, ~245°C, 0.15 mm layers, thin epoxy coat inside. TPU 95A for seals, sleeves and flexures.
 - Leak budget: aim for <15% suction loss from ducts so battery runtime and noise stay reasonable.
+
+### Telescoping forearms (reach under furniture)
+- Each limb's forearm has 2–3 nested stages that slide out (~+150 mm reach). Driven by a small motor + printed rack inside the stages (or a cable reel), and stays put when unpowered.
+- **The forearm IS the air duct:** the stages are hollow tubes nested inside each other, like a telescoping vacuum wand. A soft TPU wiper ring at each stage joint seals well enough (small leaks are fine).
+- **Water stays in a real tube:** a coiled, spring-style tube (like a phone cord) inside the stages stretches as they extend; no sliding seals for water.
+- **Wires:** a coiled cable inside, same as the water line, for the hand's servos and fingertip sensors.
+- Stages retract fully before walking, stepping or shell mode (firmware interlock).
 - **First test:** print a pinch-valve + duct test coupon and check that it holds vacuum before printing whole limbs.
 
 ## Tidy-up: pet toys back in their places
