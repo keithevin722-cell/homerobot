@@ -64,3 +64,12 @@ An original crab-inspired home robot.
 - Eye shutter: deep terracotta (#B5653F); visor: espresso (#2A1F19) so the amber eye pops
 - Tires: dark walnut (#3B2F27); cheeks: soft coral glow
 - Finish: matte-satin, no gloss; rounded edges catch light softly
+
+## Spontaneous music & dancing
+- Small speaker inside the top shell (2–3 W full-range driver behind a grille).
+- **Sometimes, when he feels like it,** he plays music quietly and dances: a "mood meter" makes it more likely after a job well done, a full battery, or a quiet afternoon; never on a schedule, so it stays a surprise.
+- **His own tunes:** short original chiptune-style melodies he composes on the fly (generated, royalty-free), or your own music from a phone/Bluetooth or a music app you connect.
+- **Keeps it low:** soft volume by default; quieter still at evening.
+- **Reads the room:** won't start during quiet hours, while someone is sleeping or on a call, when the dog is resting nearby, mid-job, on stairs, or carrying water.
+- **Easy to stop:** "Not now, Skitter," a tap on his screen, or the app. He shrugs (eyes squint), stops, and dances less often for a while.
+- Eyes cycle colors with the beat; feelers bob; dance moves as in "Bops to music."
