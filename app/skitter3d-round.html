@@ -52,7 +52,7 @@ ul{margin:0;padding-left:18px}li{margin:4px 0}
 </div>
 <div class="bar">
   <button id="play">Pause</button>
-  <button id="modeR" class="mode">Routine</button><button id="modeS" class="mode">Stairs demo</button><button id="modeT" class="mode">Steam demo</button><button id="modeC" class="mode">Counter demo</button>
+  <button id="modeR" class="mode">Routine</button><button id="modeS" class="mode">Stairs demo</button><button id="modeT" class="mode">Steam demo</button><button id="modeC" class="mode">Table demo</button>
   <span id="routineBtns" style="display:contents">
   <button data-t="0">Shell</button><button data-t="2">Peek</button><button data-t="4.4">Unfold</button>
   <button data-t="5.6">Hello</button><button data-t="7.2">Scuttle</button><button data-t="12.3">Reach test</button>
@@ -64,10 +64,10 @@ ul{margin:0;padding-left:18px}li{margin:4px 0}
       <tr><td>Shell</td><td>Rounded square, telescoping</td><td class="n">≈ 34 cm across</td></tr>
       <tr><td>Height</td><td>4 telescoping rings, one winch</td><td class="n">≈ 6.5 → 24 in (17 → 61 cm)</td></tr>
       <tr><td>Limbs</td><td>6 identical, every 60°</td><td class="n">+20 cm each, 3 stages</td></tr>
-      <tr><td>High reach</td><td>Any limb pointed up, body up</td><td class="n">≈ 40 in (counter height)</td></tr>
+      <tr><td>High reach</td><td>Tower arm, body up</td><td class="n">≈ 40 in with the tower arm</td></tr>
       <tr><td>Side reach</td><td>Any limb out along the floor</td><td class="n">≈ 50 cm from his rim</td></tr>
     </tbody></table>
-    <p style="color:var(--mute);font-size:14px;margin:10px 0 0"><b>Counter demo:</b> outriggers out, 4 rings up, two slim shoulder arms rise with his top: one braces on the counter edge, the other wipes a spill. <b>Steam demo:</b> he finds a stuck-on spot on sealed tile, checks for pets, steams it in short bursts, swaps to the sponge and scrubs it clean. <b>Stairs demo:</b> he cleans top-down, vacuuming each step with one front hand while a spinning sponge in the other lightly scrubs the riser, standing on the steps below the one he's cleaning (10&quot; deep, 7.75&quot; tall steps, to scale). The face sits between the two front limbs. The eye shutter slides around the rim like an observatory dome. Concept numbers only.</p>
+    <p style="color:var(--mute);font-size:14px;margin:10px 0 0"><b>Table demo:</b> outriggers out, 4 rings up, then the tower arm unfolds from his top to move the mug aside, mist, scrub, dry, and put the mug back. Counters work the same way from a taller stance. All walking limbs mount on the base, staggered high and low. <b>Steam demo:</b> he finds a stuck-on spot on sealed tile, checks for pets, steams it in short bursts, swaps to the sponge and scrubs it clean. <b>Stairs demo:</b> he cleans top-down, vacuuming each step with one front hand while a spinning sponge in the other lightly scrubs the riser, standing on the steps below the one he's cleaning (10&quot; deep, 7.75&quot; tall steps, to scale). The face sits between the two front limbs. The eye shutter slides around the rim like an observatory dome. Concept numbers only.</p>
   </section>
   <section class="card"><h2>Why round?</h2>
     <ul>
@@ -123,23 +123,6 @@ const rings=[];
   const lip=sqLedge(a+0.03,a-0.01,cu);lip.position.y=0.18;g.add(lip);shadowAll(g);rings.push(g)});
 const UMAX=1.58;
 function setLift(k){upperG.position.y=lerp(0.04,UMAX,k);rings.forEach((g,i)=>g.position.y=lerp(0.0,0.375+0.28*i,k))}
-const UA1=0.40,UA2=0.30,sArms=[];
-for(const sx of[1,-1]){
-  const root=new THREE.Group();root.position.set(0.4*sx,0.16,0.3);if(sx<0)root.rotation.y=Math.PI;upperG.add(root);
-  const mt=new THREE.Mesh(new THREE.CylinderGeometry(0.055,0.055,0.09,20),dark);mt.rotation.x=Math.PI/2;root.add(mt);
-  const sh=new THREE.Group();root.add(sh);
-  const a1=new THREE.Mesh(new THREE.BoxGeometry(UA1,0.06,0.06),dark);a1.position.x=UA1/2;sh.add(a1);
-  const el=new THREE.Group();el.position.x=UA1;sh.add(el);
-  el.add(new THREE.Mesh(new THREE.SphereGeometry(0.042,18,12),cu));
-  const b1=new THREE.Mesh(new THREE.BoxGeometry(UA2,0.054,0.054),graph);b1.position.x=UA2/2;el.add(b1);
-  const T=tele(el,UA2,3,0.24,0.22,0.052,graph);
-  const hand=new THREE.Group();T.tip.add(hand);
-  hand.add(new THREE.Mesh(new THREE.SphereGeometry(0.038,16,10),dark));
-  const fing=new THREE.Group();hand.add(fing);
-  for(const[fy,fzz]of[[0.022,0.024],[0.022,-0.024],[-0.022,0.024],[-0.022,-0.024]]){const f=new THREE.Mesh(new THREE.CylinderGeometry(0.011,0.009,0.085,10),cu);f.rotation.z=-Math.PI/2;f.position.set(0.055,fy,fzz);fing.add(f)}
-  shadowAll(root);sArms.push({sx,root,sh,el,T,hand,fing});
-}
-function tuckArms(){sArms.forEach(A=>{A.root.position.x=0.4*A.sx;A.root.rotation.y=A.sx>0?0:Math.PI;A.sh.rotation.z=-1.5;A.el.rotation.z=3.0;A.hand.rotation.z=0;setTele(A.T,0);A.root.visible=false})}
 const deckG=new THREE.ShapeGeometry(sqShape(0.44),4);deckG.rotateX(-Math.PI/2);const deck=new THREE.Mesh(deckG,cream);deck.position.y=top+0.001;upperG.add(deck);
 const visorM=new THREE.MeshStandardMaterial({color:0x2a1f19,roughness:0.12,metalness:0.4});
 const visor=new THREE.Mesh(new THREE.ExtrudeGeometry(rr(0.58,0.24,0.12),{depth:0.02,bevelEnabled:true,bevelThickness:0.005,bevelSize:0.005,bevelSegments:3,curveSegments:14}),visorM);visor.position.set(0,0.03,FZ-0.012);upperG.add(visor);
@@ -161,7 +144,7 @@ const scr=document.createElement('canvas');scr.width=256;scr.height=128;const g2
 g2.fillStyle='#10161c';g2.fillRect(0,0,256,128);g2.fillStyle='#c8794a';g2.fillRect(10,12,110,44);g2.fillStyle='#3a3f45';g2.fillRect(136,12,110,44);
 g2.fillStyle='#fff';g2.font='bold 26px Inter, sans-serif';g2.fillText('Clean',30,44);g2.fillText('Dock',160,44);g2.fillStyle='#5dcaa5';g2.font='22px Inter, sans-serif';g2.fillText('Vacuum · 82%',14,96);
 const screen=new THREE.Mesh(new THREE.PlaneGeometry(0.3,0.15),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(scr)}));screen.rotation.x=-Math.PI/2;screen.position.set(-0.06,top+0.003,-0.26);upperG.add(screen);
-const stop=new THREE.Mesh(new THREE.CylinderGeometry(0.04,0.04,0.008,32),M(0xd7362f,{roughness:0.3}));stop.position.set(0.2,top+0.003,-0.26);upperG.add(stop);
+const stop=new THREE.Mesh(new THREE.CylinderGeometry(0.04,0.04,0.008,32),M(0xd7362f,{roughness:0.3}));stop.position.set(0.36,top+0.003,-0.3);upperG.add(stop);
 const feelers=[];
 for(const s of[-1,1]){const f=new THREE.Group();f.position.set(0.32*s,top,0.06);upperG.add(f);
   const st=new THREE.Mesh(new THREE.CylinderGeometry(0.009,0.012,0.24,10),dark);st.position.y=0.12;f.add(st);
@@ -193,7 +176,7 @@ for(let i=0;i<6;i++){
   const fingers=new THREE.Group();fingers.position.x=0.02;wr.add(fingers);
   for(const[fy,fzz]of[[0.03,0.03],[0.03,-0.03],[-0.03,0.03],[-0.03,-0.03]]){const f=new THREE.Mesh(new THREE.CylinderGeometry(0.014,0.012,0.12,10),cu);f.rotation.z=-Math.PI/2;f.position.set(0.06,fy,fzz);fingers.add(f)}
   fingers.scale.setScalar(0.001);shadowAll(root);
-  limbs.push({th,phi,role,i,hr:sqr(th,0.51)+0.02,root,sh,kn,T,wr,wheelG,spin,fingers});
+  limbs.push({th,phi,role,i,my:i%2?-0.16:0.04,hr:sqr(th,0.51)+0.02,root,sh,kn,T,wr,wheelG,spin,fingers});
 }
 
 
@@ -223,14 +206,42 @@ shadowAll(steamer);
 const puffM=[];const puffs=[];for(let i=0;i<16;i++){const m=new THREE.MeshBasicMaterial({color:0xeef3f6,transparent:true,opacity:0,depthWrite:false});const b=new THREE.Mesh(new THREE.SphereGeometry(0.04,10,8),m);b.visible=false;scene.add(b);puffs.push({b,m,ph:i/16,dx:(Math.random()-.5)*0.12,dz:(Math.random()-.5)*0.12})}
 const TSL=12.8;
 
-const counter=new THREE.Group();counter.visible=false;scene.add(counter);
-const cab=new THREE.Mesh(new THREE.BoxGeometry(3.2,2.92,2.0),M(0xeee8dd,{roughness:0.7}));cab.position.set(0,1.46,2.05);cab.castShadow=cab.receiveShadow=true;counter.add(cab);
-for(const x of[-0.8,0.8]){const d=new THREE.Mesh(new THREE.BoxGeometry(1.5,2.3,0.02),M(0xe4ddd0,{roughness:0.7}));d.position.set(x,1.55,1.055);counter.add(d);const h=new THREE.Mesh(new THREE.BoxGeometry(0.03,0.3,0.03),cu);h.position.set(x+(x<0?0.6:-0.6),2.3,1.08);counter.add(h)}
-const ctop=new THREE.Mesh(new THREE.BoxGeometry(3.3,0.13,2.15),M(0xc79a63,{roughness:0.55}));ctop.position.set(0,2.985,2.0);ctop.castShadow=ctop.receiveShadow=true;counter.add(ctop);
+const table=new THREE.Group();table.visible=false;scene.add(table);
+const TH=2.54,woodM=M(0x8a5a3b,{roughness:0.5});
+const ttop=new THREE.Mesh(new THREE.BoxGeometry(4.0,0.1,2.4),woodM);ttop.position.set(0,TH-0.05,2.15);ttop.castShadow=ttop.receiveShadow=true;table.add(ttop);
+for(const[x,z]of[[-1.8,1.1],[1.8,1.1],[-1.8,3.2],[1.8,3.2]]){const l=new THREE.Mesh(new THREE.BoxGeometry(0.12,TH-0.1,0.12),woodM);l.position.set(x,(TH-0.1)/2,z);l.castShadow=true;table.add(l)}
+const mug=new THREE.Group();table.add(mug);
+const mb=new THREE.Mesh(new THREE.CylinderGeometry(0.12,0.11,0.3,28),M(0xf3ece0,{roughness:0.4}));mb.position.y=0.15;mug.add(mb);
+const mst=new THREE.Mesh(new THREE.CylinderGeometry(0.122,0.122,0.04,28),M(0xb5653f));mst.position.y=0.2;mug.add(mst);
+const mh=new THREE.Mesh(new THREE.TorusGeometry(0.06,0.015,8,16),M(0xf3ece0));mh.position.set(0.14,0.16,0);mug.add(mh);shadowAll(mug);
+const MUG0=new THREE.Vector3(0.25,TH,1.35),MUG1=new THREE.Vector3(0.95,TH,1.3);mug.position.copy(MUG0);
 const spillM=new THREE.MeshStandardMaterial({color:0x8a2f1d,roughness:0.3,transparent:true,opacity:1});
-const spill=new THREE.Mesh(new THREE.CircleGeometry(0.13,32),spillM);spill.rotation.x=-Math.PI/2;spill.scale.set(1.4,1,1);spill.position.set(0.58,3.052,1.28);counter.add(spill);
-const sponge2=spongeG.clone(true);sponge2.position.set(0.04,0,0);sArms[0].hand.add(sponge2);sponge2.visible=false;const sp2=sponge2.children[0];
-const TCT=16;
+const spill=new THREE.Mesh(new THREE.CircleGeometry(0.14,32),spillM);spill.rotation.x=-Math.PI/2;spill.scale.set(1.4,1,1);spill.position.set(0.25,TH+0.002,1.45);table.add(spill);
+const crumbs=[];const crM=M(0x6b4a2a);for(let i=0;i<16;i++){const c=new THREE.Mesh(new THREE.BoxGeometry(0.025,0.02,0.025),crM);c.position.set(0.25+(Math.random()-0.5)*0.5,TH+0.01,1.45+(Math.random()-0.5)*0.35);c.rotation.y=Math.random()*3;table.add(c);crumbs.push(c)}
+const mistM=new THREE.MeshBasicMaterial({color:0xbfe3f2,transparent:true,opacity:0.8,depthWrite:false});const mist=[];for(let i=0;i<14;i++){const m=new THREE.Mesh(new THREE.SphereGeometry(0.012,6,5),mistM);m.visible=false;scene.add(m);mist.push({m,ph:i/14,dx:(Math.random()-.5)*0.2,dz:(Math.random()-.5)*0.2})}
+const TA={};{
+  const root=new THREE.Group();root.position.set(0.2,top+0.03,-0.05);upperG.add(root);TA.root=root;
+  root.add(new THREE.Mesh(new THREE.CylinderGeometry(0.06,0.07,0.05,20),dark));
+  const sh=new THREE.Group();sh.position.y=0.04;root.add(sh);TA.sh=sh;
+  const a=new THREE.Mesh(new THREE.BoxGeometry(0.36,0.055,0.055),graph);a.position.x=0.18;sh.add(a);
+  const el=new THREE.Group();el.position.x=0.36;sh.add(el);TA.el=el;
+  el.add(new THREE.Mesh(new THREE.SphereGeometry(0.04,16,12),cu));
+  const b=new THREE.Mesh(new THREE.BoxGeometry(0.32,0.05,0.05),dark);b.position.x=0.16;b.position.y=0.03;el.add(b);
+  const T=tele(el,0.32,3,0.22,0.2,0.048,graph);T.st[0].position.y=0.03;TA.T=T;
+  const hand=new THREE.Group();T.tip.add(hand);TA.hand=hand;
+  hand.add(new THREE.Mesh(new THREE.SphereGeometry(0.036,16,10),dark));
+  const fing=new THREE.Group();hand.add(fing);TA.fing=fing;
+  for(const[fy,fzz]of[[0.022,0.024],[0.022,-0.024],[-0.022,0.024],[-0.022,-0.024]]){const f=new THREE.Mesh(new THREE.CylinderGeometry(0.011,0.009,0.09,10),cu);f.rotation.z=-Math.PI/2;f.position.set(0.06,fy,fzz);fing.add(f)}
+  const spray=new THREE.Group();hand.add(spray);TA.spray=spray;
+  const nz=new THREE.Mesh(new THREE.CylinderGeometry(0.022,0.022,0.09,14),cu);nz.rotation.z=-Math.PI/2;nz.position.x=0.06;spray.add(nz);
+  const nt=new THREE.Mesh(new THREE.ConeGeometry(0.02,0.04,12),dark);nt.rotation.z=-Math.PI/2;nt.position.x=0.12;spray.add(nt);TA.nozTip=nt;
+  const spg=spongeG.clone(true);spg.position.set(0.05,0,0);spg.visible=true;hand.add(spg);TA.sponge=spg;TA.sp=spg.children[0];
+  const pad=new THREE.Mesh(new THREE.BoxGeometry(0.02,0.18,0.18),M(0x7fb3d5,{roughness:0.95}));pad.position.x=0.05;hand.add(pad);TA.pad=pad;
+  shadowAll(root);
+}
+function showTool(t){TA.fing.visible=t==='fingers';TA.spray.visible=t==='spray';TA.sponge.visible=t==='sponge';TA.pad.visible=t==='pad'}
+function foldTA(){TA.root.rotation.y=Math.PI/2;TA.sh.rotation.z=0;TA.el.rotation.z=-3.0;TA.hand.rotation.z=0;setTele(TA.T,0);showTool('fingers')}
+const TCT=26;
 function ik2(dx,dy,l1,l2){const d=Math.min(Math.hypot(dx,dy),l1+l2-0.002);const a2=Math.acos(clamp((d*d-l1*l1-l2*l2)/(2*l1*l2),-1,1));const a1=Math.atan2(dy,dx)+Math.acos(clamp((d*d+l1*l1-l2*l2)/(2*l1*d),-1,1));return[a1,-a2]}
 
 const RUN=0.847,RISE=0.656,NST=5;
@@ -264,13 +275,13 @@ function frame(now){
   const dt=Math.min(0.05,(now-last)/1000);last=now;if(playing){if(mode==='stairs')ts=(ts+dt)%SLOOP;else if(mode==='steam')tsm=(tsm+dt)%TSL;else if(mode==='counter')tcm=(tcm+dt)%TCT;else t=(t+dt)%LOOP}
   if(mode==='stairs'){stairsFrame(now,dt);return}
   if(mode==='steam'){steamFrame(now,dt);return}
-  if(mode==='counter'){counterFrame(now,dt);return}
+  if(mode==='counter'){tableFrame(now,dt);return}
   const p=poseAt(t);
   let bounce=0,sway=0;
   if(t>17.6&&t<22.3){bounce=Math.sin(t*Math.PI*4)*0.035*p.arms;sway=Math.sin(t*Math.PI*2)*0.08*p.arms}
   const lowerY=lerp(0.225,0.6,1-p.tuck)+bounce;
   lowerG.position.y=lowerY;lowerG.rotation.z=sway;
-  setLift(lerp(p.lift*0.22,0.5,p.reach));tuckArms();upperG.rotation.z=p.tilt*0.12;
+  setLift(lerp(p.lift*0.22,0.5,p.reach));foldTA();upperG.rotation.z=p.tilt*0.12;
   let x=0,z=0,yaw=0;
   if(t>=7.2&&t<=12.2){const ph=2*Math.PI*ss((t-7.2)/5),Rr=0.75;x=Rr*(1-Math.cos(ph));z=Rr*Math.sin(ph);yaw=ph}
   bot.position.set(x,0,z);bot.rotation.y=yaw;
@@ -287,7 +298,7 @@ function frame(now){
   const pulse=0.5+0.5*Math.sin(now/300);
   ringM.color.setRGB(lerp(0.36,1,p.happy),lerp(0.79,0.7*(0.7+0.3*pulse),p.happy),lerp(0.65,0.28,p.happy));
   const hipH=lowerY-0.1;
-  for(const L of limbs){
+  for(const L of limbs){const hipY=lowerY+L.my,hipH=hipY;
     let[a1,a2]=ik(0.3,-(hipH-WR));
     a1=lerp(a1,1.45,p.tuck);a2=lerp(a2,-2.95,p.tuck);
     let hand=0,ext=0;
@@ -295,7 +306,7 @@ function frame(now){
     if(L.i===0){a1=lerp(a1,1.1+Math.sin(now/150)*0.35,p.wave);a2=lerp(a2,0.5,p.wave);hand=Math.max(hand,p.wave)}
     if(L.role==='front'){a1=lerp(a1,-0.3,p.reach);a2=lerp(a2,0.2,p.reach);hand=Math.max(hand,p.reach);ext=p.reach}
     if(L.role==='back'){a1=lerp(a1,1.35,p.reach);a2=lerp(a2,0.1,p.reach);hand=Math.max(hand,p.reach);ext=p.reach}
-    const rad=lerp(L.hr,0.3,p.tuck);L.root.position.set(rad*Math.sin(L.th),-0.1,rad*Math.cos(L.th));
+    const rad=lerp(L.hr,0.3,p.tuck);L.root.position.set(rad*Math.sin(L.th),L.my,rad*Math.cos(L.th));
     L.sh.rotation.z=a1;L.kn.rotation.z=a2;L.wr.rotation.z=-(a1+a2);setTele(L.T,ext);
     L.wheelG.position.set(lerp(0,-0.14,hand),lerp(0,0.1,hand),0);L.wheelG.rotation.y=-L.phi*(1-hand);
     L.fingers.scale.setScalar(Math.max(0.001,hand));L.spin.rotation.x=wheelRot;
@@ -325,10 +336,10 @@ function stairsFrame(now,dt){
   const bounce=S.done?Math.sin(now/120)*0.03:0;
   const lowerY=Math.max(0,S.s-1)*RISE+0.305+bounce;
   bot.position.set(0,0,c);bot.rotation.y=Math.PI;lowerG.position.y=lowerY;lowerG.rotation.z=S.done?Math.sin(now/240)*0.08:0;
-  setLift(0.15);tuckArms();upperG.rotation.z=0;
+  setLift(0.15);foldTA();upperG.rotation.z=0;
   face({tuck:0,shut:0,look:S.clean?Math.sin(now/700)*0.5:0,happy:S.done?1:0.2,curious:S.clean?0.5:0.2,wink:0},now,bounce);
   const hipY=lowerY-0.1,k=Math.min(1,dt*10);
-  for(const L of limbs){
+  for(const L of limbs){const hipY=lowerY+L.my,hipH=hipY;
     const dx=-Math.sin(L.th),dz=-Math.cos(L.th);
     const hipZ=c+L.hr*dz;
     let rd,dy,handT=0;
@@ -340,7 +351,7 @@ function stairsFrame(now,dt){
     if(L.hd===undefined)L.hd=0;L.hd+=(handT-L.hd)*Math.min(1,dt*6);
     const d=Math.hypot(rd,dy),ext=clamp(d-(L1+L2-0.03),0,0.66);
     const[a1,a2]=ik(rd,dy,L2+ext);
-    L.root.position.set(L.hr*Math.sin(L.th),-0.1,L.hr*Math.cos(L.th));
+    L.root.position.set(L.hr*Math.sin(L.th),L.my,L.hr*Math.cos(L.th));
     L.sh.rotation.z=a1;L.kn.rotation.z=a2;L.wr.rotation.z=-(a1+a2);setTele(L.T,ext/0.66);
     L.wheelG.position.set(lerp(0,-0.14,L.hd),lerp(0,0.1,L.hd),0);L.wheelG.rotation.y=0;L.fingers.scale.setScalar(Math.max(0.001,L.i===0&&cleaning?0:L.hd));
     if(L.i===0){spongeG.visible=cleaning&&L.hd>0.5;
@@ -366,15 +377,15 @@ function steamFrame(now,dt){
   else if(u<10.8){label='Scrubbing it away';say='*swish-swish-swish*';look=1;hdT=1;tool='sponge';handY=0.1;scrub=1;stainO=lerp(0.45,0,ss((u-8.2)/2.6))}
   else{label='Spotless!';say='*bip-bip-bwah!*  (Gone. You\u2019re welcome.)';happy=1;cur=0.2;stainO=0;hdT=0}
   const bounce=u>=10.8?Math.sin(now/120)*0.025:0;
-  bot.position.set(0,0,0);bot.rotation.y=0;const lowerY=0.6+bounce;lowerG.position.y=lowerY;lowerG.rotation.z=0;setLift(u<1.6?0.3:0.15);tuckArms();upperG.rotation.z=u<1.6?0.08:0;
+  bot.position.set(0,0,0);bot.rotation.y=0;const lowerY=0.6+bounce;lowerG.position.y=lowerY;lowerG.rotation.z=0;setLift(u<1.6?0.3:0.15);foldTA();upperG.rotation.z=u<1.6?0.08:0;
   face({tuck:0,shut:0,look,happy,curious:cur,wink:0},now,bounce);
   const hipY=lowerY-0.1;
-  for(const L of limbs){
+  for(const L of limbs){const hipY=lowerY+L.my,hipH=hipY;
     let rd=0.3,dy=WR-hipY,hT=0;
     if(L.i===0){hT=hdT;if(hdT>0){rd=0.95-L.hr+(scrub?Math.sin(now/140)*0.05:0);dy=handY-hipY}}
     if(L.hd===undefined)L.hd=0;L.hd+=(hT-L.hd)*Math.min(1,dt*6);
     const d=Math.hypot(rd,dy),ext=clamp(d-(L1+L2-0.03),0,0.66);const[a1,a2]=ik(rd,dy,L2+ext);
-    L.root.position.set(L.hr*Math.sin(L.th),-0.1,L.hr*Math.cos(L.th));
+    L.root.position.set(L.hr*Math.sin(L.th),L.my,L.hr*Math.cos(L.th));
     L.sh.rotation.z=a1;L.kn.rotation.z=a2;L.wr.rotation.z=-(a1+a2);setTele(L.T,ext/0.66);
     L.wheelG.position.set(lerp(0,-0.14,L.hd),lerp(0,0.1,L.hd),0);L.wheelG.rotation.y=-L.phi;
     L.fingers.scale.setScalar(Math.max(0.001,L.i===0&&tool?0:L.hd));
@@ -395,62 +406,60 @@ function steamFrame(now,dt){
   requestAnimationFrame(frame);
 }
 
-function counterFrame(now,dt){
+const TW=[[6.0,0.25,0.3,1.35],[7.2,0.25,0.3,1.35],[7.8,0.25,0.2,1.35],[8.4,0.25,0.34,1.35],[9.0,0.95,0.34,1.3],[9.4,0.95,0.2,1.3],[9.6,0.95,0.34,1.3],
+ [10.2,0.25,0.36,1.42],[11.4,0.25,0.36,1.42],[11.8,0.25,0.07,1.45],[15.4,0.25,0.07,1.45],[17.6,0.25,0.07,1.45],[18.2,0.95,0.34,1.3],[18.6,0.95,0.2,1.3],[19.0,0.95,0.34,1.3],[19.6,0.25,0.34,1.35],[20.0,0.25,0.2,1.35],[20.4,0.25,0.34,1.35],[21.4,0.25,0.34,1.35]];
+function taTarget(u){if(u<=TW[0][0])return TW[0].slice(1);for(let i=0;i<TW.length-1;i++){const A=TW[i],B=TW[i+1];if(u<=B[0]){const k=ss((u-A[0])/(B[0]-A[0]));return[lerp(A[1],B[1],k),lerp(A[2],B[2],k),lerp(A[3],B[3],k)]}}return TW[TW.length-1].slice(1)}
+function tableFrame(now,dt){
   const u=tcm;const st=(a,b)=>clamp((u-a)/(b-a),0,1);
-  const zc=lerp(-0.9,0.47,ss(st(0,2.5)))-lerp(0,1.37,ss(st(14,16)));
-  const out=ss(st(2.5,4.5))*(1-ss(st(12.8,14.3)));
-  const lift=ss(st(4.5,6.5))*(1-ss(st(12.5,13.8)));
-  const armK=ss(st(6.2,7.4))*(1-ss(st(12.0,12.8)));
-  const wiping=u>7.4&&u<12;
-  const happy=u>12?0.9:0.3;
-  let label,say;
-  if(u<2.5){label='Rolling up to the counter';say='*bip-bip*  (Counter duty!)'}
-  else if(u<4.5){label='Outriggers out (footprint ~35 in)';say='*clunk-clunk*  (Feet wide. Safety first.)'}
-  else if(u<6.5){label='Going tall: 4 rings (body ~24 in)';say='*whoooo-eep!*'}
-  else if(u<12){label='Brace hand on the edge, wiping the spill';say='*swish-swish*  (Sticky juice. Classic.)'}
-  else if(u<14){label='Folding back down';say='*brrt-brrt*'}
-  else{label='Counter: sparkling';say='*tweedle-wee!*  (You\u2019re welcome.)'}
+  if(u<0.1){mug.position.copy(MUG0);spillM.opacity=1;crumbs.forEach(c=>c.scale.setScalar(1))}
+  const zc=lerp(-1.0,0.32,ss(st(0,2.5)))-lerp(0,1.32,ss(st(23,26)));
+  const out=ss(st(2.5,4.2))*(1-ss(st(21.6,23)));
+  const lift=ss(st(4.2,6.0))*(1-ss(st(21.4,22.8)));
+  const armK=ss(st(6.0,7.2))*(1-ss(st(20.4,21.4)));
+  const grip=(u>=7.8&&u<9.4)||(u>=18.6&&u<20.0);
+  const tool=u>=9.6&&u<11.4?'spray':u>=11.4&&u<15.4?'sponge':u>=15.4&&u<17.6?'pad':'fingers';
+  const happy=u>23?1:0.3;
+  const labels=[[2.5,'Rolling up to the table','*bip-bip*  (Table time!)'],[4.2,'Outriggers out','*clunk-clunk*  (Feet wide.)'],[6.0,'Tower up (4 rings)','*whoooo-eep!*'],[7.2,'Tower arm unfolds','*click-whirr*'],[9.6,'Clearing: mug moved aside','*bip?*  (Mind if I borrow this?)'],[11.4,'Misting the spill','*pshh-pshh*'],[15.4,'Scrubbing with the sponge','*swish-swish*'],[17.6,'Drying with microfiber','*squeak-squeak*'],[20.4,'Putting the mug back','*bip.*  (Right where you left it.)'],[23,'Folding up','*brrt-brrt*'],[26,'Table: spotless','*tweedle-wee!*  (You\u2019re welcome.)']];
+  const L_=labels.find(([e])=>u<e)||labels[labels.length-1];
   bot.position.set(0,0,zc);bot.rotation.y=0;
-  const lowerY=lerp(0.6,1.0,out);lowerG.position.y=lowerY;lowerG.rotation.z=0;setLift(lift);upperG.rotation.z=0;
-  face({tuck:0,shut:0,look:wiping?Math.sin(now/600)*0.4:0,happy,curious:wiping?0.4:0.2,wink:0},now,0);
-  const driving=u<2.5||u>14;if(driving)wheelRot+=dt*(u<2.5?0.55:-0.69)/WR;
-  const hipY=lowerY-0.1,k=Math.min(1,dt*8);
-  for(const L of limbs){
+  const lowerY=lerp(0.6,0.8,out);lowerG.position.y=lowerY;lowerG.rotation.z=0;setLift(lift);upperG.rotation.z=0;
+  face({tuck:0,shut:0,look:armK>0.5?0.25:0,happy,curious:armK>0.5?0.5:0.2,wink:0},now,0);
+  if(u<2.5||u>23)wheelRot+=dt*(u<2.5?0.53:-0.53)/WR;
+  for(const L of limbs){const hipY=lowerY+L.my;
     let a1,a2,ext=0;
     if(L.role==='front'){const[i1,i2]=ik(0.3,-(hipY-WR));a1=lerp(i1,1.45,out);a2=lerp(i2,-2.95,out);
-      L.root.position.set(lerp(L.hr,0.3,out)*Math.sin(L.th),-0.1,lerp(L.hr,0.3,out)*Math.cos(L.th))}
+      const r=lerp(L.hr,0.3,out);L.root.position.set(r*Math.sin(L.th),L.my,r*Math.cos(L.th))}
     else{const rf=lerp(0.3,0.95,out),dy=-(hipY-WR),d=Math.hypot(rf,dy);ext=clamp(d-(L1+L2-0.03),0,0.66);[a1,a2]=ik(rf,dy,L2+ext);
-      L.root.position.set(L.hr*Math.sin(L.th),-0.1,L.hr*Math.cos(L.th))}
+      L.root.position.set(L.hr*Math.sin(L.th),L.my,L.hr*Math.cos(L.th))}
     L.sh.rotation.z=a1;L.kn.rotation.z=a2;L.wr.rotation.z=-(a1+a2);setTele(L.T,ext/0.66);
     L.hd=0;L.wheelG.position.set(0,0,0);L.wheelG.rotation.y=-L.phi;L.fingers.scale.setScalar(0.001);L.spin.rotation.x=wheelRot;
   }
-  const sY=lowerY+upperG.position.y+0.16,sZ=zc+0.3;
-  sArms.forEach(A=>{
-    A.root.visible=armK>0.02;
-    A.root.position.x=lerp(0.4,0.58,armK)*A.sx;
-    A.root.rotation.y=A.sx>0?-Math.PI/2*armK:Math.PI+Math.PI/2*armK;
-    let tz,ty;
-    if(A.sx<0){tz=1.03;ty=3.08}else{tz=1.28+(wiping?Math.sin(now/170)*0.08:0);ty=3.13}
-    const rd=tz-sZ,dy=ty-sY,d=Math.hypot(rd,dy),ext=clamp(d-(UA1+UA2-0.02),0,0.66);
-    let[b1,b2]=ik2(rd,dy,UA1,UA2+ext);
-    b1=lerp(-1.5,b1,armK);b2=lerp(3.0,b2,armK);
-    A.sh.rotation.z=b1;A.el.rotation.z=b2;A.hand.rotation.z=-(b1+b2);setTele(A.T,ext/0.66*armK);
-    A.fing.scale.setScalar(A.sx>0&&armK>0.5?0.001:1);
-  });
-  sponge2.visible=armK>0.5;
-  if(sponge2.visible){bot.updateMatrixWorld(true);sponge2.getWorldPosition(wp);lookT.set(wp.x,wp.y-1,wp.z);sponge2.lookAt(lookT);sp2.rotation.z+=dt*16}
-  spillM.opacity=u<7.4?1:u<12?1-ss((u-7.4)/4.6):(u>15.5?1:0);
-  if(label!==shown){phaseEl.textContent=label;sayEl.textContent='\u201c'+say+'\u201d';shown=label}
+  let[tx,ty,tz]=taTarget(u);ty+=TH;
+  if(tool==='sponge'&&u>11.8){tx+=Math.cos(now/220)*0.12;tz+=Math.sin(now/220)*0.1}
+  if(tool==='pad'){tx+=Math.sin(now/180)*0.22;tz+=Math.sin(now/700)*0.08}
+  const rx=0.2,rz=zc-0.05,ry=lowerY+upperG.position.y+top+0.07;
+  const dxw=tx-rx,dzw=tz-rz,yaw=Math.atan2(-dzw,dxw),rd=Math.hypot(dxw,dzw),dy=ty-ry,d=Math.hypot(rd,dy),ext=clamp(d-0.66,0,0.6);
+  const[b1,b2]=ik2(rd,dy,0.36,0.32+ext);
+  TA.root.rotation.y=lerp(Math.PI/2,yaw,armK);TA.sh.rotation.z=lerp(0,b1,armK);TA.el.rotation.z=lerp(-3.0,b2,armK);
+  TA.hand.rotation.z=-(TA.sh.rotation.z+TA.el.rotation.z)-Math.PI/2*armK;setTele(TA.T,ext/0.6*armK);showTool(tool);
+  bot.updateMatrixWorld(true);
+  if(grip){TA.hand.getWorldPosition(wp);mug.position.set(wp.x,wp.y-0.17,wp.z)}
+  else if(u>=9.4&&u<18.6)mug.position.copy(MUG1);else if(u>=20.0||u<7.8)mug.position.copy(MUG0);
+  if(tool==='sponge'){TA.sponge.getWorldPosition(wp);lookT.set(wp.x,wp.y-1,wp.z);TA.sponge.lookAt(lookT);TA.sp.rotation.z+=dt*16;
+    const k=clamp((u-11.8)/3.4,0,1);spillM.opacity=1-k;crumbs.forEach(c=>c.scale.setScalar(Math.max(0.001,1-k*1.3)))}
+  const spraying=tool==='spray'&&u>10.2;const nzp=new THREE.Vector3();TA.nozTip.getWorldPosition(nzp);
+  mist.forEach(P=>{if(!spraying){P.m.visible=false;return}P.ph=(P.ph+dt*1.4)%1;P.m.visible=true;P.m.position.set(nzp.x+P.dx*P.ph,nzp.y-(nzp.y-TH-0.01)*P.ph,nzp.z+P.dz*P.ph)});
+  if(L_[1]!==shown){phaseEl.textContent=L_[1];sayEl.textContent='\u201c'+L_[2]+'\u201d';shown=L_[1]}
   if(ctl)ctl.update();R.render(scene,cam);
   for(const k2 in tags)tags[k2].style.opacity='0';
   requestAnimationFrame(frame);
 }
-function setMode(m){mode=m;document.getElementById('modeR').classList.toggle('on',m==='routine');document.getElementById('modeS').classList.toggle('on',m==='stairs');document.getElementById('modeT').classList.toggle('on',m==='steam');document.getElementById('modeC').classList.toggle('on',m==='counter');counter.visible=m==='counter';sponge2.visible=false;tuckArms();tile.visible=stain.visible=m==='steam';steamer.visible=false;puffs.forEach(P=>P.b.visible=false);
+function setMode(m){mode=m;document.getElementById('modeR').classList.toggle('on',m==='routine');document.getElementById('modeS').classList.toggle('on',m==='stairs');document.getElementById('modeT').classList.toggle('on',m==='steam');document.getElementById('modeC').classList.toggle('on',m==='counter');table.visible=m==='counter';mist.forEach(P=>P.m.visible=false);foldTA();tile.visible=stain.visible=m==='steam';steamer.visible=false;puffs.forEach(P=>P.b.visible=false);
   document.getElementById('routineBtns').style.display=m==='routine'?'contents':'none';
   stairs.visible=bigFloor.visible=m==='stairs';floor.visible=m!=='stairs';shown='';
   limbs.forEach(L=>{L.fh=undefined;L.hd=0});spongeG.visible=false;suds.forEach(q=>q.b.visible=false);
   if(m==='stairs'){ts=0;if(ctl){ctl.target.set(0,3.6,-3.9);ctl.autoRotate=false}cam.position.set(-3.3,4.3,-1.4)}
-  else if(m==='counter'){tcm=0;bot.rotation.y=0;cam.position.set(3.0,4.6,-0.6);if(ctl){ctl.target.set(0.2,2.5,1.1);ctl.autoRotate=false}}
+  else if(m==='counter'){tcm=0;bot.rotation.y=0;cam.position.set(3.3,3.9,-1.1);if(ctl){ctl.target.set(0.3,2.3,1.0);ctl.autoRotate=false}}
   else if(m==='steam'){tsm=0;bot.position.set(0,0,0);bot.rotation.y=0;cam.position.set(2.5,1.5,2.6);if(ctl){ctl.target.set(0.35,0.35,0.6);ctl.autoRotate=false}}
   else{t=0;bot.position.set(0,0,0);bot.rotation.y=0;cam.position.set(2.6,1.9,3.1);if(ctl){ctl.target.set(0,0.5,0);ctl.autoRotate=playing}}}
 document.getElementById('modeR').onclick=()=>setMode('routine');document.getElementById('modeT').onclick=()=>setMode('steam');document.getElementById('modeC').onclick=()=>setMode('counter');document.getElementById('modeS').onclick=()=>setMode('stairs');
