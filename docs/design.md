@@ -71,7 +71,19 @@ Skitter cleans every floor in the house, not just the stairs: all rooms, hallway
 - Optional cleaning solution in the clean tank (low-foam).
 - Waterproofing: sealed electronics bay, conformal-coated boards, drip edges on the shell, tanks in the lowest part of the belly.
 
-## Body lift: 4 telescoping rings (current)
+## Limb layout v6 + tower arm (current)
+- **All walking limbs on the base:** mounted around the outside of the bottom base, staggered high/low evenly from the base's top to its bottom, so they fold flat in layers and tuck under in shell mode. No limbs on the rings; nothing to route through moving parts for them.
+- **Tower arm (for counters and tables):** one articulated arm that folds flat into a groove in the top deck (like a desk lamp folding down) and rises with the tower.
+  - Shoulder swivel + lift, elbow, wrist twist + tilt, plus a 3-stage telescoping forearm (~+8 in).
+  - Hand: 4 fingers, palm suction, and the tool connector (rotating sponge, spray nozzle, microfiber pad, small squeegee).
+  - Light build (PETG + micro servos, shoulder motor inside the top shell) to keep weight up high to ~400 g.
+- **Counter/table routine:** outriggers out → tower up to just above the surface → **clear** (slide/lift items aside to a clear zone; light, unbreakable items only at first, ~1 lb max) → **spray** a light mist → **scrub/wipe** with the rotating sponge → **dry** with the microfiber pad → put items back where they were (camera remembers positions).
+- **Crumb drawer:** a thin squeegee blade slides out of the top shell's front edge; the arm sweeps crumbs toward it and the palm suction pulls them into a small top bin (emptied into the base bin at the dock).
+- **Water:** a coiled tube runs up the tower to the arm's spray nozzle; tiny amounts only, drip-checked.
+- **Reach:** tower top at ~24 in body height + outrigger lift, arm reaches countertops (36 in) and dining tables (~30 in), about 14 in in from the edge; for the middle of a big table he moves around it.
+- Replaces the two shoulder arms from v5.
+
+## Body lift: 4 telescoping rings
 - Body ~6.5 in collapsed → ~24 in fully up; arm reach ~40 in (kitchen counters, tables, desks).
 - **Outrigger stance before going tall:** he parks, then extends four limbs (telescoping) straight out and plants them wide like a crane's outriggers. Support footprint grows from ~19 in to ~35 in across, so the low center of gravity stays well inside it.
 - **Brace hand:** at a counter, one front hand can press flat on the counter edge or cabinet face as an extra support point while the other hand works.
