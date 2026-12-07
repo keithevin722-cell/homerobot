@@ -45,14 +45,14 @@ ul{margin:0;padding-left:18px}li{margin:4px 0}
 <div class="stage" id="stage">
   <div class="phase" id="phase">Shell mode</div>
   <div class="say" id="say">…</div>
-  <div class="tag" id="tagBody">Body: 6&quot; → 15&quot; tall (2 rings)</div>
+  <div class="tag" id="tagBody">Body: up to 24&quot; tall (4 rings)</div>
   <div class="tag" id="tagArm">Limb up: +20 cm</div>
   <div class="tag" id="tagLeg">Limb out: +20 cm</div>
   <div class="hint">Drag to spin · scroll or pinch to zoom</div>
 </div>
 <div class="bar">
   <button id="play">Pause</button>
-  <button id="modeR" class="mode">Routine</button><button id="modeS" class="mode">Stairs demo</button><button id="modeT" class="mode">Steam demo</button>
+  <button id="modeR" class="mode">Routine</button><button id="modeS" class="mode">Stairs demo</button><button id="modeT" class="mode">Steam demo</button><button id="modeC" class="mode">Counter demo</button>
   <span id="routineBtns" style="display:contents">
   <button data-t="0">Shell</button><button data-t="2">Peek</button><button data-t="4.4">Unfold</button>
   <button data-t="5.6">Hello</button><button data-t="7.2">Scuttle</button><button data-t="12.3">Reach test</button>
@@ -62,12 +62,12 @@ ul{margin:0;padding-left:18px}li{margin:4px 0}
   <section class="card"><h2>Round layout</h2>
     <table><thead><tr><th>Part</th><th>Detail</th><th style="text-align:right">Size</th></tr></thead><tbody>
       <tr><td>Shell</td><td>Rounded square, telescoping</td><td class="n">≈ 34 cm across</td></tr>
-      <tr><td>Height</td><td>2 telescoping rings, one winch</td><td class="n">≈ 6 → 15 in (15 → 38 cm)</td></tr>
+      <tr><td>Height</td><td>4 telescoping rings, one winch</td><td class="n">≈ 6.5 → 24 in (17 → 61 cm)</td></tr>
       <tr><td>Limbs</td><td>6 identical, every 60°</td><td class="n">+20 cm each, 3 stages</td></tr>
-      <tr><td>High reach</td><td>Any limb pointed up, body up</td><td class="n">≈ 31 in (79 cm) off the floor</td></tr>
+      <tr><td>High reach</td><td>Any limb pointed up, body up</td><td class="n">≈ 40 in (counter height)</td></tr>
       <tr><td>Side reach</td><td>Any limb out along the floor</td><td class="n">≈ 50 cm from his rim</td></tr>
     </tbody></table>
-    <p style="color:var(--mute);font-size:14px;margin:10px 0 0"><b>Steam demo:</b> he finds a stuck-on spot on sealed tile, checks for pets, steams it in short bursts, swaps to the sponge and scrubs it clean. <b>Stairs demo:</b> he cleans top-down, vacuuming each step with one front hand while a spinning sponge in the other lightly scrubs the riser, standing on the steps below the one he's cleaning (10&quot; deep, 7.75&quot; tall steps, to scale). The face sits between the two front limbs. The eye shutter slides around the rim like an observatory dome. Concept numbers only.</p>
+    <p style="color:var(--mute);font-size:14px;margin:10px 0 0"><b>Counter demo:</b> outriggers out, 4 rings up, two slim shoulder arms rise with his top: one braces on the counter edge, the other wipes a spill. <b>Steam demo:</b> he finds a stuck-on spot on sealed tile, checks for pets, steams it in short bursts, swaps to the sponge and scrubs it clean. <b>Stairs demo:</b> he cleans top-down, vacuuming each step with one front hand while a spinning sponge in the other lightly scrubs the riser, standing on the steps below the one he's cleaning (10&quot; deep, 7.75&quot; tall steps, to scale). The face sits between the two front limbs. The eye shutter slides around the rim like an observatory dome. Concept numbers only.</p>
   </section>
   <section class="card"><h2>Why round?</h2>
     <ul>
@@ -119,9 +119,27 @@ const top=0.23,FZ=0.56;
 upperG.add(sqBody(0.5,0.34,0.06,graph));
 const uring=sqLedge(0.57,0.54,cu);uring.position.y=-0.105;upperG.add(uring);
 const rings=[];
-for(const [a,col] of [[0.43,0xf0e4cc],[0.41,0xe3cfae]]){const g=new THREE.Group();lowerG.add(g);const m=sqBody(a,0.27,0.02,M(col,{roughness:0.6,metalness:0.05}));g.add(m);
-  const lip=sqLedge(a+0.03,a-0.01,cu);lip.position.y=0.135;g.add(lip);shadowAll(g);rings.push(g)}
-function setLift(k){upperG.position.y=lerp(0.04,0.82,k);rings[0].position.y=lerp(0.0,0.345,k);rings[1].position.y=lerp(0.0,0.585,k)}
+[[0.44,0xf0e4cc],[0.425,0xe3cfae],[0.41,0xf0e4cc],[0.395,0xe3cfae]].forEach(([a,col])=>{const g=new THREE.Group();lowerG.add(g);const m=sqBody(a,0.36,0.02,M(col,{roughness:0.6,metalness:0.05}));g.add(m);
+  const lip=sqLedge(a+0.03,a-0.01,cu);lip.position.y=0.18;g.add(lip);shadowAll(g);rings.push(g)});
+const UMAX=1.58;
+function setLift(k){upperG.position.y=lerp(0.04,UMAX,k);rings.forEach((g,i)=>g.position.y=lerp(0.0,0.375+0.28*i,k))}
+const UA1=0.40,UA2=0.30,sArms=[];
+for(const sx of[1,-1]){
+  const root=new THREE.Group();root.position.set(0.4*sx,0.16,0.3);if(sx<0)root.rotation.y=Math.PI;upperG.add(root);
+  const mt=new THREE.Mesh(new THREE.CylinderGeometry(0.055,0.055,0.09,20),dark);mt.rotation.x=Math.PI/2;root.add(mt);
+  const sh=new THREE.Group();root.add(sh);
+  const a1=new THREE.Mesh(new THREE.BoxGeometry(UA1,0.06,0.06),dark);a1.position.x=UA1/2;sh.add(a1);
+  const el=new THREE.Group();el.position.x=UA1;sh.add(el);
+  el.add(new THREE.Mesh(new THREE.SphereGeometry(0.042,18,12),cu));
+  const b1=new THREE.Mesh(new THREE.BoxGeometry(UA2,0.054,0.054),graph);b1.position.x=UA2/2;el.add(b1);
+  const T=tele(el,UA2,3,0.24,0.22,0.052,graph);
+  const hand=new THREE.Group();T.tip.add(hand);
+  hand.add(new THREE.Mesh(new THREE.SphereGeometry(0.038,16,10),dark));
+  const fing=new THREE.Group();hand.add(fing);
+  for(const[fy,fzz]of[[0.022,0.024],[0.022,-0.024],[-0.022,0.024],[-0.022,-0.024]]){const f=new THREE.Mesh(new THREE.CylinderGeometry(0.011,0.009,0.085,10),cu);f.rotation.z=-Math.PI/2;f.position.set(0.055,fy,fzz);fing.add(f)}
+  shadowAll(root);sArms.push({sx,root,sh,el,T,hand,fing});
+}
+function tuckArms(){sArms.forEach(A=>{A.root.position.x=0.4*A.sx;A.root.rotation.y=A.sx>0?0:Math.PI;A.sh.rotation.z=-1.5;A.el.rotation.z=3.0;A.hand.rotation.z=0;setTele(A.T,0);A.root.visible=false})}
 const deckG=new THREE.ShapeGeometry(sqShape(0.44),4);deckG.rotateX(-Math.PI/2);const deck=new THREE.Mesh(deckG,cream);deck.position.y=top+0.001;upperG.add(deck);
 const visorM=new THREE.MeshStandardMaterial({color:0x2a1f19,roughness:0.12,metalness:0.4});
 const visor=new THREE.Mesh(new THREE.ExtrudeGeometry(rr(0.58,0.24,0.12),{depth:0.02,bevelEnabled:true,bevelThickness:0.005,bevelSize:0.005,bevelSegments:3,curveSegments:14}),visorM);visor.position.set(0,0.03,FZ-0.012);upperG.add(visor);
@@ -205,6 +223,16 @@ shadowAll(steamer);
 const puffM=[];const puffs=[];for(let i=0;i<16;i++){const m=new THREE.MeshBasicMaterial({color:0xeef3f6,transparent:true,opacity:0,depthWrite:false});const b=new THREE.Mesh(new THREE.SphereGeometry(0.04,10,8),m);b.visible=false;scene.add(b);puffs.push({b,m,ph:i/16,dx:(Math.random()-.5)*0.12,dz:(Math.random()-.5)*0.12})}
 const TSL=12.8;
 
+const counter=new THREE.Group();counter.visible=false;scene.add(counter);
+const cab=new THREE.Mesh(new THREE.BoxGeometry(3.2,2.92,2.0),M(0xeee8dd,{roughness:0.7}));cab.position.set(0,1.46,2.05);cab.castShadow=cab.receiveShadow=true;counter.add(cab);
+for(const x of[-0.8,0.8]){const d=new THREE.Mesh(new THREE.BoxGeometry(1.5,2.3,0.02),M(0xe4ddd0,{roughness:0.7}));d.position.set(x,1.55,1.055);counter.add(d);const h=new THREE.Mesh(new THREE.BoxGeometry(0.03,0.3,0.03),cu);h.position.set(x+(x<0?0.6:-0.6),2.3,1.08);counter.add(h)}
+const ctop=new THREE.Mesh(new THREE.BoxGeometry(3.3,0.13,2.15),M(0xc79a63,{roughness:0.55}));ctop.position.set(0,2.985,2.0);ctop.castShadow=ctop.receiveShadow=true;counter.add(ctop);
+const spillM=new THREE.MeshStandardMaterial({color:0x8a2f1d,roughness:0.3,transparent:true,opacity:1});
+const spill=new THREE.Mesh(new THREE.CircleGeometry(0.13,32),spillM);spill.rotation.x=-Math.PI/2;spill.scale.set(1.4,1,1);spill.position.set(0.58,3.052,1.28);counter.add(spill);
+const sponge2=spongeG.clone(true);sponge2.position.set(0.04,0,0);sArms[0].hand.add(sponge2);sponge2.visible=false;const sp2=sponge2.children[0];
+const TCT=16;
+function ik2(dx,dy,l1,l2){const d=Math.min(Math.hypot(dx,dy),l1+l2-0.002);const a2=Math.acos(clamp((d*d-l1*l1-l2*l2)/(2*l1*l2),-1,1));const a1=Math.atan2(dy,dx)+Math.acos(clamp((d*d+l1*l1-l2*l2)/(2*l1*d),-1,1));return[a1,-a2]}
+
 const RUN=0.847,RISE=0.656,NST=5;
 const stairs=new THREE.Group();scene.add(stairs);stairs.visible=false;
 const riserM=M(0xf4f0e9,{roughness:0.7}),treadM=M(0xb27c48,{roughness:0.6});
@@ -230,18 +258,19 @@ function ik(dx,dy,l2=L2){const d=Math.min(Math.hypot(dx,dy),L1+l2-0.002);const a
 const tags={body:document.getElementById('tagBody'),arm:document.getElementById('tagArm'),leg:document.getElementById('tagLeg')};
 const v=new THREE.Vector3();
 function place(el,obj,op){obj.getWorldPosition(v);v.project(cam);el.style.left=((v.x+1)/2*stage.clientWidth)+'px';el.style.top=((1-v.y)/2*stage.clientHeight)+'px';el.style.opacity=op}
-let mode='routine',ts=0,tsm=0,t=0,playing=true,last=performance.now(),wheelRot=0,prevX=0,prevZ=0,shown='';
+let mode='routine',ts=0,tsm=0,tcm=0,t=0,playing=true,last=performance.now(),wheelRot=0,prevX=0,prevZ=0,shown='';
 const phaseEl=document.getElementById('phase'),sayEl=document.getElementById('say');
 function frame(now){
-  const dt=Math.min(0.05,(now-last)/1000);last=now;if(playing){if(mode==='stairs')ts=(ts+dt)%SLOOP;else if(mode==='steam')tsm=(tsm+dt)%TSL;else t=(t+dt)%LOOP}
+  const dt=Math.min(0.05,(now-last)/1000);last=now;if(playing){if(mode==='stairs')ts=(ts+dt)%SLOOP;else if(mode==='steam')tsm=(tsm+dt)%TSL;else if(mode==='counter')tcm=(tcm+dt)%TCT;else t=(t+dt)%LOOP}
   if(mode==='stairs'){stairsFrame(now,dt);return}
   if(mode==='steam'){steamFrame(now,dt);return}
+  if(mode==='counter'){counterFrame(now,dt);return}
   const p=poseAt(t);
   let bounce=0,sway=0;
   if(t>17.6&&t<22.3){bounce=Math.sin(t*Math.PI*4)*0.035*p.arms;sway=Math.sin(t*Math.PI*2)*0.08*p.arms}
   const lowerY=lerp(0.225,0.6,1-p.tuck)+bounce;
   lowerG.position.y=lowerY;lowerG.rotation.z=sway;
-  setLift(lerp(p.lift*0.45,1,p.reach));upperG.rotation.z=p.tilt*0.12;
+  setLift(lerp(p.lift*0.22,0.5,p.reach));tuckArms();upperG.rotation.z=p.tilt*0.12;
   let x=0,z=0,yaw=0;
   if(t>=7.2&&t<=12.2){const ph=2*Math.PI*ss((t-7.2)/5),Rr=0.75;x=Rr*(1-Math.cos(ph));z=Rr*Math.sin(ph);yaw=ph}
   bot.position.set(x,0,z);bot.rotation.y=yaw;
@@ -296,7 +325,7 @@ function stairsFrame(now,dt){
   const bounce=S.done?Math.sin(now/120)*0.03:0;
   const lowerY=Math.max(0,S.s-1)*RISE+0.305+bounce;
   bot.position.set(0,0,c);bot.rotation.y=Math.PI;lowerG.position.y=lowerY;lowerG.rotation.z=S.done?Math.sin(now/240)*0.08:0;
-  setLift(0.3);upperG.rotation.z=0;
+  setLift(0.15);tuckArms();upperG.rotation.z=0;
   face({tuck:0,shut:0,look:S.clean?Math.sin(now/700)*0.5:0,happy:S.done?1:0.2,curious:S.clean?0.5:0.2,wink:0},now,bounce);
   const hipY=lowerY-0.1,k=Math.min(1,dt*10);
   for(const L of limbs){
@@ -337,7 +366,7 @@ function steamFrame(now,dt){
   else if(u<10.8){label='Scrubbing it away';say='*swish-swish-swish*';look=1;hdT=1;tool='sponge';handY=0.1;scrub=1;stainO=lerp(0.45,0,ss((u-8.2)/2.6))}
   else{label='Spotless!';say='*bip-bip-bwah!*  (Gone. You\u2019re welcome.)';happy=1;cur=0.2;stainO=0;hdT=0}
   const bounce=u>=10.8?Math.sin(now/120)*0.025:0;
-  bot.position.set(0,0,0);bot.rotation.y=0;const lowerY=0.6+bounce;lowerG.position.y=lowerY;lowerG.rotation.z=0;setLift(u<1.6?0.55:0.3);upperG.rotation.z=u<1.6?0.08:0;
+  bot.position.set(0,0,0);bot.rotation.y=0;const lowerY=0.6+bounce;lowerG.position.y=lowerY;lowerG.rotation.z=0;setLift(u<1.6?0.3:0.15);tuckArms();upperG.rotation.z=u<1.6?0.08:0;
   face({tuck:0,shut:0,look,happy,curious:cur,wink:0},now,bounce);
   const hipY=lowerY-0.1;
   for(const L of limbs){
@@ -365,14 +394,66 @@ function steamFrame(now,dt){
   for(const k2 in tags)tags[k2].style.opacity='0';
   requestAnimationFrame(frame);
 }
-function setMode(m){mode=m;document.getElementById('modeR').classList.toggle('on',m==='routine');document.getElementById('modeS').classList.toggle('on',m==='stairs');document.getElementById('modeT').classList.toggle('on',m==='steam');tile.visible=stain.visible=m==='steam';steamer.visible=false;puffs.forEach(P=>P.b.visible=false);
+
+function counterFrame(now,dt){
+  const u=tcm;const st=(a,b)=>clamp((u-a)/(b-a),0,1);
+  const zc=lerp(-0.9,0.47,ss(st(0,2.5)))-lerp(0,1.37,ss(st(14,16)));
+  const out=ss(st(2.5,4.5))*(1-ss(st(12.8,14.3)));
+  const lift=ss(st(4.5,6.5))*(1-ss(st(12.5,13.8)));
+  const armK=ss(st(6.2,7.4))*(1-ss(st(12.0,12.8)));
+  const wiping=u>7.4&&u<12;
+  const happy=u>12?0.9:0.3;
+  let label,say;
+  if(u<2.5){label='Rolling up to the counter';say='*bip-bip*  (Counter duty!)'}
+  else if(u<4.5){label='Outriggers out (footprint ~35 in)';say='*clunk-clunk*  (Feet wide. Safety first.)'}
+  else if(u<6.5){label='Going tall: 4 rings (body ~24 in)';say='*whoooo-eep!*'}
+  else if(u<12){label='Brace hand on the edge, wiping the spill';say='*swish-swish*  (Sticky juice. Classic.)'}
+  else if(u<14){label='Folding back down';say='*brrt-brrt*'}
+  else{label='Counter: sparkling';say='*tweedle-wee!*  (You\u2019re welcome.)'}
+  bot.position.set(0,0,zc);bot.rotation.y=0;
+  const lowerY=lerp(0.6,1.0,out);lowerG.position.y=lowerY;lowerG.rotation.z=0;setLift(lift);upperG.rotation.z=0;
+  face({tuck:0,shut:0,look:wiping?Math.sin(now/600)*0.4:0,happy,curious:wiping?0.4:0.2,wink:0},now,0);
+  const driving=u<2.5||u>14;if(driving)wheelRot+=dt*(u<2.5?0.55:-0.69)/WR;
+  const hipY=lowerY-0.1,k=Math.min(1,dt*8);
+  for(const L of limbs){
+    let a1,a2,ext=0;
+    if(L.role==='front'){const[i1,i2]=ik(0.3,-(hipY-WR));a1=lerp(i1,1.45,out);a2=lerp(i2,-2.95,out);
+      L.root.position.set(lerp(L.hr,0.3,out)*Math.sin(L.th),-0.1,lerp(L.hr,0.3,out)*Math.cos(L.th))}
+    else{const rf=lerp(0.3,0.95,out),dy=-(hipY-WR),d=Math.hypot(rf,dy);ext=clamp(d-(L1+L2-0.03),0,0.66);[a1,a2]=ik(rf,dy,L2+ext);
+      L.root.position.set(L.hr*Math.sin(L.th),-0.1,L.hr*Math.cos(L.th))}
+    L.sh.rotation.z=a1;L.kn.rotation.z=a2;L.wr.rotation.z=-(a1+a2);setTele(L.T,ext/0.66);
+    L.hd=0;L.wheelG.position.set(0,0,0);L.wheelG.rotation.y=-L.phi;L.fingers.scale.setScalar(0.001);L.spin.rotation.x=wheelRot;
+  }
+  const sY=lowerY+upperG.position.y+0.16,sZ=zc+0.3;
+  sArms.forEach(A=>{
+    A.root.visible=armK>0.02;
+    A.root.position.x=lerp(0.4,0.58,armK)*A.sx;
+    A.root.rotation.y=A.sx>0?-Math.PI/2*armK:Math.PI+Math.PI/2*armK;
+    let tz,ty;
+    if(A.sx<0){tz=1.03;ty=3.08}else{tz=1.28+(wiping?Math.sin(now/170)*0.08:0);ty=3.13}
+    const rd=tz-sZ,dy=ty-sY,d=Math.hypot(rd,dy),ext=clamp(d-(UA1+UA2-0.02),0,0.66);
+    let[b1,b2]=ik2(rd,dy,UA1,UA2+ext);
+    b1=lerp(-1.5,b1,armK);b2=lerp(3.0,b2,armK);
+    A.sh.rotation.z=b1;A.el.rotation.z=b2;A.hand.rotation.z=-(b1+b2);setTele(A.T,ext/0.66*armK);
+    A.fing.scale.setScalar(A.sx>0&&armK>0.5?0.001:1);
+  });
+  sponge2.visible=armK>0.5;
+  if(sponge2.visible){bot.updateMatrixWorld(true);sponge2.getWorldPosition(wp);lookT.set(wp.x,wp.y-1,wp.z);sponge2.lookAt(lookT);sp2.rotation.z+=dt*16}
+  spillM.opacity=u<7.4?1:u<12?1-ss((u-7.4)/4.6):(u>15.5?1:0);
+  if(label!==shown){phaseEl.textContent=label;sayEl.textContent='\u201c'+say+'\u201d';shown=label}
+  if(ctl)ctl.update();R.render(scene,cam);
+  for(const k2 in tags)tags[k2].style.opacity='0';
+  requestAnimationFrame(frame);
+}
+function setMode(m){mode=m;document.getElementById('modeR').classList.toggle('on',m==='routine');document.getElementById('modeS').classList.toggle('on',m==='stairs');document.getElementById('modeT').classList.toggle('on',m==='steam');document.getElementById('modeC').classList.toggle('on',m==='counter');counter.visible=m==='counter';sponge2.visible=false;tuckArms();tile.visible=stain.visible=m==='steam';steamer.visible=false;puffs.forEach(P=>P.b.visible=false);
   document.getElementById('routineBtns').style.display=m==='routine'?'contents':'none';
   stairs.visible=bigFloor.visible=m==='stairs';floor.visible=m!=='stairs';shown='';
   limbs.forEach(L=>{L.fh=undefined;L.hd=0});spongeG.visible=false;suds.forEach(q=>q.b.visible=false);
   if(m==='stairs'){ts=0;if(ctl){ctl.target.set(0,3.6,-3.9);ctl.autoRotate=false}cam.position.set(-3.3,4.3,-1.4)}
+  else if(m==='counter'){tcm=0;bot.rotation.y=0;cam.position.set(3.0,4.6,-0.6);if(ctl){ctl.target.set(0.2,2.5,1.1);ctl.autoRotate=false}}
   else if(m==='steam'){tsm=0;bot.position.set(0,0,0);bot.rotation.y=0;cam.position.set(2.5,1.5,2.6);if(ctl){ctl.target.set(0.35,0.35,0.6);ctl.autoRotate=false}}
   else{t=0;bot.position.set(0,0,0);bot.rotation.y=0;cam.position.set(2.6,1.9,3.1);if(ctl){ctl.target.set(0,0.5,0);ctl.autoRotate=playing}}}
-document.getElementById('modeR').onclick=()=>setMode('routine');document.getElementById('modeT').onclick=()=>setMode('steam');document.getElementById('modeS').onclick=()=>setMode('stairs');
+document.getElementById('modeR').onclick=()=>setMode('routine');document.getElementById('modeT').onclick=()=>setMode('steam');document.getElementById('modeC').onclick=()=>setMode('counter');document.getElementById('modeS').onclick=()=>setMode('stairs');
 document.getElementById('modeR').classList.add('on');
 const fit=()=>{const w=stage.clientWidth,h=stage.clientHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()};
 new ResizeObserver(fit).observe(stage);fit();

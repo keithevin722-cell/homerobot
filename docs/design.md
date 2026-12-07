@@ -77,6 +77,9 @@ Skitter cleans every floor in the house, not just the stairs: all rooms, hallway
 - **Brace hand:** at a counter, one front hand can press flat on the counter edge or cabinet face as an extra support point while the other hand works.
 - **Rules:** full height only when parked in outrigger stance; never on stairs or while driving; tilt sensor drops the rings instantly if he leans; rings latch at each height; heavy parts (battery, tanks, computer) stay in the base.
 - Same single winch + pulley cascade lifts all four rings together.
+- **Shoulder arms ride up with the top:** the six base limbs can't reach counter height (they mount on the lower shell), so two slim telescoping shoulder arms live folded flush inside the upper shell's sides and rise with the rings. At the counter: one braces flat on the counter edge, the other wipes with the rotating sponge. (8 limbs total: 6 base + 2 shoulder.)
+- Outrigger legs also push the body up a few inches for extra height when parked.
+- 3D: "Counter demo" in app/skitter3d-round.html.
 
 ## Body lift: 2 telescoping rings (previous)
 - Lower shell + 2 nested rings + upper shell. Body height ~6 in collapsed → ~15 in fully up (was 6 → 10 in with one stage).
