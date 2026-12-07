@@ -29,6 +29,25 @@ An original crab-inspired home robot.
 ## Expressive features
 - One wide amber eye with a tilting light "brow", glowing cheeks, and two wiggly copper-tipped feelers (crab antennae) on the top corners; head tilt via the upper shell.
 
+## Face: screen + two dot-matrix eyes (current)
+- Black rounded-rectangle screen behind glass on the front of the top shell.
+- Two round eyes made of LED dots (e.g. two 8×8 or 16×16 RGB LED matrices, or one small OLED/TFT panel), plus two light-bar brows and coral cheek glows.
+- Eye shapes: round (neutral), happy arcs, lidded squint (curious/working), half-closed (sleepy/low battery), closed (blink/wink), wide (startled), X (error), hearts (found a toy).
+- **Eye color = status**, so you can tell how he's doing from across the room:
+  | State | Color | Shape |
+  |---|---|---|
+  | Normal / happy | warm amber | round / happy |
+  | Charging | green | sleepy |
+  | Battery low (<25%) | orange, brows droop | sleepy |
+  | Battery critical (<10%) | red, blinking | X |
+  | Clean water low | teal-green | squint |
+  | Dirty water full | murky brown | squint |
+  | Dust bin full | gray | squint |
+  | Music / bopping | slow color cycle | happy |
+  | Found a toy | pink | hearts |
+  | Startled | white | wide |
+- Statuses override mood; mood comes back as soon as the issue is fixed.
+
 ## Paint: all white (current)
 - Shell, rings, limbs, deck, shutter: glossy warm white (#F7F7F5), with slightly softer white on joints and ring lips (#DCDCD8 / #C9C9C4) so the shapes still read.
 - Visor stays dark glass so the amber eye and coral cheeks pop; feeler tips stay amber.

@@ -30,7 +30,8 @@ header p{margin:6px 0 0;color:#6b6b66}
 button{font:600 15px Inter,sans-serif;min-height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
 button:focus-visible{outline:3px solid #ffb347;outline-offset:2px}
 #play{background:#2f343a;color:#fff;border-color:#2f343a}
-button.mode.on{background:var(--cu);border-color:var(--cu);color:#fff}
+button.mode.on,button.st.on{background:var(--cu);border-color:var(--cu);color:#fff}
+button.st{min-height:38px;font-size:14px;padding:0 12px}
 .cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;padding:0 max(4vw,16px) 28px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
 table{width:100%;border-collapse:collapse;font-size:15px}
@@ -41,7 +42,7 @@ ul{margin:0;padding-left:18px}li{margin:4px 0}
 </style>
 </head>
 <body>
-<header><h1>Skitter</h1><p>A soft squarish shell (rounded square, no sharp edges) with six identical limbs spaced evenly around him. All glossy white, smooth everywhere.</p></header>
+<header><h1>Skitter</h1><p>Black screen face with two LED dot eyes that change color with his mood and status. A soft squarish shell (rounded square, no sharp edges) with six identical limbs spaced evenly around him. All glossy white, smooth everywhere.</p></header>
 <div class="stage" id="stage">
   <div class="phase" id="phase">Shell mode</div>
   <div class="say" id="say">…</div>
@@ -57,6 +58,9 @@ ul{margin:0;padding-left:18px}li{margin:4px 0}
   <button data-t="0">Shell</button><button data-t="2">Peek</button><button data-t="4.4">Unfold</button>
   <button data-t="5.6">Hello</button><button data-t="7.2">Scuttle</button><button data-t="12.3">Reach test</button>
   <button data-t="17.6">Bop</button><button data-t="22.3">Duck</button></span>
+</div>
+<div class="bar" id="statusBar" style="padding-top:0"><span style="color:var(--mute);font-size:14px;margin-right:4px">Eye status:</span>
+  <button class="st on" data-s="auto">Auto</button><button class="st" data-s="happy">Happy</button><button class="st" data-s="charging">Charging</button><button class="st" data-s="batlow">Battery low</button><button class="st" data-s="batcrit">Battery critical</button><button class="st" data-s="water">Clean water low</button><button class="st" data-s="dirty">Dirty water full</button><button class="st" data-s="bin">Dust bin full</button><button class="st" data-s="music">Music</button><button class="st" data-s="toy">Found a toy</button><button class="st" data-s="startled">Startled</button>
 </div>
 <div class="cols">
   <section class="card"><h2>Round layout</h2>
@@ -127,10 +131,24 @@ const deckG=new THREE.ShapeGeometry(sqShape(0.44),4);deckG.rotateX(-Math.PI/2);c
 const visorM=new THREE.MeshStandardMaterial({color:0x2a1f19,roughness:0.12,metalness:0.4});
 const visor=new THREE.Mesh(new THREE.ExtrudeGeometry(rr(0.58,0.24,0.12),{depth:0.02,bevelEnabled:true,bevelThickness:0.005,bevelSize:0.005,bevelSegments:3,curveSegments:14}),visorM);visor.position.set(0,0.03,FZ-0.012);upperG.add(visor);
 const eyeG=new THREE.Group();eyeG.position.set(0,0.025,FZ+0.016);upperG.add(eyeG);
-const eye=new THREE.Mesh(new THREE.ShapeGeometry(rr(0.42,0.12,0.06),12),basic(0xffb347));eyeG.add(eye);
-const pupil=new THREE.Mesh(new THREE.CircleGeometry(0.021,20),basic(0xffe2b0));pupil.position.set(0.09,0.024,0.002);eye.add(pupil);
-const smile=new THREE.Mesh(new THREE.CircleGeometry(0.2,40),basic(0x2a1f19));smile.scale.set(1.05,0.2,1);smile.position.set(0,-0.07,0.004);eyeG.add(smile);
-const brow=new THREE.Mesh(new THREE.ShapeGeometry(rr(0.2,0.02,0.01),8),basic(0xffb347));brow.position.set(0,0.085,0.002);eyeG.add(brow);
+const eyeM=new THREE.MeshBasicMaterial({color:0xffb347});
+const DOTN=9,DOTS=0.0155,dotGeo=new THREE.CircleGeometry(0.0062,10),dummy=new THREE.Object3D();
+const EYES=[-0.12,0.12].map(x=>{const im=new THREE.InstancedMesh(dotGeo,eyeM,DOTN*DOTN);im.position.set(x,0,0.002);eyeG.add(im);
+  const pts=[];for(let i=0;i<DOTN;i++)for(let j=0;j<DOTN;j++)pts.push([(i-(DOTN-1)/2)/((DOTN-1)/2),(j-(DOTN-1)/2)/((DOTN-1)/2)]);return{im,pts,x}});
+const brows=[-0.12,0.12].map(x=>{const b=new THREE.Mesh(new THREE.ShapeGeometry(rr(0.11,0.016,0.008),8),eyeM);b.position.set(x,0.088,0.002);eyeG.add(b);return b});
+function eyeMask(nx,ny,ex){const r=nx*nx+ny*ny;
+  switch(ex){case'closed':return Math.abs(ny)<0.16&&Math.abs(nx)<0.95;
+  case'happy':return r<=1.05&&ny>-0.15&&!(nx*nx+(ny+0.65)*(ny+0.65)<0.95);
+  case'squint':return r<=1.05&&ny<0.35;
+  case'sleepy':return r<=1.05&&ny<0.05;
+  case'error':return r<=1.05&&(Math.abs(nx-ny)<0.24||Math.abs(nx+ny)<0.24);
+  case'heart':{const x=nx*1.15,y=ny*1.15+0.15;return Math.pow(x*x+y*y-1,3)-x*x*y*y*y<=0}
+  case'wide':return r<=1.12;
+  default:return r<=1.0}}
+function drawEyes(exL,exR,lookX,lookY){EYES.forEach((E,k)=>{const ex=k?exR:exL;E.pts.forEach(([nx,ny],i)=>{const on=eyeMask(nx-lookX*0.35,ny-lookY*0.3,ex);
+  dummy.position.set(nx*0.072,ny*0.072,0);dummy.scale.setScalar(on?1:0.0001);dummy.updateMatrix();E.im.setMatrixAt(i,dummy.matrix)});E.im.instanceMatrix.needsUpdate=true})}
+const STATUS={auto:null,happy:[0xffb347,'happy'],charging:[0x5cd67a,'sleepy'],batlow:[0xff7a2e,'sleepy'],batcrit:[0xff3b3b,'error'],water:[0x2fc79b,'squint'],dirty:[0x9a7b3a,'squint'],bin:[0xb8b8b2,'squint'],music:[null,'happy'],startled:[0xffffff,'wide'],toy:[0xff7eb6,'heart']};
+let statusMode='auto';
 const cheekM=basic(0xf08a6b,{transparent:true,opacity:0});
 for(const cx of[-0.245,0.245]){const c=new THREE.Mesh(new THREE.CircleGeometry(0.024,20),cheekM);c.position.set(cx,-0.045,0.002);eyeG.add(c)}
 const shutP=new THREE.Group();shutP.position.set(0,top+0.04,FZ);upperG.add(shutP);
@@ -286,17 +304,7 @@ function frame(now){
   if(t>=7.2&&t<=12.2){const ph=2*Math.PI*ss((t-7.2)/5),Rr=0.75;x=Rr*(1-Math.cos(ph));z=Rr*Math.sin(ph);yaw=ph}
   bot.position.set(x,0,z);bot.rotation.y=yaw;
   wheelRot+=Math.hypot(x-prevX,z-prevZ)/WR;prevX=x;prevZ=z;
-  puck.position.y=lerp(top,top-0.095,p.tuck);
-  shutP.rotation.x=lerp(Math.PI/2,0,p.shut);
-  const blink=(t%4.7)<0.12&&p.shut<0.2?0.1:1;
-  eyeG.position.x=p.look*0.05;eye.scale.y=(1-0.85*p.wink)*blink*(1+0.15*p.curious);
-  smile.visible=p.happy>0.05;smile.scale.x=1.05*p.happy;
-  brow.position.set(p.look*0.03,0.085+p.happy*0.008,0.002);brow.rotation.z=p.curious*0.3-p.wink*0.25;
-  cheekM.opacity=p.happy*0.85;
-  feelers.forEach(({f,s},i)=>{const wig=Math.sin(now/280+i*1.7)*(0.18+0.25*p.curious+0.3*p.arms);
-    f.rotation.x=lerp(-0.15,-Math.PI/2+0.02,p.tuck)+bounce*2;f.rotation.z=(1-p.tuck)*(wig+0.12*s);f.scale.y=lerp(1,0.85,p.tuck)});
-  const pulse=0.5+0.5*Math.sin(now/300);
-  ringM.color.setRGB(lerp(0.36,1,p.happy),lerp(0.79,0.7*(0.7+0.3*pulse),p.happy),lerp(0.65,0.28,p.happy));
+  face(p,now,bounce);
   const hipH=lowerY-0.1;
   for(const L of limbs){const hipY=lowerY+L.my,hipH=hipY;
     let[a1,a2]=ik(0.3,-(hipH-WR));
@@ -320,14 +328,24 @@ function frame(now){
 }
 
 const sayTxt=[['*dwee-oo…*  (Top step first. Dirt falls down, not on my clean steps.)'],['*brrt.*  (Down one.)'],['*bip-bip-bwah!*  (Whole staircase! Victory shuffle.)']];
+
+function setEyes(p,now){
+  const blink=(now/1000%4.7)<0.12;
+  let ex=p.happy>0.6?'happy':p.curious>0.6?'squint':'round';let col=0xffb347;
+  const st=STATUS[statusMode];
+  if(st){ex=st[1];if(st[0]!==null)col=st[0];else{const h=(now/2000)%1;eyeM.color.setHSL(h,0.85,0.62)}}
+  if(statusMode==='batcrit'&&(now/400|0)%2)ex='closed';
+  if(!st||st[0]!==null)eyeM.color.setHex(col);
+  let exL=ex,exR=ex;if(blink&&statusMode!=='batcrit')exL=exR='closed';if(p.wink>0.5){exL='closed';exR='happy'}
+  drawEyes(exL,exR,p.look||0,0);
+  brows.forEach((b,k)=>{const sgn=k?1:-1;b.position.y=0.088+(p.happy||0)*0.008+(statusMode==='startled'?0.012:0);b.rotation.z=sgn*((p.curious||0)*0.25-(statusMode==='batlow'||statusMode==='dirty'?0.25:0))});
+  cheekM.opacity=Math.max((p.happy||0)*0.85,statusMode==='toy'||statusMode==='happy'?0.85:0);
+}
 function face(p,now,bounce){
   puck.position.y=lerp(top,top-0.095,p.tuck);shutP.rotation.x=lerp(Math.PI/2,0,p.shut);
-  const blink=(now/1000%4.7)<0.12?0.1:1;
-  eyeG.position.x=p.look*0.05;eye.scale.y=(1-0.85*p.wink)*blink*(1+0.15*p.curious);
-  smile.visible=p.happy>0.05;smile.scale.x=1.05*p.happy;
-  brow.position.set(p.look*0.03,0.085+p.happy*0.008,0.002);brow.rotation.z=p.curious*0.3;
-  cheekM.opacity=p.happy*0.85;
-  feelers.forEach(({f,s},i)=>{const wig=Math.sin(now/280+i*1.7)*(0.18+0.25*p.curious+0.3*p.happy);f.rotation.x=-0.15+bounce*2;f.rotation.z=wig+0.12*s;f.scale.y=1});
+  setEyes(p,now);
+  const tk=p.tuck||0;
+  feelers.forEach(({f,s},i)=>{const wig=Math.sin(now/280+i*1.7)*(0.18+0.25*p.curious+0.3*p.happy);f.rotation.x=lerp(-0.15,-Math.PI/2+0.02,tk)+bounce*2;f.rotation.z=(1-tk)*(wig+0.12*s);f.scale.y=lerp(1,0.85,tk)});
   const pulse=0.5+0.5*Math.sin(now/300);ringM.color.setRGB(lerp(0.36,1,p.happy),lerp(0.79,0.7*(0.7+0.3*pulse),p.happy),lerp(0.65,0.28,p.happy));
 }
 function stairsFrame(now,dt){
@@ -464,6 +482,7 @@ function setMode(m){mode=m;document.getElementById('modeR').classList.toggle('on
   else{t=0;bot.position.set(0,0,0);bot.rotation.y=0;cam.position.set(2.6,1.9,3.1);if(ctl){ctl.target.set(0,0.5,0);ctl.autoRotate=playing}}}
 document.getElementById('modeR').onclick=()=>setMode('routine');document.getElementById('modeT').onclick=()=>setMode('steam');document.getElementById('modeC').onclick=()=>setMode('counter');document.getElementById('modeS').onclick=()=>setMode('stairs');
 document.getElementById('modeR').classList.add('on');
+document.querySelectorAll('button.st').forEach(b=>b.onclick=()=>{statusMode=b.dataset.s;document.querySelectorAll('button.st').forEach(x=>x.classList.toggle('on',x===b))});
 const fit=()=>{const w=stage.clientWidth,h=stage.clientHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()};
 new ResizeObserver(fit).observe(stage);fit();
 const playBtn=document.getElementById('play');
