@@ -71,7 +71,14 @@ Skitter cleans every floor in the house, not just the stairs: all rooms, hallway
 - Optional cleaning solution in the clean tank (low-foam).
 - Waterproofing: sealed electronics bay, conformal-coated boards, drip edges on the shell, tanks in the lowest part of the belly.
 
-## Body lift: 2 telescoping rings (current)
+## Body lift: 4 telescoping rings (current)
+- Body ~6.5 in collapsed → ~24 in fully up; arm reach ~40 in (kitchen counters, tables, desks).
+- **Outrigger stance before going tall:** he parks, then extends four limbs (telescoping) straight out and plants them wide like a crane's outriggers. Support footprint grows from ~19 in to ~35 in across, so the low center of gravity stays well inside it.
+- **Brace hand:** at a counter, one front hand can press flat on the counter edge or cabinet face as an extra support point while the other hand works.
+- **Rules:** full height only when parked in outrigger stance; never on stairs or while driving; tilt sensor drops the rings instantly if he leans; rings latch at each height; heavy parts (battery, tanks, computer) stay in the base.
+- Same single winch + pulley cascade lifts all four rings together.
+
+## Body lift: 2 telescoping rings (previous)
 - Lower shell + 2 nested rings + upper shell. Body height ~6 in collapsed → ~15 in fully up (was 6 → 10 in with one stage).
 - One motor + small winch; a cable runs over pulleys through both rings so all stages rise together (forklift-mast style); gravity lowers, the motor controls speed. Rings have printed guide rails and PTFE/felt glide pads.
 - Wires and water lines in coiled cable inside the column.
