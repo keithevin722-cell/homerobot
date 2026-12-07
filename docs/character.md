@@ -29,6 +29,12 @@ An original crab-inspired home robot.
 ## Expressive features
 - One wide amber eye with a tilting light "brow", glowing cheeks, and two wiggly copper-tipped feelers (crab antennae) on the top corners; head tilt via the upper shell.
 
+## Futuristic styling (current)
+- Glossy white shell, no visible screws; rounded, tube-like limbs instead of boxy segments.
+- **Light lines** (thin LED strips under frosted diffusers) around the waist, each ring lip, the screen edge, the sensor ring, feeler tips and wheel hubs — they glow in the same color as his eyes, so status shows from any angle, and gently breathe.
+- Sensor puck: black smoked-glass dome.
+- Build: 5 mm addressable LED strip (e.g. WS2812B/SK6812) in printed channels with a frosted/opal PETG or acrylic cover.
+
 ## Face: screen + two dot-matrix eyes (current)
 - Black rounded-rectangle screen behind glass on the front of the top shell.
 - Two round eyes made of LED dots (e.g. two 8×8 or 16×16 RGB LED matrices, or one small OLED/TFT panel), plus two light-bar brows and coral cheek glows.

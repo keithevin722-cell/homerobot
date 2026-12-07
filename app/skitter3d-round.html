@@ -42,7 +42,7 @@ ul{margin:0;padding-left:18px}li{margin:4px 0}
 </style>
 </head>
 <body>
-<header><h1>Skitter</h1><p>Black screen face with two LED dot eyes that change color with his mood and status. A soft squarish shell (rounded square, no sharp edges) with six identical limbs spaced evenly around him. All glossy white, smooth everywhere.</p></header>
+<header><h1>Skitter</h1><p>Sleek and futuristic: glossy white shell, rounded limbs, light lines that glow in his eye color. Black screen face with two LED dot eyes that change color with his mood and status. A soft squarish shell (rounded square, no sharp edges) with six identical limbs spaced evenly around him. All glossy white, smooth everywhere.</p></header>
 <div class="stage" id="stage">
   <div class="phase" id="phase">Shell mode</div>
   <div class="say" id="say">…</div>
@@ -106,6 +106,8 @@ floor.rotation.x=-Math.PI/2;floor.receiveShadow=true;scene.add(floor);
 const M=(c,o={})=>new THREE.MeshStandardMaterial(Object.assign({color:c,roughness:0.5,metalness:0.2},o));
 const graph=M(0xf7f7f5,{roughness:0.22,metalness:0.02}),dark=M(0xdcdcd8,{roughness:0.3,metalness:0.02}),low=M(0xf2f2ef,{roughness:0.22,metalness:0.02}),cu=M(0xc9c9c4,{metalness:0.15,roughness:0.25}),cream=M(0xfbfbf9,{roughness:0.3});
 const basic=(c,o={})=>new THREE.MeshBasicMaterial(Object.assign({color:c},o));
+const glowM=new THREE.MeshBasicMaterial({color:0xffb347});
+const rod=(len,r,mat)=>{const g=new THREE.CylinderGeometry(r,r,len,20);g.rotateZ(Math.PI/2);g.translate(len/2,0,0);const m=new THREE.Mesh(g,mat);return m};
 const shadowAll=o=>o.traverse(m=>{if(m.isMesh){m.castShadow=true;m.receiveShadow=true}});
 const rr=(w,h,r)=>{const s=new THREE.Shape(),x=-w/2,y=-h/2;s.moveTo(x+r,y);s.lineTo(x+w-r,y);s.quadraticCurveTo(x+w,y,x+w,y+r);s.lineTo(x+w,y+h-r);s.quadraticCurveTo(x+w,y+h,x+w-r,y+h);s.lineTo(x+r,y+h);s.quadraticCurveTo(x,y+h,x,y+h-r);s.lineTo(x,y+r);s.quadraticCurveTo(x,y,x+r,y);return s};
 const SQN=4;
@@ -117,19 +119,20 @@ function sqLedge(ao,ai,mat){const s=sqShape(ao);s.holes.push(sqShape(ai));const 
 const bot=new THREE.Group();scene.add(bot);
 const lowerG=new THREE.Group();bot.add(lowerG);
 const lowerM=sqBody(0.46,0.35,0.05,low);lowerG.add(lowerM);
-const lring=sqLedge(0.518,0.49,cu);lring.position.y=-0.085;lowerG.add(lring);
+const lring=sqLedge(0.518,0.505,glowM);lring.position.y=-0.085;lowerG.add(lring);
 const upperG=new THREE.Group();lowerG.add(upperG);
 const top=0.23,FZ=0.56;
 upperG.add(sqBody(0.5,0.34,0.06,graph));
-const uring=sqLedge(0.57,0.54,cu);uring.position.y=-0.105;upperG.add(uring);
+const uring=sqLedge(0.57,0.556,glowM);uring.position.y=-0.105;upperG.add(uring);
 const rings=[];
 [[0.44,0xf4f4f1],[0.425,0xeeeeea],[0.41,0xf4f4f1],[0.395,0xeeeeea]].forEach(([a,col])=>{const g=new THREE.Group();lowerG.add(g);const m=sqBody(a,0.36,0.02,M(col,{roughness:0.6,metalness:0.05}));g.add(m);
-  const lip=sqLedge(a+0.03,a-0.01,cu);lip.position.y=0.18;g.add(lip);shadowAll(g);rings.push(g)});
+  const lip=sqLedge(a+0.022,a+0.008,glowM);lip.position.y=0.18;g.add(lip);shadowAll(g);rings.push(g)});
 const UMAX=1.58;
 function setLift(k){upperG.position.y=lerp(0.04,UMAX,k);rings.forEach((g,i)=>g.position.y=lerp(0.0,0.375+0.28*i,k))}
 const deckG=new THREE.ShapeGeometry(sqShape(0.44),4);deckG.rotateX(-Math.PI/2);const deck=new THREE.Mesh(deckG,cream);deck.position.y=top+0.001;upperG.add(deck);
 const visorM=new THREE.MeshStandardMaterial({color:0x2a1f19,roughness:0.12,metalness:0.4});
 const visor=new THREE.Mesh(new THREE.ExtrudeGeometry(rr(0.58,0.24,0.12),{depth:0.02,bevelEnabled:true,bevelThickness:0.005,bevelSize:0.005,bevelSegments:3,curveSegments:14}),visorM);visor.position.set(0,0.03,FZ-0.012);upperG.add(visor);
+const vOut=rr(0.605,0.265,0.13);vOut.holes.push(rr(0.585,0.245,0.12));const vEdge=new THREE.Mesh(new THREE.ShapeGeometry(vOut,14),glowM);vEdge.position.set(0,0.03,FZ+0.014);upperG.add(vEdge);
 const eyeG=new THREE.Group();eyeG.position.set(0,0.025,FZ+0.016);upperG.add(eyeG);
 const eyeM=new THREE.MeshBasicMaterial({color:0xffb347});
 const DOTN=9,DOTS=0.0155,dotGeo=new THREE.CircleGeometry(0.0062,10),dummy=new THREE.Object3D();
@@ -155,8 +158,8 @@ const shutP=new THREE.Group();shutP.position.set(0,top+0.04,FZ);upperG.add(shutP
 const hinge=new THREE.Mesh(new THREE.CylinderGeometry(0.011,0.011,0.56,12),cu);hinge.rotation.z=Math.PI/2;shutP.add(hinge);
 const plate=new THREE.Mesh(new THREE.ExtrudeGeometry(rr(0.62,0.38,0.13),{depth:0.012,bevelEnabled:true,bevelThickness:0.005,bevelSize:0.005,bevelSegments:3,curveSegments:14}),M(0xf7f7f5,{roughness:0.2,metalness:0.02}));plate.position.set(0,-0.19,0.035);shutP.add(plate);
 const puck=new THREE.Group();puck.position.set(0,top,0.02);upperG.add(puck);
-const pk=new THREE.Mesh(new THREE.CylinderGeometry(0.1,0.11,0.08,32),dark);pk.position.y=0.04;puck.add(pk);
-const dome=new THREE.Mesh(new THREE.SphereGeometry(0.1,32,12,0,Math.PI*2,0,Math.PI/2),cu);dome.scale.y=0.35;dome.position.y=0.08;puck.add(dome);
+const pk=new THREE.Mesh(new THREE.CylinderGeometry(0.1,0.11,0.08,32),graph);pk.position.y=0.04;puck.add(pk);
+const dome=new THREE.Mesh(new THREE.SphereGeometry(0.1,32,12,0,Math.PI*2,0,Math.PI/2),M(0x15181c,{roughness:0.08,metalness:0.6}));dome.scale.y=0.35;dome.position.y=0.08;puck.add(dome);
 const ringM=basic(0x5dcaa5);const ring=new THREE.Mesh(new THREE.TorusGeometry(0.135,0.013,10,40),ringM);ring.rotation.x=Math.PI/2;ring.position.y=0.012;puck.add(ring);
 const scr=document.createElement('canvas');scr.width=256;scr.height=128;const g2=scr.getContext('2d');
 g2.fillStyle='#10161c';g2.fillRect(0,0,256,128);g2.fillStyle='#c8794a';g2.fillRect(10,12,110,44);g2.fillStyle='#3a3f45';g2.fillRect(136,12,110,44);
@@ -165,13 +168,13 @@ const screen=new THREE.Mesh(new THREE.PlaneGeometry(0.3,0.15),new THREE.MeshBasi
 const stop=new THREE.Mesh(new THREE.CylinderGeometry(0.04,0.04,0.008,32),M(0xd7362f,{roughness:0.3}));stop.position.set(0.36,top+0.003,-0.3);upperG.add(stop);
 const feelers=[];
 for(const s of[-1,1]){const f=new THREE.Group();f.position.set(0.32*s,top,0.06);upperG.add(f);
-  const st=new THREE.Mesh(new THREE.CylinderGeometry(0.009,0.012,0.24,10),dark);st.position.y=0.12;f.add(st);
-  const tip=new THREE.Mesh(new THREE.SphereGeometry(0.028,16,12),basic(0xffb347));tip.position.y=0.25;f.add(tip);
+  const st=new THREE.Mesh(new THREE.CylinderGeometry(0.006,0.01,0.24,10),graph);st.position.y=0.12;f.add(st);
+  const tip=new THREE.Mesh(new THREE.SphereGeometry(0.024,16,12),glowM);tip.position.y=0.25;f.add(tip);
   feelers.push({f,s})}
 shadowAll(upperG);shadowAll(lowerM);
 
 function tele(parent,outerLen,n,len,slide,t,mat){const st=[];let par=parent,x0=outerLen-len;
-  for(let i=0;i<n;i++){const g=new THREE.Group();g.position.x=x0;par.add(g);const th=t-0.01*(i+1);const m=new THREE.Mesh(new THREE.BoxGeometry(len,th,th),i%2?mat:cu);m.position.x=len/2;g.add(m);st.push(g);par=g;x0=0}
+  for(let i=0;i<n;i++){const g=new THREE.Group();g.position.x=x0;par.add(g);const th=t-0.01*(i+1);const m=rod(len,th/2,i%2?mat:dark);g.add(m);st.push(g);par=g;x0=0}
   const tip=new THREE.Group();tip.position.x=len;par.add(tip);return{st,tip,outerLen,len,slide}}
 function setTele(T,k){T.st.forEach((g,i)=>g.position.x=(i?0:T.outerLen-T.len)+k*T.slide)}
 const L1=0.33,L2=0.36,WR=0.1,limbs=[];
@@ -181,16 +184,16 @@ for(let i=0;i<6;i++){
   const root=new THREE.Group();root.rotation.y=phi;lowerG.add(root);
   const motor=new THREE.Mesh(new THREE.CylinderGeometry(0.065,0.065,0.1,20),dark);motor.rotation.x=Math.PI/2;root.add(motor);
   const sh=new THREE.Group();root.add(sh);
-  const up=new THREE.Mesh(new THREE.BoxGeometry(L1,0.075,0.075),dark);up.position.x=L1/2;sh.add(up);
+  const up=rod(L1,0.04,graph);sh.add(up);
   const kn=new THREE.Group();kn.position.x=L1;sh.add(kn);
   kn.add(new THREE.Mesh(new THREE.SphereGeometry(0.052,20,14),cu));
-  const lo=new THREE.Mesh(new THREE.BoxGeometry(L2,0.068,0.068),graph);lo.position.x=L2/2;kn.add(lo);
+  const lo=rod(L2,0.036,graph);kn.add(lo);
   const T=tele(kn,L2,3,0.24,0.22,0.066,graph);
   const wr=new THREE.Group();T.tip.add(wr);
   const wheelG=new THREE.Group();wr.add(wheelG);const spin=new THREE.Group();wheelG.add(spin);
   const tire=new THREE.Mesh(new THREE.CylinderGeometry(WR,WR,0.06,28),M(0x8f8f8a,{roughness:0.85}));tire.rotation.z=Math.PI/2;spin.add(tire);
   const hub=new THREE.Mesh(new THREE.CylinderGeometry(0.045,0.045,0.066,18),cu);hub.rotation.z=Math.PI/2;spin.add(hub);
-  spin.add(new THREE.Mesh(new THREE.BoxGeometry(0.068,0.16,0.02),cu));
+  spin.add(new THREE.Mesh(new THREE.BoxGeometry(0.068,0.16,0.02),cu));{const hr=new THREE.Mesh(new THREE.TorusGeometry(0.075,0.006,8,32),glowM);hr.rotation.y=Math.PI/2;spin.add(hr)}
   const fingers=new THREE.Group();fingers.position.x=0.02;wr.add(fingers);
   for(const[fy,fzz]of[[0.03,0.03],[0.03,-0.03],[-0.03,0.03],[-0.03,-0.03]]){const f=new THREE.Mesh(new THREE.CylinderGeometry(0.014,0.012,0.12,10),cu);f.rotation.z=-Math.PI/2;f.position.set(0.06,fy,fzz);fingers.add(f)}
   fingers.scale.setScalar(0.001);shadowAll(root);
@@ -241,10 +244,10 @@ const TA={};{
   const root=new THREE.Group();root.position.set(0.2,top+0.03,-0.05);upperG.add(root);TA.root=root;
   root.add(new THREE.Mesh(new THREE.CylinderGeometry(0.06,0.07,0.05,20),dark));
   const sh=new THREE.Group();sh.position.y=0.04;root.add(sh);TA.sh=sh;
-  const a=new THREE.Mesh(new THREE.BoxGeometry(0.36,0.055,0.055),graph);a.position.x=0.18;sh.add(a);
+  const a=rod(0.36,0.03,graph);sh.add(a);
   const el=new THREE.Group();el.position.x=0.36;sh.add(el);TA.el=el;
   el.add(new THREE.Mesh(new THREE.SphereGeometry(0.04,16,12),cu));
-  const b=new THREE.Mesh(new THREE.BoxGeometry(0.32,0.05,0.05),dark);b.position.x=0.16;b.position.y=0.03;el.add(b);
+  const b=rod(0.32,0.027,graph);b.position.y=0.03;el.add(b);
   const T=tele(el,0.32,3,0.22,0.2,0.048,graph);T.st[0].position.y=0.03;TA.T=T;
   const hand=new THREE.Group();T.tip.add(hand);TA.hand=hand;
   hand.add(new THREE.Mesh(new THREE.SphereGeometry(0.036,16,10),dark));
@@ -346,7 +349,7 @@ function face(p,now,bounce){
   setEyes(p,now);
   const tk=p.tuck||0;
   feelers.forEach(({f,s},i)=>{const wig=Math.sin(now/280+i*1.7)*(0.18+0.25*p.curious+0.3*p.happy);f.rotation.x=lerp(-0.15,-Math.PI/2+0.02,tk)+bounce*2;f.rotation.z=(1-tk)*(wig+0.12*s);f.scale.y=lerp(1,0.85,tk)});
-  const pulse=0.5+0.5*Math.sin(now/300);ringM.color.setRGB(lerp(0.36,1,p.happy),lerp(0.79,0.7*(0.7+0.3*pulse),p.happy),lerp(0.65,0.28,p.happy));
+  glowM.color.copy(eyeM.color).multiplyScalar(0.8+0.2*Math.sin(now/600));ringM.color.copy(eyeM.color);
 }
 function stairsFrame(now,dt){
   const S=stairState(ts),T=S.T;
