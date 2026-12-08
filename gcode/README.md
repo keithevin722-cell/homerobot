@@ -3,16 +3,15 @@
 ## Test leg (prototype 1, v2 snap-fit)
 All files are v2: sized for after cooling and snap-together (see `docs/fits.md`). If you already printed v1 parts, they still work with screws.
 
-
 Copy these to the SD card and print from the printer's menu. Run the printer's auto-level first.
 
 | File | Material | Time | Weight |
 |---|---|---|---|
-| SK_HIP.gcode | PETG | ~2.2 h | ~29 g |
-| SK_FEMUR.gcode | PETG | ~1.9 h | ~25 g |
-| SK_TIBIA.gcode | PETG | ~1.4 h | ~19 g |
+| SK_HIP.gcode | PETG | ~2.4 h | ~30 g |
+| SK_FEMUR.gcode | PETG | ~3.3 h | ~43 g |
+| SK_TIBIA.gcode | PETG | ~1.5 h | ~20 g |
 | SK_WHEEL.gcode | PETG | ~2.0 h | ~28 g |
-| SK_TIRE_TPU.gcode | TPU 95A | ~1.0 h | ~13 g |
+| SK_TIRE_TPU.gcode | TPU 95A | ~1.0 h | ~12 g |
 
 PETG: 240°C / bed 80°C, 0.2 mm, 4 walls, 4 top/bottom, 25% gyroid, 45 mm/s.
 TPU: 225°C / bed 50°C, 0.2 mm, 3 walls, 20% gyroid, 20 mm/s, retraction off.
