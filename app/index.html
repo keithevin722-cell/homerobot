@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Skitter control</title>
+<title>Comet control</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-/* VOICE: a shipped home-robot app — friendly, confident, a little cheeky like Skitter.
+/* VOICE: a shipped home-robot app — friendly, confident, a little cheeky like Comet.
    IDEA: the robot's own face — black glass screen, two LED dot eyes, glossy white shell, gold pinstripe.
-   PICTURE: Skitter's live face (eye color = status) + a floor-plan map with its cleaning path.
+   PICTURE: Comet's live face (eye color = status) + a floor-plan map with its cleaning path.
    COLOUR and TYPE: black screen, white, warm gold; eye color follows status; Sora titles, Inter body.
    LAYOUT: status hero on top, map + controls, then tools, tanks, schedule, log. */
 :root{color-scheme:light dark;
@@ -65,10 +65,10 @@ input[type=range]{width:100%;accent-color:var(--cu);height:32px}
 </style>
 </head>
 <body>
-<a class="homelink" href="../" style="position:fixed;top:10px;right:12px;z-index:50;font:600 13px Inter,system-ui,sans-serif;color:#c8964f;background:rgba(20,20,22,.55);padding:5px 10px;border-radius:999px;text-decoration:none">Skitter home</a>
+<a class="homelink" href="../" style="position:fixed;top:10px;right:12px;z-index:50;font:600 13px Inter,system-ui,sans-serif;color:#c8964f;background:rgba(20,20,22,.55);padding:5px 10px;border-radius:999px;text-decoration:none">Comet home</a>
 <header class="hero"><div class="wrap">
   <div>
-    <h1>Skitter</h1>
+    <h1>Comet</h1>
     <p class="sub" id="say">Docked and charged. Point me at some dirt.</p>
     <div class="stats">
       <div class="stat"><b id="sBat">100%</b><span>Battery</span></div>
@@ -82,8 +82,8 @@ input[type=range]{width:100%;accent-color:var(--cu);height:32px}
       <button id="bDock">Send to dock</button>
     </div>
   </div>
-  <div class="eyebox" aria-label="Skitter's face: eye color shows status, eye shape shows mood">
-    <svg viewBox="0 0 320 200" role="img"><title>Skitter's face</title>
+  <div class="eyebox" aria-label="Comet's face: eye color shows status, eye shape shows mood">
+    <svg viewBox="0 0 320 200" role="img"><title>Comet's face</title>
       <rect x="6" y="6" width="308" height="188" rx="44" fill="#f7f7f5"/>
       <rect x="6" y="166" width="308" height="5" fill="#c8964f"/><rect x="6" y="175" width="308" height="2" fill="#c8964f"/>
       <rect id="glow" x="22" y="20" width="276" height="138" rx="58" fill="none" stroke="#ffb347" stroke-width="3"/>
@@ -118,7 +118,7 @@ input[type=range]{width:100%;accent-color:var(--cu);height:32px}
         <input type="range" id="flow" min="0" max="2" step="1" value="0" aria-label="Water flow"></div>
       <h2 style="margin-top:16px">Tool carousel</h2>
       <div class="tools" id="tools"></div>
-      <p class="note">Skitter picks tools automatically by surface and swaps them from the carousel inside his body. Tap one to force it.</p>
+      <p class="note">Comet picks tools automatically by surface and swaps them from the carousel inside his body. Tap one to force it.</p>
     </section>
   </div>
 
@@ -138,7 +138,7 @@ input[type=range]{width:100%;accent-color:var(--cu);height:32px}
     </section>
   </div>
 </div></main>
-<p class="sample">Sample data and a simulated robot — Skitter isn't built yet. This is the app it'll talk to.</p>
+<p class="sample">Sample data and a simulated robot — Comet isn't built yet. This is the app it'll talk to.</p>
 
 <script>
 {
@@ -163,8 +163,8 @@ const tools=[["Floor head","#8a8f96"],["Turbo (pet hair)","#c8794a"],["Crevice",
 const modes=["Vacuum","Vacuum + wash","Scrub","Spot clean"];
 let st={floor:"Ground floor",sel:null,nogo:new Set(["Ground floor|Mudroom"]),mode:0,tool:0,run:false,paused:false,bat:100,area:0,bin:22,clean:80,dirty:10,
   sched:[["Mon–Fri 09:30","Whole home, vacuum"],["Sat 11:00","Kitchen + bathroom, scrub"],["Daily 19:00","Stairs, vacuum"]],log:[]};
-try{const s=JSON.parse(localStorage.getItem("skitter")||"null");if(s){st.mode=s.mode??0;st.sched=s.sched||st.sched;}}catch(e){}
-const save=()=>{try{localStorage.setItem("skitter",JSON.stringify({mode:st.mode,sched:st.sched}))}catch(e){}};
+try{const s=JSON.parse(localStorage.getItem("comet")||"null");if(s){st.mode=s.mode??0;st.sched=s.sched||st.sched;}}catch(e){}
+const save=()=>{try{localStorage.setItem("comet",JSON.stringify({mode:st.mode,sched:st.sched}))}catch(e){}};
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const now=()=>{const d=new Date();return d.getHours().toString().padStart(2,"0")+":"+d.getMinutes().toString().padStart(2,"0")};
 function log(t){st.log.unshift([now(),t]);st.log=st.log.slice(0,30);$("log").innerHTML=st.log.map(l=>`<li><time>${l[0]}</time><span>${esc(l[1])}</span></li>`).join("")}

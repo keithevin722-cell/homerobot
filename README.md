@@ -2,14 +2,14 @@
 
 An original, fully autonomous, 3D-printed robot that vacuums, washes, scrubs and spot-steams every floor in the home, including the stairs. It also wipes counters and tables, and puts the pets' toys away.
 
-## Meet Skitter
-**Skitter** is brave, loyal and a little sassy. He talks in chirps and dances when he hears music. See `docs/character.md`.
+## Meet Comet
+**Comet** is brave, loyal and a little sassy. He talks in chirps and dances when he hears music. See `docs/character.md`.
 
-**How he looks now** (3D model: `app/skitter3d-round.html`)
+**How he looks now** (3D model: `app/comet3d.html`)
 - **Shell:** glossy white soft-square (squircle) shell, about 13.4 in across, smooth everywhere with no sharp edges or visible screws.
 - **Face:** a black glass screen with two LED dot-matrix eyes, light-bar brows and coral cheeks. Eye color shows status: amber when all is well, green when charging, orange or red for low battery, teal-green when clean water is low, brown when the dirty tank is full, gray when the bin is full.
 - **Light lines:** thin LED strips around his waist, ring lips, screen edge and wheel hubs. They glow in the same color as his eyes.
-- **Paint job:** a warm gold double pinstripe under the face, a fine gold line on the lower body, and a "Skitter" nameplate on his back.
+- **Paint job:** a warm gold double pinstripe under the face, a fine gold line on the lower body, and a "Comet" nameplate on his back.
 - **Height:** four telescoping rings take him from about 6.5 in tall (fits under furniture) up to about 24 in.
 - **Limbs:** six identical wheel-hand limbs mounted around the base, staggered high and low. Each wheel flips up to reveal four fingers and a palm suction cup. The telescoping forearms double as vacuum ducts.
 - **Tower arm:** a slim arm folds into a groove in the top deck and rises with the rings to reach counters and tables. Its tools are a rotating sponge, a spray and a microfiber pad.
@@ -22,9 +22,9 @@ Everything is stored in this repo and hosted with GitHub Pages: **https://keithe
 | What | Link | File |
 |---|---|---|
 | Home page | https://keithevin722-cell.github.io/homerobot/ | `index.html` |
-| 3D model (current design) | https://keithevin722-cell.github.io/homerobot/app/skitter3d-round.html | `app/skitter3d-round.html` |
+| 3D model (current design) | https://keithevin722-cell.github.io/homerobot/app/comet3d.html | `app/comet3d.html` |
 | Control app | https://keithevin722-cell.github.io/homerobot/app/ | `app/index.html` |
-| Parts list | https://keithevin722-cell.github.io/homerobot/app/parts.html | `app/parts.html` (built from `docs/Skitter_parts_list.xlsx` by `tools/build_parts_html.py`) |
+| Parts list | https://keithevin722-cell.github.io/homerobot/app/parts.html | `app/parts.html` (built from `docs/COMET_parts_list.xlsx` by `tools/build_parts_html.py`) |
 | Design notes | https://keithevin722-cell.github.io/homerobot/docs/design | `docs/design.md` |
 | Character sheet | https://keithevin722-cell.github.io/homerobot/docs/character | `docs/character.md` |
 | Valve + duct test | https://keithevin722-cell.github.io/homerobot/docs/valve-test | `docs/valve-test.md` |
@@ -44,14 +44,14 @@ To update the parts page after editing the spreadsheet: `python3 tools/build_par
 | Folder | Contents |
 |---|---|
 | `index.html` | Website home page (GitHub Pages) |
-| `app/` | Control app (`index.html`), current 3D model (`skitter3d-round.html`), parts list page (`parts.html`), old concept (`skitter3d.html`) |
+| `app/` | Control app (`index.html`), current 3D model (`comet3d.html`), parts list page (`parts.html`), old concept (`comet3d-old.html`) |
 | `tools/` | Site build helpers |
 | `cad/` | Test-leg models (`build_stl.py`; `test_leg.scad` for reference) and valve + duct test (`build_valve_test.py`), all with manifold3d |
 | `stl/` | Print-ready parts: test leg and valve + duct test |
 | `gcode/` | Sliced files for the CR-6 SE SD card |
 | `firmware/` | ESP32 reflex-brain code (to come) |
 | `ros2/` | Jetson vision, voice and planning nodes (to come) |
-| `docs/` | Design notes, character sheet, test-leg build, parts list (`Skitter_parts_list.xlsx`; live version in the Claude Sheet) |
+| `docs/` | Design notes, character sheet, test-leg build, parts list (`COMET_parts_list.xlsx`; live version in the Claude Sheet) |
 
 ## Status
 Design phase. The test leg is printing now; the valve + duct test (`docs/valve-test.md`) is ready to print next. See `docs/design.md`.

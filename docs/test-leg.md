@@ -1,6 +1,6 @@
 # Test wheel-leg (prototype 1)
 
-Goal: prove that a simplified version of one of Skitter's six base limbs (hip + knee + wheel) can carry its share of the body and place its foot on a step up to 210 mm rise.
+Goal: prove that a simplified version of one of Comet's six base limbs (hip + knee + wheel) can carry its share of the body and place its foot on a step up to 210 mm rise.
 The full limb adds hip yaw, a wrist, a telescoping forearm, and the flip-up wheel-hand with four fingers. Those come after this test passes.
 
 ## Print (CR-6 SE)

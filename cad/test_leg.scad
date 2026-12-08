@@ -1,7 +1,7 @@
-// Skitter — test wheel-leg (hip + knee + wheel), parametric. REFERENCE ONLY.
+// Comet — test wheel-leg (hip + knee + wheel), parametric. REFERENCE ONLY.
 // The printed parts (stl/, gcode/) come from cad/build_stl.py, which supersedes this file:
 // M3 radial horn slots, weight-saving windows, spoked wheel, Pololu micro metal gearmotor pocket.
-// This is a simplified version of one of Skitter's six base limbs (see docs/test-leg.md).
+// This is a simplified version of one of Comet's six base limbs (see docs/test-leg.md).
 
 part = "all";  // "all" | "hip_bracket" | "femur" | "tibia" | "wheel" | "tire"
 

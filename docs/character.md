@@ -1,7 +1,9 @@
-# Skitter: character
+# Comet: character
+
+**Name:** COMET (chosen Dec 2026; earlier working name: Skitter). Written COMET on his nameplate, "Comet" in conversation.
 
 An original home robot: a sleek, glossy white soft-square shell, a black screen face with two LED dot eyes, and a big personality.
-3D model: `app/skitter3d-round.html`.
+3D model: `app/comet3d.html`.
 
 ## Look
 - **Shell:** glossy warm white (#F7F7F5). The squircle (rounded-square) shell is about 13.4 in across the upper body and about 12 in across the lower body. It is smooth everywhere: soft corners and edges, no visible screws, and tucked limbs close flush.
@@ -39,7 +41,7 @@ An original home robot: a sleek, glossy white soft-square shell, a black screen 
 ## Paint job: pinstripe
 - A warm gold double pinstripe (one bold line, one fine line) wraps around the upper shell just under the face screen.
 - A single fine gold line goes around the lower body to echo it.
-- A small rounded nameplate on his back reads "Skitter" in gold script. Change the text if he gets a new name.
+- A small rounded nameplate on his back reads "COMET" in spaced gold capitals.
 - Build: gold vinyl pinstripe tape (1/4 in + 1/8 in) over the glossy white, or a gold PETG inlay printed into a shallow groove. Print the nameplate in white with raised gold letters (swap filament at the letter layer).
 
 ## Personality
@@ -68,7 +70,7 @@ An original home robot: a sleek, glossy white soft-square shell, a black screen 
 - **His own tunes:** short original chiptune-style melodies he makes up on the fly (generated and royalty-free), or your own music from a phone over Bluetooth or a music app you connect.
 - **Keeps it low:** soft volume by default, and quieter still in the evening.
 - **Reads the room:** he won't start during quiet hours, while someone is sleeping or on a call, when the dog is resting nearby, mid-job, on stairs, or while carrying water.
-- **Easy to stop:** say "Not now, Skitter," tap his screen, or use the app. He shrugs (eyes squint), stops, and dances less often for a while.
+- **Easy to stop:** say "Not now, Comet," tap his screen, or use the app. He shrugs (eyes squint), stops, and dances less often for a while.
 
 ## Earlier looks (retired)
-- A graphite box with copper trim and one wide amber eye behind a sliding shutter, then an earth-tone palette (sage, terracotta, cocoa). Both were replaced by the glossy white look above. The old 3D model is kept as `app/skitter3d.html` for reference.
+- A graphite box with copper trim and one wide amber eye behind a sliding shutter, then an earth-tone palette (sage, terracotta, cocoa). Both were replaced by the glossy white look above. The old 3D model is kept as `app/comet3d-old.html` for reference.

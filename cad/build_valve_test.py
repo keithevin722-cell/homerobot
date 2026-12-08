@@ -1,4 +1,4 @@
-"""Skitter valve + duct test pieces (prototype 2). Builds STLs with manifold3d.
+"""Comet valve + duct test pieces (prototype 2). Builds STLs with manifold3d.
 Run from the repo root:  python3 cad/build_valve_test.py
 Parts:
   duct_outer, duct_inner, duct_cap  (PETG)  telescoping duct stage with wiper seal

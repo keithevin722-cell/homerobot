@@ -1,9 +1,9 @@
 # Design notes
 
-Current design at a glance: a glossy white soft-square body on 4 telescoping rings, six identical wheel-hand limbs around the base, a tower arm that folds into the top deck, a black screen face with two LED dot eyes, and a smoked-glass lidar dome. 3D model: `app/skitter3d-round.html`. Looks and personality: `docs/character.md`.
+Current design at a glance: a glossy white soft-square body on 4 telescoping rings, six identical wheel-hand limbs around the base, a tower arm that folds into the top deck, a black screen face with two LED dot eyes, and a smoked-glass lidar dome. 3D model: `app/comet3d.html`. Looks and personality: `docs/character.md`.
 
 ## Scope: whole home
-Skitter cleans every floor in the house, not just the stairs: all rooms, hallways, under furniture, and the stairs between floors. He also wipes counters and tables, picks up papers, and puts pet toys away.
+Comet cleans every floor in the house, not just the stairs: all rooms, hallways, under furniture, and the stairs between floors. He also wipes counters and tables, picks up papers, and puts pet toys away.
 
 ## Body shape: soft square
 - Squircle (superellipse, n≈4) footprint: square-ish, but every corner and edge is rounded and nothing is sharp. About 13.4 in across the upper shell and about 12 in across the lower shell.
@@ -41,7 +41,7 @@ Skitter cleans every floor in the house, not just the stairs: all rooms, hallway
 - **Water:** a coiled tube runs up the tower to the arm's spray nozzle. It uses tiny amounts only, and drips are checked.
 - **Reach:** with the rings at about 24 in plus the outrigger lift, the arm reaches countertops (36 in) and dining tables (about 30 in), about 14 in in from the edge. For the middle of a big table, he moves around it.
 - Interlock: the tower arm and all forearms must be folded before any stepping.
-- 3D: "Table demo" in `app/skitter3d-round.html`.
+- 3D: "Table demo" in `app/comet3d.html`.
 
 ## Wheel-hands (every limb)
 Each limb ends in a **wheel-hand**: a motorized wheel that flips up and tucks behind the wrist, uncovering a 4-finger hand.
@@ -52,7 +52,7 @@ Each limb ends in a **wheel-hand**: a motorized wheel that flips up and tucks be
 - **Flip:** one small servo per limb swings the wheel up or down and locks it in both positions.
 - **Tools:** the tool connector sits on the back of the palm plate, so a hand can still lock onto a nozzle or brush from the carousel.
 - **Picking up flat things (papers, mail, receipts):** fingers can't get under paper lying flat, so each palm has a **soft suction cup** fed from the vacuum line. The palm presses down, a valve opens, and the sheet sticks; then the fingers close around it to hold it. Thin fingernail edges help peel up a corner as a backup.
-- **Papers are never thrown away:** Skitter stacks them neatly in one "paper spot" you choose on the map (desk tray, counter basket). He asks first about anything that looks like trash (wrappers, receipts).
+- **Papers are never thrown away:** Comet stacks them neatly in one "paper spot" you choose on the map (desk tray, counter basket). He asks first about anything that looks like trash (wrappers, receipts).
 - **Cost:** 2 extra small servos per limb (12 total), about 40 g more per limb (the valves are printed; see below).
 
 ### Telescoping forearms (reach under furniture)
@@ -82,7 +82,7 @@ Each limb ends in a **wheel-hand**: a motorized wheel that flips up and tucks be
 - **Tools:** crevice nozzle, dusting brush, wide floor head, spinning edge brush, pet-hair turbo head, scrub brush, microfiber pad, carpet spot head, rotating riser sponge, spot steamer.
 
 ## Stairs: adapt to any step
-Skitter measures every step himself (depth camera + downward ToF) and adapts his leg motion. No fixed stair size is programmed in.
+Comet measures every step himself (depth camera + downward ToF) and adapts his leg motion. No fixed stair size is programmed in.
 Design envelope (covers US code stairs plus older and steeper homes):
 - Rise: 100–210 mm (code max ~196 mm / 7.75 in)
 - Run: 230–330 mm (code min ~254 mm / 10 in); also handles nosing overhang up to ~32 mm
@@ -92,7 +92,7 @@ Design envelope (covers US code stairs plus older and steeper homes):
 Per step: measure rise/run/nosing → plan foot placement → step → verify with the IMU → clean the tread → next.
 For an unknown or out-of-range step, he stops, alerts the app, and does not attempt it.
 
-Footprint: the body never needs to sit on a single tread. Skitter stands on his legs (body about 4.3 in / 11 cm above the steps) with his feet spread across the two steps below the one he's cleaning, so the ~13.4 in (34 cm) shell is fine.
+Footprint: the body never needs to sit on a single tread. Comet stands on his legs (body about 4.3 in / 11 cm above the steps) with his feet spread across the two steps below the one he's cleaning, so the ~13.4 in (34 cm) shell is fine.
 
 ### Stair cleaning method: work from the step below
 1. Climb to the top without cleaning (or start at the top landing).
@@ -145,12 +145,12 @@ Footprint: the body never needs to sit on a single tread. Skitter stands on his 
 
 ## Tidy-up: pet toys back in their places
 - **Grabbing:** uses the 4-finger wheel-hands (no separate gripper tool).
-- **Learning toys by asking (no setup):** when Skitter finds something that looks like a pet toy he doesn't know yet, he stops, takes a photo, and asks, by voice if you're nearby or with a phone notification and the photo: *"Found this by the couch. Whose is it?"* Answers: Dog's / Cat's / Not a toy / Leave it alone (or say a name out loud). His eyes turn pink with hearts when he finds a toy.
+- **Learning toys by asking (no setup):** when Comet finds something that looks like a pet toy he doesn't know yet, he stops, takes a photo, and asks, by voice if you're nearby or with a phone notification and the photo: *"Found this by the couch. Whose is it?"* Answers: Dog's / Cat's / Not a toy / Leave it alone (or say a name out loud). His eyes turn pink with hearts when he finds a toy.
 - He remembers the answer (stores the photo and a visual fingerprint) and recognizes that toy from then on, without asking again.
 - Things he isn't sure are toys (socks, cables, shoes): he asks about these too, and "not a toy" teaches him to clean around it. If nobody answers, he leaves it where it is.
 - **Their places:** mark each spot on the map in the app (dog toy basket, cat toy bin). Each toy can have its own home, or use a default bin per pet.
 - **Pick-up:** he stops, aims a hand with the camera, grips and lifts. Limit about 250 g and about ball or plush size; heavier or bigger toys are left and reported.
-- **Polite rules:** he only picks up a toy that hasn't moved for ~10 min (so he never steals a toy mid-game), waits if a pet is near it or playing, and never plays tug-of-war: if a pet grabs the toy, Skitter lets go.
+- **Polite rules:** he only picks up a toy that hasn't moved for ~10 min (so he never steals a toy mid-game), waits if a pet is near it or playing, and never plays tug-of-war: if a pet grabs the toy, Comet lets go.
 - **Pick-up before cleaning:** a tidy pass clears the floor first, then he vacuums.
 - **Carrying:** he holds the toy in a hand (no storage inside), one at a time, walks it to its bin and drops it in.
 - **Report:** "Put away 6 toys. The squeaky duck is under the couch out of reach."
@@ -161,8 +161,8 @@ Footprint: the body never needs to sit on a single tread. Skitter stands on his 
 - Status shows in his eye color and light lines (see `docs/character.md`).
 - Works without the app or Wi-Fi.
 
-## Shell mode (Skitter's hide-in-his-shell move)
-Skitter tucks into one smooth, closed box: limbs fold under, the tower arm lies flat in its groove, the rings collapse, the sensor dome sinks flush, and the screen goes dark.
+## Shell mode (Comet's hide-in-his-shell move)
+Comet tucks into one smooth, closed box: limbs fold under, the tower arm lies flat in its groove, the rings collapse, the sensor dome sinks flush, and the screen goes dark.
 - **When startled:** a loud bang, a fall, the dog lunging, or being picked up. He peeks back out after a few seconds of quiet: the eyes fade in and glance around, then he unfolds.
 - **When charging:** he settles onto the dock and closes up, and his light lines slowly breathe green.
 - **When idle at night:** optional quiet mode.

@@ -1,8 +1,8 @@
-"""Build app/parts.html (served by GitHub Pages) from docs/Skitter_parts_list.xlsx.
+"""Build app/parts.html (served by GitHub Pages) from docs/COMET_parts_list.xlsx.
 Run from the repo root: python3 tools/build_parts_html.py"""
 import html
 from openpyxl import load_workbook
-ws = load_workbook("docs/Skitter_parts_list.xlsx")["Parts"]
+ws = load_workbook("docs/COMET_parts_list.xlsx")["Parts"]
 rows, buy, full = [], 0.0, 0.0
 for r in range(5, ws.max_row + 1):
     name = ws.cell(r, 1).value
@@ -18,7 +18,7 @@ for r in range(5, ws.max_row + 1):
                 f"<td class=n>${q*p:,.2f}</td><td class=n>${b*p:,.2f}</td><td>{w}</td><td class=note>{html.escape(note)}</td></tr>")
 page = f"""<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Skitter parts list</title>
+<title>Comet parts list</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Sora:wght@600&display=swap" rel="stylesheet">
 <style>
 :root{{color-scheme:light dark;--bg:light-dark(#f7f7f5,#141416);--ink:light-dark(#1b1c1f,#ececea);--mute:light-dark(#66676b,#a3a4a8);--line:light-dark(#e3e3df,#2c2d31);--gold:#c8964f;--card:light-dark(#fff,#1c1d20)}}
@@ -32,9 +32,9 @@ table{{border-collapse:collapse;width:100%;min-width:980px}} th,td{{padding:8px 
 th{{position:sticky;top:0;background:var(--card);font-weight:600}} .n{{text-align:right;white-space:nowrap}} .note{{color:var(--mute);font-size:13px;min-width:280px}}
 .stripe{{height:4px;border-top:3px solid var(--gold);border-bottom:1px solid var(--gold);width:120px;margin:10px 0 0}}
 </style></head><body><main>
-<p><a href="../">← Skitter home</a></p>
-<h1>Skitter parts list</h1><div class="stripe"></div>
-<p style="color:var(--mute)">Prices checked Dec 2026 where noted; the rest are estimates. Source: <a href="../docs/Skitter_parts_list.xlsx">Skitter_parts_list.xlsx</a> (download to edit).</p>
+<p><a href="../">← Comet home</a></p>
+<h1>Comet parts list</h1><div class="stripe"></div>
+<p style="color:var(--mute)">Prices checked Dec 2026 where noted; the rest are estimates. Source: <a href="../docs/COMET_parts_list.xlsx">COMET_parts_list.xlsx</a> (download to edit).</p>
 <div class="top"><div class="tot">Buy now (test leg)<b>${buy:,.2f}</b></div><div class="tot">Full robot<b>${full:,.2f}</b></div></div>
 <div class="wrap"><table><thead><tr><th>Item</th><th class=n>Buy now</th><th class=n>Full qty</th><th class=n>Unit</th><th class=n>Full cost</th><th class=n>Buy-now cost</th><th>Where to buy</th><th>Note</th></tr></thead>
 <tbody>{''.join(rows)}</tbody></table></div>
