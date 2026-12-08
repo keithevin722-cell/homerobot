@@ -16,6 +16,15 @@ An original, fully autonomous, 3D-printed robot that vacuums, washes, scrubs and
 - **Sensor dome:** smoked-glass lidar dome on top, plus two feelers with glowing tips.
 - **Shell mode:** limbs tuck under, the body drops, and the screen goes dark. He goes into shell mode for shipping, charging, when startled, and to protect himself in a fall.
 
+## Live links
+| What | Link |
+|---|---|
+| 3D model (current design) | https://claude.ai/artifact/M3JX2bEjkvtyEdvEUwqEm6 |
+| Control app | https://claude.ai/artifact/KFetJntEHVjch9PEwpraeu |
+| Parts list (live Sheet) | https://claude.ai/artifact/JPXMFryzWjMCpkpGRY868K |
+
+These are hosted on Claude and open only for Keith until they're shared. The same pages are in `app/` (open the .html files in a browser), and the parts list is also in `docs/Skitter_parts_list.xlsx`.
+
 ## Inside
 - **Navigation:** lidar + depth camera + IMU, ROS 2 `slam_toolbox` + `Nav2`, a separate map for each floor.
 - **Stairs:** cleans top-down while standing on the two steps below the one he's cleaning. A rotating sponge scrubs the risers.
