@@ -1,0 +1,43 @@
+"""Build app/parts.html (served by GitHub Pages) from docs/Skitter_parts_list.xlsx.
+Run from the repo root: python3 tools/build_parts_html.py"""
+import html
+from openpyxl import load_workbook
+ws = load_workbook("docs/Skitter_parts_list.xlsx")["Parts"]
+rows, buy, full = [], 0.0, 0.0
+for r in range(5, ws.max_row + 1):
+    name = ws.cell(r, 1).value
+    if not name or ws.cell(r, 4).value is None:
+        continue
+    b, q, p = ws.cell(r, 2).value or 0, ws.cell(r, 3).value or 0, float(ws.cell(r, 4).value)
+    link = ws.cell(r, 7).hyperlink.target if ws.cell(r, 7).hyperlink else None
+    where = ws.cell(r, 7).value or ""
+    note = ws.cell(r, 8).value or ""
+    buy += b * p; full += q * p
+    w = f'<a href="{html.escape(link)}" target="_blank" rel="noopener">{html.escape(where)}</a>' if link else "—"
+    rows.append(f"<tr><td>{html.escape(name)}</td><td class=n>{b:g}</td><td class=n>{q:g}</td><td class=n>${p:,.2f}</td>"
+                f"<td class=n>${q*p:,.2f}</td><td class=n>${b*p:,.2f}</td><td>{w}</td><td class=note>{html.escape(note)}</td></tr>")
+page = f"""<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Skitter parts list</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Sora:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{{color-scheme:light dark;--bg:light-dark(#f7f7f5,#141416);--ink:light-dark(#1b1c1f,#ececea);--mute:light-dark(#66676b,#a3a4a8);--line:light-dark(#e3e3df,#2c2d31);--gold:#c8964f;--card:light-dark(#fff,#1c1d20)}}
+body{{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif}}
+main{{max-width:1200px;margin:auto;padding:24px 16px 60px}}
+h1{{font:600 28px Sora,sans-serif;margin:0 0 4px}} a{{color:var(--gold)}}
+.top{{display:flex;gap:16px;flex-wrap:wrap;margin:16px 0}}
+.tot{{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 18px}} .tot b{{display:block;font:600 24px Sora,sans-serif}}
+.wrap{{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:14px}}
+table{{border-collapse:collapse;width:100%;min-width:980px}} th,td{{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}}
+th{{position:sticky;top:0;background:var(--card);font-weight:600}} .n{{text-align:right;white-space:nowrap}} .note{{color:var(--mute);font-size:13px;min-width:280px}}
+.stripe{{height:4px;border-top:3px solid var(--gold);border-bottom:1px solid var(--gold);width:120px;margin:10px 0 0}}
+</style></head><body><main>
+<p><a href="../">← Skitter home</a></p>
+<h1>Skitter parts list</h1><div class="stripe"></div>
+<p style="color:var(--mute)">Prices checked Dec 2026 where noted; the rest are estimates. Source: <a href="../docs/Skitter_parts_list.xlsx">Skitter_parts_list.xlsx</a> (download to edit).</p>
+<div class="top"><div class="tot">Buy now (test leg)<b>${buy:,.2f}</b></div><div class="tot">Full robot<b>${full:,.2f}</b></div></div>
+<div class="wrap"><table><thead><tr><th>Item</th><th class=n>Buy now</th><th class=n>Full qty</th><th class=n>Unit</th><th class=n>Full cost</th><th class=n>Buy-now cost</th><th>Where to buy</th><th>Note</th></tr></thead>
+<tbody>{''.join(rows)}</tbody></table></div>
+</main></body></html>"""
+open("app/parts.html", "w").write(page)
+print(f"app/parts.html: {len(rows)} parts, buy now ${buy:,.2f}, full ${full:,.2f}")

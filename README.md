@@ -16,14 +16,19 @@ An original, fully autonomous, 3D-printed robot that vacuums, washes, scrubs and
 - **Sensor dome:** smoked-glass lidar dome on top, plus two feelers with glowing tips.
 - **Shell mode:** limbs tuck under, the body drops, and the screen goes dark. He goes into shell mode for shipping, charging, when startled, and to protect himself in a fall.
 
-## Live links
-| What | Link |
-|---|---|
-| 3D model (current design) | https://claude.ai/artifact/M3JX2bEjkvtyEdvEUwqEm6 |
-| Control app | https://claude.ai/artifact/KFetJntEHVjch9PEwpraeu |
-| Parts list (live Sheet) | https://claude.ai/artifact/JPXMFryzWjMCpkpGRY868K |
+## Website (served from this repo)
+Everything is stored in this repo and hosted with GitHub Pages: **https://keithevin722-cell.github.io/homerobot/**
 
-These are hosted on Claude and open only for Keith until they're shared. The same pages are in `app/` (open the .html files in a browser), and the parts list is also in `docs/Skitter_parts_list.xlsx`.
+| What | Link | File |
+|---|---|---|
+| Home page | https://keithevin722-cell.github.io/homerobot/ | `index.html` |
+| 3D model (current design) | https://keithevin722-cell.github.io/homerobot/app/skitter3d-round.html | `app/skitter3d-round.html` |
+| Control app | https://keithevin722-cell.github.io/homerobot/app/ | `app/index.html` |
+| Parts list | https://keithevin722-cell.github.io/homerobot/app/parts.html | `app/parts.html` (built from `docs/Skitter_parts_list.xlsx` by `tools/build_parts_html.py`) |
+| Design notes | https://keithevin722-cell.github.io/homerobot/docs/design | `docs/design.md` |
+| Character sheet | https://keithevin722-cell.github.io/homerobot/docs/character | `docs/character.md` |
+
+To update the parts page after editing the spreadsheet: `python3 tools/build_parts_html.py`, then commit and push.
 
 ## Inside
 - **Navigation:** lidar + depth camera + IMU, ROS 2 `slam_toolbox` + `Nav2`, a separate map for each floor.
@@ -37,7 +42,9 @@ These are hosted on Claude and open only for Keith until they're shared. The sam
 ## Layout
 | Folder | Contents |
 |---|---|
-| `app/` | Control app (`index.html`), current 3D model (`skitter3d-round.html`), old concept (`skitter3d.html`) |
+| `index.html` | Website home page (GitHub Pages) |
+| `app/` | Control app (`index.html`), current 3D model (`skitter3d-round.html`), parts list page (`parts.html`), old concept (`skitter3d.html`) |
+| `tools/` | Site build helpers |
 | `cad/` | Test-leg models (`build_stl.py` with manifold3d; `test_leg.scad` for reference) |
 | `stl/` | Print-ready test-leg parts |
 | `gcode/` | Sliced files for the CR-6 SE SD card |

@@ -1,0 +1,4 @@
+title: Skitter — homerobot
+description: An original, 3D-printed home robot that cleans every floor and stair.
+theme: jekyll-theme-primer
+exclude: [tools, "*.py", "*.scad"]
