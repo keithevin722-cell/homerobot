@@ -1,6 +1,8 @@
 # G-code for the CR-6 SE
 
-## Test leg (prototype 1)
+## Test leg (prototype 1, v2 snap-fit)
+All files are v2: sized for after cooling and snap-together (see `docs/fits.md`). If you already printed v1 parts, they still work with screws.
+
 
 Copy these to the SD card and print from the printer's menu. Run the printer's auto-level first.
 
@@ -24,7 +26,9 @@ Prints the vacuum test pieces; see `docs/valve-test.md` for assembly and tests.
 
 | File | Material | Time | Weight |
 |---|---|---|---|
-| SK_VALVE_TEST_PETG.gcode | PETG | ~5.7 h | ~76 g |
-| SK_VALVE_TEST_TPU.gcode | TPU 95A | ~35 min | ~5 g |
+| SK_VALVE_TEST_PETG.gcode | PETG | ~7.7 h | ~101 g |
+| SK_VALVE_TEST_TPU.gcode | TPU 95A | ~36 min | ~5 g |
 
 Same PETG and TPU settings as above. Checked: every move inside the bed, max Z matches the tallest part (90 mm duct and 60 mm tube), heaters off at the end, header filled in.
+
+All files sliced with the first layer pulled in 0.15 mm (`xy_offset_layer_0`) to stop elephant's foot spoiling the fits.

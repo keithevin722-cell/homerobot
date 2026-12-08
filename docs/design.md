@@ -1,5 +1,7 @@
 # Design notes
 
+Build rules: every part is sized for after it cools, snaps together wherever possible, and carries its air and water channels inside the structure, with TPU seal rings between segments (`docs/fits.md`).
+
 Current design at a glance: a glossy white soft-square body on 4 telescoping rings, six identical wheel-hand limbs around the base, a tower arm that folds into the top deck, a black screen face with two LED dot eyes, and a smoked-glass lidar dome. 3D model: `app/comet3d.html`. Looks and personality: `docs/character.md`.
 
 ## Scope: whole home
@@ -8,7 +10,7 @@ Comet cleans every floor in the house, not just the stairs: all rooms, hallways,
 ## Body shape: soft square
 - Squircle (superellipse, n≈4) footprint: square-ish, but every corner and edge is rounded and nothing is sharp. About 13.4 in across the upper shell and about 12 in across the lower shell.
 - The flat front face carries the black screen face. The face sits between the two front limbs.
-- The shell and rings are larger than the CR-6 SE bed (235 mm), so they print in sections joined with pins and glue at hidden seams.
+- The shell and rings are larger than the CR-6 SE bed (235 mm), so they print in sections that **snap together** with hidden clips and alignment pins (no glue, so he can be taken apart). See `docs/fits.md`.
 
 ## Smooth everywhere (styling rule)
 - **Shape:** a squarish box with generously rounded corners and edges (≈15–20 mm corner radius, soft fillets on every edge). It still reads as a box, but nothing is sharp.
@@ -22,7 +24,7 @@ Comet cleans every floor in the house, not just the stairs: all rooms, hallways,
 ## Body lift: 4 telescoping rings
 - The body is about 6.5 in tall collapsed (drives under couches and beds) and about 24 in fully up. With the tower arm, reach is about 40 in (kitchen counters, tables, desks).
 - A single motor and winch drive a cable over pulleys through all four rings, so every stage rises together (forklift-mast style). Gravity lowers the rings and the motor controls the speed. Rings run on printed guide rails with PTFE/felt glide pads and latch at each height.
-- Wires and the water line run as coiled cable inside the column.
+- Wires and the water line run as coiled cable inside the column (the rings slide, so these can't be fixed channels). Within each ring, air and water run in channels printed into the ring wall.
 - **Outrigger stance before going tall:** he parks, then extends four limbs (telescoping) straight out and plants them wide like a crane's outriggers. The support footprint grows from about 19 in to about 35 in across, so his low center of gravity stays well inside it. The outrigger legs can also push the body up a few inches for extra height.
 - **Brace hand:** at a counter, a front limb can press flat on the cabinet face as an extra support point.
 - **Rules:** full height only when parked in outrigger stance; never on stairs or while driving; the tilt sensor drops the rings instantly if he leans; heavy parts (battery, tanks, computer) stay in the base.
@@ -58,13 +60,13 @@ Each limb ends in a **wheel-hand**: a motorized wheel that flips up and tucks be
 ### Telescoping forearms (reach under furniture)
 - Each limb's forearm has 2–3 nested stages that slide out (about +150–200 mm of reach), driven by a small motor and a printed rack inside the stages (or a cable reel). They stay put when unpowered.
 - **The forearm IS the air duct:** the stages are hollow tubes nested inside each other, like a telescoping vacuum wand. A soft TPU wiper ring at each stage joint seals well enough; small leaks are fine.
-- **Water stays in a real tube:** a coiled, spring-style tube (like a phone cord) inside the stages stretches as they extend, so there are no sliding seals for water.
+- **Water:** fixed segments carry water in sealed internal channels. Only across the sliding forearm stages does water run in a coiled, spring-style tube (like a phone cord), since a sliding water seal would drip.
 - **Wires:** a coiled cable inside, same as the water line, for the hand's servos and fingertip sensors.
 - The stages retract fully before walking, stepping or shell mode (firmware interlock).
 - **First test:** print a pinch-valve + duct test coupon and check that it holds vacuum before printing whole limbs.
 
 ## Printed-in air & water channels and valves
-- **Internal ducts:** suction channels are printed inside each limb segment (no loose hoses). Short TPU sleeves seal across each joint, and the wrist uses a printed rotary seal.
+- **Internal ducts and water lines:** suction and water channels are printed inside every limb segment, ring and body section (no loose hoses). Where segments snap together, a TPU seal ring in a groove around each channel is squeezed shut; the wrist and hip yaw use printed rotary seals.
 - **Pinch valves (palm suction):** a short TPU tube section is printed into the palm, and a cam presses it shut. The cam rides on the finger servo: the first ~20° of travel opens suction and the rest closes the fingers (suction stays on). No extra valve motor.
 - **Rotary selector valve (body):** a printed plug valve under the carousel routes the vacuum to the main nozzle, the limb 1–6 palms, the tower arm palm, or the dirty-water tank. One small servo turns it.
 - **Check valves (water):** printed TPU duckbill valves on the clean and dirty tanks, so they can't spill in a fall (protect mode).

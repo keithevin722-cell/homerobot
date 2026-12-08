@@ -30,10 +30,12 @@ Everything is stored in this repo and hosted with GitHub Pages: **https://keithe
 | Design notes | https://keithevin722-cell.github.io/homerobot/docs/design | `docs/design.md` |
 | Character sheet | https://keithevin722-cell.github.io/homerobot/docs/character | `docs/character.md` |
 | Valve + duct test | https://keithevin722-cell.github.io/homerobot/docs/valve-test | `docs/valve-test.md` |
+| Fits & snap rules | https://keithevin722-cell.github.io/homerobot/docs/fits | `docs/fits.md` |
 
 To update the parts page after editing the spreadsheet: `python3 tools/build_parts_html.py`, then commit and push.
 
 ## Inside
+- **Build rules:** every part is sized for after it cools and snaps together wherever possible. Air and water channels are built into the structure, with TPU seal rings between segments (`docs/fits.md`).
 - **Navigation:** lidar + depth camera + IMU, ROS 2 `slam_toolbox` + `Nav2`, a separate map for each floor.
 - **Stairs:** cleans top-down while standing on the two steps below the one he's cleaning. A rotating sponge scrubs the risers.
 - **Wet cleaning:** clean and dirty water tanks, spray and scrub tools, and a spot steamer for sealed floors only.
