@@ -1,6 +1,7 @@
-// Skitter — test wheel-leg (hip + knee + wheel), parametric
-// Open in OpenSCAD, set `part`, press F6, then File > Export > STL.
-// VERIFY servo + motor dimensions against your actual parts before printing.
+// Skitter — test wheel-leg (hip + knee + wheel), parametric. REFERENCE ONLY.
+// The printed parts (stl/, gcode/) come from cad/build_stl.py, which supersedes this file:
+// M3 radial horn slots, weight-saving windows, spoked wheel, Pololu micro metal gearmotor pocket.
+// This is a simplified version of one of Skitter's six base limbs (see docs/test-leg.md).
 
 part = "all";  // "all" | "hip_bracket" | "femur" | "tibia" | "wheel" | "tire"
 
@@ -11,7 +12,7 @@ servo_h = 35.0;   // body height (without horn)
 servo_tab_l = 7;  // mounting ear length each side
 horn_d  = 20;     // round horn diameter
 horn_holes_r = 7; // horn screw circle radius
-horn_screw_d = 2.2;
+horn_screw_d = 3.4;  // M3 horn screws (build_stl.py uses radial slots)
 clear = 0.3;      // print clearance
 
 /* ---------- leg geometry (sized for steps up to ~210 mm rise) ---------- */
