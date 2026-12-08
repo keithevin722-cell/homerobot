@@ -3,7 +3,7 @@
 An original, fully autonomous, 3D-printed robot that vacuums, washes, scrubs and spot-steams every floor in the home, including the stairs. It also wipes counters and tables, and puts the pets' toys away.
 
 ## Meet COMET
-*Cleaning & Organizing Multi-floor, Extraordinarily Tough*
+*Cleaning & Organizing Multi-floor, Extendable & Tough*
 
 **Comet** is brave, loyal and a little sassy. He talks in chirps and dances when he hears music. See `docs/character.md`.
 
