@@ -8,14 +8,14 @@
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 /* VOICE: a shipped home-robot app — friendly, confident, a little cheeky like Skitter.
-   IDEA: the robot's own shell — graphite body, copper trim, one amber eye.
-   PICTURE: Skitter's live eye + a floor-plan map with its cleaning path.
-   COLOUR and TYPE: graphite, copper, amber; Sora titles, Inter body.
+   IDEA: the robot's own face — black glass screen, two LED dot eyes, glossy white shell, gold pinstripe.
+   PICTURE: Skitter's live face (eye color = status) + a floor-plan map with its cleaning path.
+   COLOUR and TYPE: black screen, white, warm gold; eye color follows status; Sora titles, Inter body.
    LAYOUT: status hero on top, map + controls, then tools, tanks, schedule, log. */
 :root{color-scheme:light dark;
 --bg:light-dark(#f4f1ec,#16181b);--card:light-dark(#ffffff,#202328);--ink:light-dark(#1d2025,#eceae6);
 --mute:light-dark(#6b6c6f,#9a9da3);--line:light-dark(#e3ded6,#2f3339);
---shell:#2f343a;--shell2:#1c1f23;--cu:#c8794a;--cu2:light-dark(#a8613a,#e09a6c);--amber:#ffb347;--water:#4fb3d9;--ok:light-dark(#2f8a5b,#5cc48e)}
+--shell:#17181b;--shell2:#25272b;--cu:#c8964f;--cu2:light-dark(#a87a3a,#e0b36c);--amber:#ffb347;--water:#4fb3d9;--ok:light-dark(#2f8a5b,#5cc48e)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
@@ -30,11 +30,11 @@ h1{font-size:clamp(32px,5vw,48px)}h2{font-size:20px;margin-bottom:12px}
 .stat b{display:block;font:700 22px Sora,sans-serif;color:#fff;white-space:nowrap}.stat span{font-size:13px;color:#a9a6a0}
 .eyebox{position:relative;aspect-ratio:16/10;max-height:280px;width:100%}
 .eyebox svg{width:100%;height:100%}
-#lid,#low{transition:transform .5s ease}
+#eyes circle{transition:opacity .35s,fill .5s}
 .btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
 button{font:600 15px Inter,sans-serif;min-height:44px;padding:0 18px;border-radius:22px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
 button:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
-.hero button{background:#3d434a;color:#fff;border-color:#4a5058}
+.hero button{background:#2c2e33;color:#fff;border-color:#3a3d42}
 .hero button.go{background:var(--cu);border-color:var(--cu)}
 button.on{background:var(--cu);color:#fff;border-color:var(--cu)}
 main .wrap{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:20px;padding-top:22px;padding-bottom:40px}
@@ -81,21 +81,17 @@ input[type=range]{width:100%;accent-color:var(--cu);height:32px}
       <button id="bDock">Send to dock</button>
     </div>
   </div>
-  <div class="eyebox" aria-label="Skitter's eye shows its mood">
-    <svg viewBox="0 0 320 200" role="img"><title>Skitter's eye</title>
-      <path d="M20 190 Q20 30 160 30 Q300 30 300 190 Z" fill="#3a3f45"/>
-      <path d="M50 70 Q160 10 270 70" fill="none" stroke="#c8794a" stroke-width="5" stroke-linecap="round"/>
-      <path d="M44 110 Q70 70 120 52" fill="none" stroke="#fff" stroke-width="5" opacity=".12" stroke-linecap="round"/>
-      <rect x="62" y="88" width="196" height="76" rx="38" fill="#0f1216"/>
-      <clipPath id="ec"><rect x="82" y="104" width="156" height="44" rx="22"/></clipPath>
-      <g clip-path="url(#ec)">
-        <rect x="82" y="104" width="156" height="44" rx="22" fill="#ffb347" id="iris"/>
-        <circle id="pup" cx="190" cy="120" r="8" fill="#ffe2b0"/>
-        <rect id="lid" x="76" y="70" width="168" height="34" fill="#0f1216"/>
-        <ellipse id="low" cx="160" cy="166" rx="90" ry="14" fill="#0f1216"/>
-      </g>
-      <rect x="20" y="182" width="280" height="12" rx="6" fill="#1c1f23"/>
+  <div class="eyebox" aria-label="Skitter's face: eye color shows status, eye shape shows mood">
+    <svg viewBox="0 0 320 200" role="img"><title>Skitter's face</title>
+      <rect x="6" y="6" width="308" height="188" rx="44" fill="#f7f7f5"/>
+      <rect x="6" y="166" width="308" height="5" fill="#c8964f"/><rect x="6" y="175" width="308" height="2" fill="#c8964f"/>
+      <rect id="glow" x="22" y="20" width="276" height="138" rx="58" fill="none" stroke="#ffb347" stroke-width="3"/>
+      <rect x="28" y="26" width="264" height="126" rx="52" fill="#0d0d0f"/>
+      <rect id="browL" x="74" y="40" width="54" height="6" rx="3" fill="#ffb347"/><rect id="browR" x="192" y="40" width="54" height="6" rx="3" fill="#ffb347"/>
+      <g id="eyes"></g>
+      <ellipse cx="44" cy="134" rx="14" ry="7" fill="#ff8a7a" opacity=".35"/><ellipse cx="276" cy="134" rx="14" ry="7" fill="#ff8a7a" opacity=".35"/>
     </svg>
+    <p class="sub" id="eyeState" style="margin:6px 0 0;text-align:center;font-size:14px">Eyes: amber · all good</p>
   </div>
 </div></header>
 
@@ -109,7 +105,7 @@ input[type=range]{width:100%;accent-color:var(--cu);height:32px}
         <button id="bRoom" disabled>Clean selected room</button>
         <button id="bNoGo">Mark as no-go</button>
       </div>
-      <p class="note">Copper path = today's route. Hatched = no-go zone. The stairs link the two floors.</p>
+      <p class="note">Gold path = today's route. Hatched = no-go zone. The stairs link the two floors.</p>
     </section>
 
     <section class="card">
@@ -119,9 +115,9 @@ input[type=range]{width:100%;accent-color:var(--cu);height:32px}
         <input type="range" id="suct" min="0" max="3" step="1" value="1" aria-label="Suction power"></div>
       <div class="meter"><div class="lab"><span>Water flow</span><span id="flowV">Low</span></div>
         <input type="range" id="flow" min="0" max="2" step="1" value="0" aria-label="Water flow"></div>
-      <h2 style="margin-top:16px">Tools in the belly</h2>
+      <h2 style="margin-top:16px">Tool carousel</h2>
       <div class="tools" id="tools"></div>
-      <p class="note">Skitter picks tools automatically by surface. Tap one to force it.</p>
+      <p class="note">Skitter picks tools automatically by surface and swaps them from the carousel inside his body. Tap one to force it.</p>
     </section>
   </div>
 
@@ -162,7 +158,7 @@ const floors={
     {n:"Office",x:20,y:220,w:260,h:120,s:"Hardwood"},
     {n:"Guest room",x:290,y:240,w:290,h:100,s:"Carpet"}]};
 const surfC={Carpet:"#d9c6b0",Tile:"#c9d8de",Hardwood:"#d8b48a"};
-const tools=[["Floor head","#8a8f96"],["Turbo (pet hair)","#c8794a"],["Crevice","#5dcaa5"],["Dust brush","#b4b2a9"],["Edge spinner","#ffb347"],["Scrub brush","#4fb3d9"],["Microfiber pad","#9fd3e6"],["Carpet spot","#7f77dd"]];
+const tools=[["Floor head","#8a8f96"],["Turbo (pet hair)","#c8794a"],["Crevice","#5dcaa5"],["Dust brush","#b4b2a9"],["Edge spinner","#ffb347"],["Scrub brush","#4fb3d9"],["Microfiber pad","#9fd3e6"],["Carpet spot","#7f77dd"],["Riser sponge","#e8c36a"],["Spot steamer","#e8e8e4"]];
 const modes=["Vacuum","Vacuum + wash","Scrub","Spot clean"];
 let st={floor:"Ground floor",sel:null,nogo:new Set(["Ground floor|Mudroom"]),mode:0,tool:0,run:false,paused:false,bat:100,area:0,bin:22,clean:80,dirty:10,
   sched:[["Mon–Fri 09:30","Whole home, vacuum"],["Sat 11:00","Kitchen + bathroom, scrub"],["Daily 19:00","Stairs, vacuum"]],log:[]};
@@ -171,11 +167,31 @@ const save=()=>{try{localStorage.setItem("skitter",JSON.stringify({mode:st.mode,
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const now=()=>{const d=new Date();return d.getHours().toString().padStart(2,"0")+":"+d.getMinutes().toString().padStart(2,"0")};
 function log(t){st.log.unshift([now(),t]);st.log=st.log.slice(0,30);$("log").innerHTML=st.log.map(l=>`<li><time>${l[0]}</time><span>${esc(l[1])}</span></li>`).join("")}
-function mood(m){
-  const lid=$("lid"),low=$("low"),pup=$("pup");
-  const M={idle:[0,0,190],happy:[0,-20,170],squint:[18,-8,200],focus:[10,0,200],sleepy:[26,0,160],surprised:[-20,20,160]}[m]||[0,0,190];
-  lid.style.transform=`translateY(${M[0]}px)`;low.style.transform=`translateY(${M[1]}px)`;pup.setAttribute("cx",M[2]);
-}
+// two 9x9 LED dot-matrix eyes; shape = mood, color = status
+const DOT=9,eyeEls=[];let curMood="idle";
+(function(){let h="";[101,219].forEach((cx,e)=>{for(let i=0;i<DOT;i++)for(let j=0;j<DOT;j++){const x=cx+(i-4)*9.5,y=92+(j-4)*9.5;h+=`<circle cx="${x}" cy="${y}" r="3.6" data-e="${e}" data-u="${(i-4)/4}" data-v="${(j-4)/4}"/>`}});document.getElementById("eyes").innerHTML=h;
+  document.querySelectorAll("#eyes circle").forEach(c=>eyeEls.push([c,+c.dataset.u,+c.dataset.v]))})();
+const SHAPE={
+  idle:(u,v)=>u*u+v*v<=1.05,
+  happy:(u,v)=>{const r=u*u+(v+0.35)*(v+0.35);return r<=1.0&&r>=0.42&&v<0.15},
+  squint:(u,v)=>u*u+v*v<=1.05&&v>-0.3,
+  focus:(u,v)=>u*u+v*v<=1.05&&v>-0.55,
+  sleepy:(u,v)=>u*u+v*v<=1.05&&v>0.25,
+  surprised:(u,v)=>{const r=u*u+v*v;return r<=1.15&&r>=0.3},
+  x:(u,v)=>Math.abs(u-v)<0.2||Math.abs(u+v)<0.2,
+  heart:(u,v)=>{const y=-v*1.1+0.25,x=u*1.15;return Math.pow(x*x+y*y-1,3)-x*x*y*y*y<=0}};
+let eyeCol="#ffb347";
+function mood(m){curMood=m;const f=SHAPE[m]||SHAPE.idle;eyeEls.forEach(([c,u,v])=>{const on=f(u,v);c.setAttribute("fill",eyeCol);c.style.opacity=on?1:0.07})}
+function status(){ // statuses override mood, same table as docs/character.md
+  let c="#ffb347",t="amber · all good",m=null;
+  if(st.bat<10){c="#ff3b30";t="red · battery critical";m="x"}
+  else if(st.bat<25){c="#ff7a1a";t="orange · battery low";m="sleepy"}
+  else if(st.clean<15){c="#2ec4a6";t="teal-green · clean water low";m="squint"}
+  else if(st.dirty>80){c="#8a5a35";t="brown · dirty water full";m="squint"}
+  else if(st.bin>80){c="#9a9a9a";t="gray · dust bin full";m="squint"}
+  else if(!st.run&&$("sState").textContent==="Docked"&&st.bat<100){c="#3ddc6b";t="green · charging";m="sleepy"}
+  eyeCol=c;$("glow").setAttribute("stroke",c);$("browL").setAttribute("fill",c);$("browR").setAttribute("fill",c);$("eyeState").textContent="Eyes: "+t;
+  if(m){eyeEls.forEach(([e,u,v])=>{e.setAttribute("fill",c);e.style.opacity=SHAPE[m](u,v)?1:0.07})}else mood(curMood)}
 function say(t,m){$("say").textContent=t;if(m)mood(m)}
 function drawMap(){
   const rooms=floors[st.floor];
@@ -183,14 +199,14 @@ function drawMap(){
   h+=rooms.map(r=>{const k=st.floor+"|"+r.n,sel=st.sel===r.n,ng=st.nogo.has(k);
     const steps=r.st?Array.from({length:8},(_,i)=>`<line x1="${r.x+8}" x2="${r.x+r.w-8}" y1="${r.y+20+i*24}" y2="${r.y+20+i*24}" stroke="#8e6037" stroke-width="2" opacity=".5"/>`).join(""):"";
     return `<g class="room" data-n="${esc(r.n)}" tabindex="0" role="button" aria-label="${esc(r.n)}, ${r.s}">
-      <rect x="${r.x}" y="${r.y}" width="${r.w}" height="${r.h}" rx="10" fill="${surfC[r.s]}" stroke="${sel?"#c8794a":"#7a756d"}" stroke-width="${sel?4:1}"/>
+      <rect x="${r.x}" y="${r.y}" width="${r.w}" height="${r.h}" rx="10" fill="${surfC[r.s]}" stroke="${sel?"#c8964f":"#7a756d"}" stroke-width="${sel?4:1}"/>
       ${steps}${ng?`<rect x="${r.x}" y="${r.y}" width="${r.w}" height="${r.h}" rx="10" fill="url(#hat)"/>`:""}
       <text x="${r.x+12}" y="${r.y+24}" font-family="Sora,sans-serif" font-size="15" font-weight="700" fill="#2a2520">${esc(r.n)}</text>
       <text x="${r.x+12}" y="${r.y+42}" font-family="Inter,sans-serif" font-size="13" fill="#4a443c">${r.s}${ng?" · no-go":""}</text></g>`}).join("");
   const p=st.floor==="Ground floor"?"M60 150 H240 V90 H60 V60 H240 M300 100 H440 M300 195 H440 M500 210 V40":"M60 150 H250 V90 H60 V60 H250 M310 80 H440 M310 190 H440 M500 210 V40";
-  h+=`<path d="${p}" fill="none" stroke="#c8794a" stroke-width="3" stroke-dasharray="6 6" stroke-linecap="round" pointer-events="none"/>`;
+  h+=`<path d="${p}" fill="none" stroke="#c8964f" stroke-width="3" stroke-dasharray="6 6" stroke-linecap="round" pointer-events="none"/>`;
   const here=rooms.find(r=>r.n===$("sWhere").textContent)||rooms[2];
-  h+=`<g pointer-events="none"><circle cx="${here.x+here.w-28}" cy="${here.y+here.h-24}" r="13" fill="#2f343a" stroke="#c8794a" stroke-width="3"/><rect x="${here.x+here.w-36}" y="${here.y+here.h-28}" width="16" height="7" rx="3.5" fill="#ffb347"/></g>`;
+  h+=`<g pointer-events="none"><circle cx="${here.x+here.w-28}" cy="${here.y+here.h-24}" r="13" fill="#f7f7f5" stroke="#c8964f" stroke-width="3"/><rect x="${here.x+here.w-36}" y="${here.y+here.h-28}" width="16" height="7" rx="3.5" fill="#ffb347"/></g>`;
   $("map").innerHTML=h;
   $("map").querySelectorAll(".room").forEach(g=>{const f=()=>{st.sel=g.dataset.n;$("selPill").textContent=st.sel+" selected";$("bRoom").disabled=false;drawMap()};g.onclick=f;g.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();f()}}});
 }
@@ -202,7 +218,7 @@ function drawTools(){$("tools").innerHTML=tools.map((t,i)=>`<button class="tool 
   $("tools").querySelectorAll(".tool").forEach(b=>b.onclick=()=>{st.tool=+b.dataset.i;drawTools();log("Swapped to "+tools[st.tool][0]);say("Click, twist, locked. "+tools[st.tool][0]+" on.","focus")})}
 function drawMeters(){const m=[["Battery",st.bat,st.bat<25?"#e24b4a":"var(--ok)"],["Dust bin",st.bin,st.bin>80?"#e24b4a":"var(--cu)"],["Clean water",st.clean,"var(--water)"],["Dirty water",st.dirty,st.dirty>80?"#e24b4a":"#7b6a58"]];
   $("meters").innerHTML=m.map(x=>`<div class="meter"><div class="lab"><span>${x[0]}</span><span>${Math.round(x[1])}%</span></div><div class="bar"><i style="width:${x[1]}%;background:${x[2]}"></i></div></div>`).join("");
-  $("sBat").textContent=Math.round(st.bat)+"%";$("sArea").textContent=Math.round(st.area)+" m²"}
+  $("sBat").textContent=Math.round(st.bat)+"%";$("sArea").textContent=Math.round(st.area)+" m²";status()}
 function drawSched(){$("sched").innerHTML=st.sched.map((s,i)=>`<li><time>${esc(s[0].split(" ").pop())}</time><span>${esc(s[0].split(" ").slice(0,-1).join(" "))} · ${esc(s[1])} <button style="min-height:32px;padding:0 10px;font-size:13px;margin-left:6px" data-i="${i}" aria-label="Remove">Remove</button></span></li>`).join("")||"<li><time>—</time><span>No schedules yet</span></li>";
   $("sched").querySelectorAll("button").forEach(b=>b.onclick=()=>{st.sched.splice(+b.dataset.i,1);save();drawSched()})}
 const route={"Ground floor":["Hallway","Kitchen","Living room","Dining","Stairs"],"Upstairs":["Landing","Bedroom","Office","Guest room","Bathroom"]};
@@ -215,7 +231,7 @@ function tick(){
   st.bat=Math.max(5,st.bat-1.2);st.area+=2.5;st.bin=Math.min(100,st.bin+1.5);
   if(st.mode>0){st.clean=Math.max(0,st.clean-2);st.dirty=Math.min(100,st.dirty+2)}
   const r=Math.random();
-  if(room==="Stairs")say("Step... step... wheels locked, legs up. I love stairs.","focus");
+  if(room==="Stairs")say("Top step first, working down. Sponge on the risers. I love stairs.","focus");
   else if(r<.25)say("Found a dust bunny in the "+room.toLowerCase()+". Gotcha.","squint");
   else if(r<.35)say("Dog spotted. Waiting politely.","surprised");
   else say("Cleaning the "+room.toLowerCase()+" in tidy lanes.","happy");

@@ -1,26 +1,40 @@
 # homerobot
 
-An original, fully autonomous, 3D-printed robot that vacuums, washes, and scrubs every floor in the home — including the stairs.
+An original, fully autonomous, 3D-printed robot that vacuums, washes, scrubs and spot-steams every floor in the home, including the stairs. It also wipes counters and tables, and puts the pets' toys away.
 
-## Concept
-**Skitter** — an original crab-inspired home robot (see `docs/character.md`).
-- **Whole-home navigation:** lidar + depth camera SLAM (ROS 2), multi-floor maps, room-by-room cleaning.
-- **Wheel-legs:** four 2-DOF legs with a motorized wheel on each foot. Drives on floors, walks up stairs.
-- **Arm:** one 4-DOF arm with a telescoping stage and vacuum through the arm.
-- **Wash & scrub:** clean + dirty water tanks, spray through the arm, scrub tools, wet pickup.
-- **Tool changer:** swaps crevice, brush, floor head, edge brush, turbo head, stored in a belly carousel.
-- **Reflex brain:** ESP32 — servos, wheels, cliff sensors, safety interlocks.
-- **Thinking brain:** Jetson Orin Nano + depth camera — vision, planning, voice, tool selection.
-- **Printer:** Creality CR-6 SE (PETG body, TPU tires).
+## Meet Skitter
+**Skitter** is brave, loyal and a little sassy. He talks in chirps and dances when he hears music. See `docs/character.md`.
+
+**How he looks now** (3D model: `app/skitter3d-round.html`)
+- **Shell:** glossy white soft-square (squircle) shell, about 13.4 in across, smooth everywhere with no sharp edges or visible screws.
+- **Face:** a black glass screen with two LED dot-matrix eyes, light-bar brows and coral cheeks. Eye color shows status: amber when all is well, green when charging, orange or red for low battery, teal-green when clean water is low, brown when the dirty tank is full, gray when the bin is full.
+- **Light lines:** thin LED strips around his waist, ring lips, screen edge and wheel hubs. They glow in the same color as his eyes.
+- **Paint job:** a warm gold double pinstripe under the face, a fine gold line on the lower body, and a "Skitter" nameplate on his back.
+- **Height:** four telescoping rings take him from about 6.5 in tall (fits under furniture) up to about 24 in.
+- **Limbs:** six identical wheel-hand limbs mounted around the base, staggered high and low. Each wheel flips up to reveal four fingers and a palm suction cup. The telescoping forearms double as vacuum ducts.
+- **Tower arm:** a slim arm folds into a groove in the top deck and rises with the rings to reach counters and tables. Its tools are a rotating sponge, a spray and a microfiber pad.
+- **Sensor dome:** smoked-glass lidar dome on top, plus two feelers with glowing tips.
+- **Shell mode:** limbs tuck under, the body drops, and the screen goes dark. He goes into shell mode for shipping, charging, when startled, and to protect himself in a fall.
+
+## Inside
+- **Navigation:** lidar + depth camera + IMU, ROS 2 `slam_toolbox` + `Nav2`, a separate map for each floor.
+- **Stairs:** cleans top-down while standing on the two steps below the one he's cleaning. A rotating sponge scrubs the risers.
+- **Wet cleaning:** clean and dirty water tanks, spray and scrub tools, and a spot steamer for sealed floors only.
+- **Tool carousel:** a lazy susan inside the body with side doors.
+- **Brains:** ESP32 for reflexes (servos, wheels, cliff sensors, safety) and a Jetson Orin Nano for vision, planning, voice and beat detection.
+- **Power:** 4S LiPo.
+- **Printer:** Creality CR-6 SE (PETG parts, TPU tires and seals).
 
 ## Layout
 | Folder | Contents |
 |---|---|
-| `cad/` | Parametric OpenSCAD models (chassis, legs, treads) |
-| `stl/` | Print-ready exports |
-| `firmware/` | ESP32 reflex-brain code |
-| `ros2/` | Jetson vision, voice, and planning nodes |
-| `docs/` | Parts list, wiring, design notes, build log |
+| `app/` | Control app (`index.html`), current 3D model (`skitter3d-round.html`), old concept (`skitter3d.html`) |
+| `cad/` | Test-leg models (`build_stl.py` with manifold3d; `test_leg.scad` for reference) |
+| `stl/` | Print-ready test-leg parts |
+| `gcode/` | Sliced files for the CR-6 SE SD card |
+| `firmware/` | ESP32 reflex-brain code (to come) |
+| `ros2/` | Jetson vision, voice and planning nodes (to come) |
+| `docs/` | Design notes, character sheet, test-leg build |
 
 ## Status
-Design phase. See `docs/design.md`.
+Design phase. The test leg is printing now. See `docs/design.md`.
