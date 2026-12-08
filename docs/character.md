@@ -1,6 +1,6 @@
 # Comet: character
 
-**Name:** COMET (chosen Dec 2026; earlier working name: Skitter). Written COMET on his nameplate, "Comet" in conversation.
+**Name:** COMET: **C**leaning & **O**rganizing **M**ulti-floor, **E**xtraordinarily **T**alented. Chosen Dec 2026; earlier working name: Skitter. Written COMET on his nameplate, "Comet" in conversation.
 
 An original home robot: a sleek, glossy white soft-square shell, a black screen face with two LED dot eyes, and a big personality.
 3D model: `app/comet3d.html`.
