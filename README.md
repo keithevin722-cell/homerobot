@@ -27,6 +27,7 @@ Everything is stored in this repo and hosted with GitHub Pages: **https://keithe
 | Parts list | https://keithevin722-cell.github.io/homerobot/app/parts.html | `app/parts.html` (built from `docs/Skitter_parts_list.xlsx` by `tools/build_parts_html.py`) |
 | Design notes | https://keithevin722-cell.github.io/homerobot/docs/design | `docs/design.md` |
 | Character sheet | https://keithevin722-cell.github.io/homerobot/docs/character | `docs/character.md` |
+| Valve + duct test | https://keithevin722-cell.github.io/homerobot/docs/valve-test | `docs/valve-test.md` |
 
 To update the parts page after editing the spreadsheet: `python3 tools/build_parts_html.py`, then commit and push.
 
@@ -45,12 +46,12 @@ To update the parts page after editing the spreadsheet: `python3 tools/build_par
 | `index.html` | Website home page (GitHub Pages) |
 | `app/` | Control app (`index.html`), current 3D model (`skitter3d-round.html`), parts list page (`parts.html`), old concept (`skitter3d.html`) |
 | `tools/` | Site build helpers |
-| `cad/` | Test-leg models (`build_stl.py` with manifold3d; `test_leg.scad` for reference) |
-| `stl/` | Print-ready test-leg parts |
+| `cad/` | Test-leg models (`build_stl.py`; `test_leg.scad` for reference) and valve + duct test (`build_valve_test.py`), all with manifold3d |
+| `stl/` | Print-ready parts: test leg and valve + duct test |
 | `gcode/` | Sliced files for the CR-6 SE SD card |
 | `firmware/` | ESP32 reflex-brain code (to come) |
 | `ros2/` | Jetson vision, voice and planning nodes (to come) |
 | `docs/` | Design notes, character sheet, test-leg build, parts list (`Skitter_parts_list.xlsx`; live version in the Claude Sheet) |
 
 ## Status
-Design phase. The test leg is printing now. See `docs/design.md`.
+Design phase. The test leg is printing now; the valve + duct test (`docs/valve-test.md`) is ready to print next. See `docs/design.md`.

@@ -1,4 +1,6 @@
-# G-code for the test leg (Creality CR-6 SE)
+# G-code for the CR-6 SE
+
+## Test leg (prototype 1)
 
 Copy these to the SD card and print from the printer's menu. Run the printer's auto-level first.
 
@@ -16,3 +18,13 @@ TPU: 225°C / bed 50°C, 0.2 mm, 3 walls, 20% gyroid, 20 mm/s, retraction off.
 Checked: every move inside the 235 × 235 bed, max Z matches each part, heaters off at the end, header time/filament/bounds filled in.
 Servo pockets: Feetech STS3215 (45.2 × 24.7 × 35 mm). Horn holes are radial slots for the M3 horn screws (fit bolt circles 11–20 mm).
 Wheel: 3 mm D-shaft bore for a Pololu micro metal gearmotor; tire is a 1 mm stretch fit on the hub.
+
+## Valve + duct test (prototype 2)
+Prints the vacuum test pieces; see `docs/valve-test.md` for assembly and tests.
+
+| File | Material | Time | Weight |
+|---|---|---|---|
+| SK_VALVE_TEST_PETG.gcode | PETG | ~5.7 h | ~76 g |
+| SK_VALVE_TEST_TPU.gcode | TPU 95A | ~35 min | ~5 g |
+
+Same PETG and TPU settings as above. Checked: every move inside the bed, max Z matches the tallest part (90 mm duct and 60 mm tube), heaters off at the end, header filled in.
