@@ -79,3 +79,9 @@ An original crab-inspired home robot.
 - **Reads the room:** won't start during quiet hours, while someone is sleeping or on a call, when the dog is resting nearby, mid-job, on stairs, or carrying water.
 - **Easy to stop:** "Not now, Skitter," a tap on his screen, or the app. He shrugs (eyes squint), stops, and dances less often for a while.
 - Eyes cycle colors with the beat; feelers bob; dance moves as in "Bops to music."
+
+## Paint job: pinstripe (current)
+- Warm gold double pinstripe (one bold, one fine line) wrapped around the upper shell just under the face screen.
+- A single fine gold line around the lower body, echoing the stripe.
+- Small rounded nameplate on his back with "Skitter" in gold script (swap the text if he gets a new name).
+- Real build: gold vinyl pinstripe tape (1/4" + 1/8") over the glossy white, or a gold PETG inlay printed into a shallow groove. Nameplate printed white with gold raised lettering (filament swap at the letter layer).
