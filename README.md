@@ -34,7 +34,7 @@ An original, fully autonomous, 3D-printed robot that vacuums, washes, scrubs and
 | `gcode/` | Sliced files for the CR-6 SE SD card |
 | `firmware/` | ESP32 reflex-brain code (to come) |
 | `ros2/` | Jetson vision, voice and planning nodes (to come) |
-| `docs/` | Design notes, character sheet, test-leg build |
+| `docs/` | Design notes, character sheet, test-leg build, parts list (`Skitter_parts_list.xlsx`; live version in the Claude Sheet) |
 
 ## Status
 Design phase. The test leg is printing now. See `docs/design.md`.
