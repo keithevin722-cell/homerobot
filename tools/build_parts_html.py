@@ -34,7 +34,7 @@ th{{position:sticky;top:0;background:var(--card);font-weight:600}} .n{{text-alig
 </style></head><body><main>
 <p><a href="../">← Comet home</a></p>
 <h1>Comet parts list</h1><div class="stripe"></div>
-<p style="color:var(--mute)">Prices checked Dec 2026 where noted; the rest are estimates. Source: <a href="../docs/COMET_parts_list.xlsx">COMET_parts_list.xlsx</a> (download to edit).</p>
+<p style="color:var(--mute)">Prices checked Dec 2026 where noted; the rest are estimates. Source: <a href="../docs/COMET_parts_list.xlsx">COMET_parts_list.xlsx</a> (download to edit). The full-robot total includes the dock with the tank module; the plumbed-module rows are set to 0, so change them to 1 if you go plumbed (about $57 more).</p>
 <div class="top"><div class="tot">Buy now (test leg)<b>${buy:,.2f}</b></div><div class="tot">Full robot<b>${full:,.2f}</b></div></div>
 <div class="wrap"><table><thead><tr><th>Item</th><th class=n>Buy now</th><th class=n>Full qty</th><th class=n>Unit</th><th class=n>Full cost</th><th class=n>Buy-now cost</th><th>Where to buy</th><th>Note</th></tr></thead>
 <tbody>{''.join(rows)}</tbody></table></div>

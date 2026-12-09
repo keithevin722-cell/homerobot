@@ -191,8 +191,11 @@ Comet tucks into one smooth, closed box: limbs fold under, the tower arm lies fl
 - Lights: WS2812B/SK6812 strips for the light lines; RGB LED matrices or a small display for the eyes.
 - Battery: 4S LiPo with a 12 V buck converter.
 
-## Future: base station
-- Charges, refills clean water, empties the recovery tank and dust bin, and dries the scrub pads.
+## Dock (base station)
+- Charges him, empties his dirty water, refills clean water, empties his dust bin, and rinses and dries his pads. He backs onto it by himself.
+- **Modular water bay:** a tank module (two slide-out 1-gallon jugs) or a plumbed module (water line + drain). Both use the same ports, and the dock detects which one is fitted.
+- Ports under his base are cone receptacles with TPU duckbill check valves (no drips). Dock nozzles have TPU face rings. Magnets and guide rails align him; pogo pins charge him.
+- Full design: `docs/dock.md`. 3D: "Dock demo" in `app/comet3d.html`.
 
 ## Targets
 - Total mass about 3.5–4 kg with a full water tank (to be re-checked for six limbs + tower arm)

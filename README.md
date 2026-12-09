@@ -30,11 +30,13 @@ Everything is stored in this repo and hosted with GitHub Pages: **https://keithe
 | Design notes | https://keithevin722-cell.github.io/homerobot/docs/design | `docs/design.md` |
 | Character sheet | https://keithevin722-cell.github.io/homerobot/docs/character | `docs/character.md` |
 | Valve + duct test | https://keithevin722-cell.github.io/homerobot/docs/valve-test | `docs/valve-test.md` |
+| Dock (base station) | https://keithevin722-cell.github.io/homerobot/docs/dock | `docs/dock.md` |
 | Fits & snap rules | https://keithevin722-cell.github.io/homerobot/docs/fits | `docs/fits.md` |
 
 To update the parts page after editing the spreadsheet: `python3 tools/build_parts_html.py`, then commit and push.
 
 ## Inside
+- **Dock:** he backs onto his base station to charge, swap his clean and dirty water, and empty his dust bin. It takes either a tank module or a plumbed module (`docs/dock.md`).
 - **Build rules:** every part is sized for after it cools and snaps together wherever possible. Air and water channels are built into the structure, with TPU seal rings between segments (`docs/fits.md`).
 - **Navigation:** lidar + depth camera + IMU, ROS 2 `slam_toolbox` + `Nav2`, a separate map for each floor.
 - **Stairs:** cleans top-down while standing on the two steps below the one he's cleaning. A rotating sponge scrubs the risers.
@@ -58,4 +60,4 @@ To update the parts page after editing the spreadsheet: `python3 tools/build_par
 | `docs/` | Design notes, character sheet, test-leg build, parts list (`COMET_parts_list.xlsx`; live version in the Claude Sheet) |
 
 ## Status
-Design phase. The test leg is printing now; the valve + duct test (`docs/valve-test.md`) is ready to print next. See `docs/design.md`.
+Design phase. The test leg is printing now; the valve + duct test (`docs/valve-test.md`) and the dock port test (`docs/dock.md`) are ready to print next. See `docs/design.md`.

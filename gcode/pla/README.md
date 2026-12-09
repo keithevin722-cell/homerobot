@@ -8,6 +8,7 @@ These are the same v2 parts sliced for PLA, so you can check fits and snaps now:
 | PLA_TIBIA.gcode | ~1.5 h | ~19 g |
 | PLA_WHEEL.gcode | ~2.0 h | ~27 g |
 | PLA_VALVE_TEST.gcode | ~7.7 h | ~98 g |
+| PLA_DOCK_PORT.gcode | ~6.9 h | ~93 g |
 
 PLA: 205 °C (210 °C first layer) / bed 60 °C, 0.2 mm, 4 walls, 25% gyroid, 50 mm/s.
 

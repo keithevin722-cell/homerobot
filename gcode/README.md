@@ -30,4 +30,14 @@ Prints the vacuum test pieces; see `docs/valve-test.md` for assembly and tests.
 
 Same PETG and TPU settings as above. Checked: every move inside the bed, max Z matches the tallest part (90 mm duct and 60 mm tube), heaters off at the end, header filled in.
 
+## Dock port test
+Checks that COMET's base ports seal on the dock and don't drip when he leaves; see `docs/dock.md`.
+
+| File | Material | Time | Weight |
+|---|---|---|---|
+| SK_DOCK_PORT_PETG.gcode | PETG | ~6.9 h | ~95 g |
+| SK_DOCK_PORT_TPU.gcode | TPU 95A | ~17 min | ~3 g |
+
+PLA fit-check version: `pla/PLA_DOCK_PORT.gcode`.
+
 All files sliced with the first layer pulled in 0.15 mm (`xy_offset_layer_0`) to stop elephant's foot spoiling the fits.

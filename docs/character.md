@@ -55,6 +55,7 @@ An original home robot: a sleek, glossy white soft-square shell, a black screen 
 
 ## Shell mode
 - When he's startled, charging or sleepy, he tucks his limbs under, collapses his rings, and his screen goes dark, leaving one smooth white box. He peeks out first (the eyes fade in and glance around), then unfolds.
+- **At his dock:** he backs onto it, settles onto its ports and tucks into shell mode. His light lines breathe green while the dock swaps his water and empties his bin (`docs/dock.md`).
 - Shell mode is also how he ships and how he protects himself in a fall (see `docs/design.md`).
 
 ## Bops to music

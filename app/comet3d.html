@@ -54,7 +54,7 @@ ul{margin:0;padding-left:18px}li{margin:4px 0}
 </div>
 <div class="bar">
   <button id="play">Pause</button>
-  <button id="modeR" class="mode">Routine</button><button id="modeS" class="mode">Stairs demo</button><button id="modeT" class="mode">Steam demo</button><button id="modeC" class="mode">Table demo</button>
+  <button id="modeR" class="mode">Routine</button><button id="modeS" class="mode">Stairs demo</button><button id="modeT" class="mode">Steam demo</button><button id="modeC" class="mode">Table demo</button><button id="modeD" class="mode">Dock demo</button><span id="dockBtns" style="display:none"><button id="dkT" class="mode on">Tank module</button><button id="dkP" class="mode">Plumbed module</button></span>
   <span id="routineBtns" style="display:contents">
   <button data-t="0">Shell</button><button data-t="2">Peek</button><button data-t="4.4">Unfold</button>
   <button data-t="5.6">Hello</button><button data-t="7.2">Scuttle</button><button data-t="12.3">Reach test</button>
@@ -72,7 +72,7 @@ ul{margin:0;padding-left:18px}li{margin:4px 0}
       <tr><td>High reach</td><td>Tower arm, body up</td><td class="n">≈ 40 in with the tower arm</td></tr>
       <tr><td>Side reach</td><td>Any limb out along the floor</td><td class="n">≈ 50 cm from his rim</td></tr>
     </tbody></table>
-    <p style="color:var(--mute);font-size:14px;margin:10px 0 0"><b>Table demo:</b> outriggers out, 4 rings up, then the tower arm unfolds from his top to move the mug aside, mist, scrub, dry, and put the mug back. Counters work the same way from a taller stance. All walking limbs mount on the base, staggered high and low. <b>Steam demo:</b> he finds a stuck-on spot on sealed tile, checks for pets, steams it in short bursts, swaps to the sponge and scrubs it clean. <b>Stairs demo:</b> he cleans top-down, vacuuming each step with one front hand while a spinning sponge in the other lightly scrubs the riser, standing on the steps below the one he's cleaning (10&quot; deep, 7.75&quot; tall steps, to scale). The face sits between the two front limbs. In shell mode his screen goes dark, so his face disappears into the smooth white shell. Concept numbers only.</p>
+    <p style="color:var(--mute);font-size:14px;margin:10px 0 0"><b>Dock demo:</b> he backs onto his dock; guide rails and magnets line him up over three sealed floor ports. The dock empties his dust bin, draws out his dirty water, rinses and refills his clean water, dries his pads, and charges him. Switch between the <b>tank module</b> (two slide-out jugs) and the <b>plumbed module</b> (water line + drain). <b>Table demo:</b> outriggers out, 4 rings up, then the tower arm unfolds from his top to move the mug aside, mist, scrub, dry, and put the mug back. Counters work the same way from a taller stance. All walking limbs mount on the base, staggered high and low. <b>Steam demo:</b> he finds a stuck-on spot on sealed tile, checks for pets, steams it in short bursts, swaps to the sponge and scrubs it clean. <b>Stairs demo:</b> he cleans top-down, vacuuming each step with one front hand while a spinning sponge in the other lightly scrubs the riser, standing on the steps below the one he's cleaning (10&quot; deep, 7.75&quot; tall steps, to scale). The face sits between the two front limbs. In shell mode his screen goes dark, so his face disappears into the smooth white shell. Concept numbers only.</p>
   </section>
   <section class="card"><h2>Why round?</h2>
     <ul>
@@ -278,6 +278,59 @@ function ik2(dx,dy,l1,l2){const d=Math.min(Math.hypot(dx,dy),l1+l2-0.002);const 
 
 const RUN=0.847,RISE=0.656,NST=5;
 const stairs=new THREE.Group();scene.add(stairs);stairs.visible=false;
+
+// ---------- dock (base station) ----------
+const dock=new THREE.Group();dock.visible=false;scene.add(dock);
+const DZ=-0.95,dkW=1.4,dkD=1.25,TWZ=DZ-dkD/2-0.22;
+const dkWhite=M(0xf7f7f5,{roughness:0.25,metalness:0.02}),dkSoft=M(0xdcdcd8,{roughness:0.35}),dkGlass=M(0x15181c,{roughness:0.08,metalness:0.5,transparent:true,opacity:0.55});
+const dkGlow=new THREE.MeshBasicMaterial({color:0x5cd67a});
+function rbox(w,h,d,r,mat){const g=new THREE.ExtrudeGeometry(rr(w,d,r),{depth:h,bevelEnabled:true,bevelThickness:0.01,bevelSize:0.01,bevelSegments:2,curveSegments:10});g.rotateX(-Math.PI/2);g.translate(0,0,0);return new THREE.Mesh(g,mat)}
+const dFloor=rbox(dkW,0.035,dkD,0.12,dkWhite);dFloor.position.set(0,0,DZ);dock.add(dFloor);
+const ramp=new THREE.Mesh(new THREE.BoxGeometry(dkW-0.1,0.012,0.3),dkWhite);ramp.position.set(0,0.012,DZ+dkD/2+0.12);ramp.rotation.x=0.1;dock.add(ramp);
+for(const sx of[-1,1]){const rail=new THREE.Mesh(new THREE.BoxGeometry(0.05,0.05,dkD-0.25),dkSoft);rail.position.set(sx*(dkW/2-0.08),0.06,DZ-0.05);rail.rotation.z=sx*0.25;dock.add(rail)}
+const ports=[];[[-0.18,0x2f9bd6],[0,0x9a7b3a],[0.18,0xb8b8b2]].forEach(([x,c])=>{const n=new THREE.Mesh(new THREE.CylinderGeometry(0.028,0.032,0.03,20),dkSoft);n.position.set(x,0.05,DZ+0.05);dock.add(n);
+  const ring=new THREE.Mesh(new THREE.TorusGeometry(0.04,0.008,8,24),new THREE.MeshBasicMaterial({color:c}));ring.rotation.x=Math.PI/2;ring.position.set(x,0.038,DZ+0.05);dock.add(ring);ports.push(ring)});
+const pogos=[-0.32,0.32].map(x=>{const g=new THREE.Mesh(new THREE.CylinderGeometry(0.018,0.018,0.02,16),pinM);g.position.set(x,0.046,DZ+0.05);dock.add(g);return g});
+const tray=rbox(0.5,0.03,0.16,0.04,dkSoft);tray.position.set(0,0.035,DZ+dkD/2-0.1);dock.add(tray);
+const trayW=new THREE.Mesh(new THREE.BoxGeometry(0.44,0.008,0.11),M(0x7fb3d5,{transparent:true,opacity:0.6,roughness:0.1}));trayW.position.set(0,0.07,DZ+dkD/2-0.18);dock.add(trayW);
+// rear tower
+const tower=rbox(dkW,0.5,0.44,0.1,dkWhite);tower.position.set(0,0.5,TWZ);dock.add(tower);
+for(const sx of[-1,1]){const pil=new THREE.Mesh(new THREE.BoxGeometry(0.08,0.5,0.44),dkWhite);pil.position.set(sx*(dkW/2-0.04),0.25,TWZ);dock.add(pil)}
+const back=new THREE.Mesh(new THREE.BoxGeometry(dkW,0.5,0.04),dkSoft);back.position.set(0,0.25,TWZ-0.2);dock.add(back);
+const bayFloor=new THREE.Mesh(new THREE.BoxGeometry(dkW,0.06,0.44),dkWhite);bayFloor.position.set(0,0.03,TWZ);dock.add(bayFloor);
+const tStripe=new THREE.Mesh(new THREE.BoxGeometry(dkW+0.004,0.012,0.444),pinM);tStripe.position.set(0,0.62,TWZ-0.22+0.0);dock.add(tStripe);
+const tGlowLine=new THREE.Mesh(new THREE.BoxGeometry(dkW-0.2,0.012,0.01),dkGlow);tGlowLine.position.set(0,0.94,TWZ+0.23);dock.add(tGlowLine);
+{const c=document.createElement('canvas');c.width=128;c.height=128;const x=c.getContext('2d');x.fillStyle='#111';x.fillRect(0,0,128,128);x.fillStyle='#fff';
+ [[1,1,1,0,1],[0,1,0,1,1],[1,0,1,1,0],[1,1,0,0,1],[0,1,1,1,0]].forEach((r,j)=>r.forEach((v,i)=>{if(v)x.fillRect(14+i*20,14+j*20,20,20)}));
+ const mk=new THREE.Mesh(new THREE.PlaneGeometry(0.2,0.2),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(c)}));mk.position.set(-0.45,0.8,TWZ+0.231);dock.add(mk)}
+{const c=document.createElement('canvas');c.width=512;c.height=96;const x=c.getContext('2d');x.fillStyle='#f7f7f5';x.fillRect(0,0,512,96);x.fillStyle='#b5833f';x.font='bold 54px Sora,Inter,Arial,sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText('C O M E T   D O C K',256,50);
+ const np=new THREE.Mesh(new THREE.PlaneGeometry(0.5,0.094),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(c)}));np.position.set(0.25,0.8,TWZ+0.231);dock.add(np)}
+const bayWin=new THREE.Mesh(new THREE.PlaneGeometry(dkW-0.16,0.44),M(0x15181c,{roughness:0.05,metalness:0.3,transparent:true,opacity:0.18}));bayWin.position.set(0,0.28,TWZ+0.222);dock.add(bayWin);
+const binWin=new THREE.Mesh(new THREE.PlaneGeometry(0.32,0.12),dkGlass);binWin.position.set(-0.4,0.62,TWZ+0.232);dock.add(binWin);
+const dustFill=new THREE.Mesh(new THREE.BoxGeometry(0.3,0.1,0.02),M(0x9a9a92,{roughness:1}));dustFill.position.set(-0.4,0.57,TWZ+0.21);dustFill.scale.y=0.2;dock.add(dustFill);
+// tank module: two jugs
+const tankMod=new THREE.Group();dock.add(tankMod);
+function jug(x,col,liq){const g=new THREE.Group();g.position.set(x,0.06,TWZ+0.05);
+  const shell=new THREE.Mesh(new THREE.BoxGeometry(0.38,0.4,0.28),M(0xffffff,{transparent:true,opacity:0.28,roughness:0.1}));shell.position.y=0.2;g.add(shell);
+  const cap=new THREE.Mesh(new THREE.CylinderGeometry(0.05,0.05,0.04,20),M(col));cap.position.set(0.1,0.42,0);g.add(cap);
+  const w=new THREE.Mesh(new THREE.BoxGeometry(0.36,0.38,0.26),M(liq,{transparent:true,opacity:0.8,roughness:0.15}));w.geometry.translate(0,0.19,0);w.position.y=0.01;g.add(w);
+  tankMod.add(g);return w}
+const cleanW=jug(-0.3,0x2f9bd6,0x6fb8ea),dirtyW=jug(0.3,0x7a5230,0x8a6a3a);
+// plumbed module: buffer tank, solenoid, pipes to the wall
+const plumbMod=new THREE.Group();plumbMod.visible=false;dock.add(plumbMod);
+const pipeM=M(0xc0c4c8,{metalness:0.6,roughness:0.3}),hoseM=M(0x3c3c3c,{roughness:0.8});
+const buf=new THREE.Mesh(new THREE.CylinderGeometry(0.11,0.11,0.32,24),M(0xffffff,{transparent:true,opacity:0.35}));buf.position.set(-0.3,0.22,TWZ+0.04);plumbMod.add(buf);
+const bufW=new THREE.Mesh(new THREE.CylinderGeometry(0.1,0.1,0.3,24),M(0x6fb8ea,{transparent:true,opacity:0.8}));bufW.geometry.translate(0,0.15,0);bufW.position.set(-0.3,0.07,TWZ+0.04);plumbMod.add(bufW);
+const sol=new THREE.Mesh(new THREE.BoxGeometry(0.1,0.1,0.1),M(0x2f9bd6));sol.position.set(-0.3,0.12,TWZ-0.3);plumbMod.add(sol);
+function pipe(a,b,r,mat){const d=new THREE.Vector3().subVectors(b,a),L=d.length();const m=new THREE.Mesh(new THREE.CylinderGeometry(r,r,L,12),mat);m.position.copy(a).addScaledVector(d,0.5);m.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),d.normalize());plumbMod.add(m);return m}
+const V=(x,y,z)=>new THREE.Vector3(x,y,z);
+pipe(V(-0.3,0.12,TWZ-0.3),V(-0.3,0.12,TWZ-1.0),0.018,pipeM);pipe(V(-0.3,0.12,TWZ-1.0),V(-0.3,0.9,TWZ-1.0),0.018,pipeM);
+pipe(V(0.3,0.08,TWZ-0.22),V(0.3,0.08,TWZ-1.0),0.03,hoseM);pipe(V(0.3,0.08,TWZ-1.0),V(0.3,0.7,TWZ-1.0),0.03,hoseM);
+const stand=new THREE.Mesh(new THREE.CylinderGeometry(0.06,0.06,0.5,20),M(0xe8e8e4));stand.position.set(0.3,0.75,TWZ-1.0);plumbMod.add(stand);
+const wall=new THREE.Mesh(new THREE.BoxGeometry(2.2,1.4,0.04),M(0xefe9df,{roughness:0.9}));wall.position.set(0,0.7,TWZ-1.1);plumbMod.add(wall);
+const valveH=new THREE.Mesh(new THREE.BoxGeometry(0.08,0.03,0.03),M(0xd7362f));valveH.position.set(-0.3,0.6,TWZ-0.97);plumbMod.add(valveH);
+shadowAll(dock);
+let dockKind='tanks',tdk=0;const DKL=27;let dockStatus=null;
 const riserM=M(0xf4f0e9,{roughness:0.7}),treadM=M(0xb27c48,{roughness:0.6});
 for(let i=1;i<=NST+1;i++){const d=i<=NST?RUN:3.0,zc=i<=NST?-(i-0.5)*RUN:-(NST*RUN+1.5);
   const b=new THREE.Mesh(new THREE.BoxGeometry(2.6,i*RISE-0.035,d),riserM);b.position.set(0,(i*RISE-0.035)/2,zc);b.receiveShadow=b.castShadow=true;stairs.add(b);
@@ -304,10 +357,11 @@ function place(el,obj,op){obj.getWorldPosition(v);v.project(cam);el.style.left=(
 let mode='routine',ts=0,tsm=0,tcm=0,t=0,playing=true,last=performance.now(),wheelRot=0,prevX=0,prevZ=0,shown='';
 const phaseEl=document.getElementById('phase'),sayEl=document.getElementById('say');
 function frame(now){
-  const dt=Math.min(0.05,(now-last)/1000);last=now;if(playing){if(mode==='stairs')ts=(ts+dt)%SLOOP;else if(mode==='steam')tsm=(tsm+dt)%TSL;else if(mode==='counter')tcm=(tcm+dt)%TCT;else t=(t+dt)%LOOP}
+  const dt=Math.min(0.05,(now-last)/1000);last=now;if(playing){if(mode==='stairs')ts=(ts+dt)%SLOOP;else if(mode==='steam')tsm=(tsm+dt)%TSL;else if(mode==='counter')tcm=(tcm+dt)%TCT;else if(mode==='dock')tdk=(tdk+dt)%DKL;else t=(t+dt)%LOOP}
   if(mode==='stairs'){stairsFrame(now,dt);return}
   if(mode==='steam'){steamFrame(now,dt);return}
   if(mode==='counter'){tableFrame(now,dt);return}
+  if(mode==='dock'){dockFrame(now,dt);return}
   const p=poseAt(t);
   let bounce=0,sway=0;
   if(t>17.6&&t<22.3){bounce=Math.sin(t*Math.PI*4)*0.035*p.arms;sway=Math.sin(t*Math.PI*2)*0.08*p.arms}
@@ -346,7 +400,7 @@ const sayTxt=[['*dwee-oo…*  (Top step first. Dirt falls down, not on my clean 
 function setEyes(p,now){
   const blink=(now/1000%4.7)<0.12;
   let ex=p.happy>0.6?'happy':p.curious>0.6?'squint':'round';let col=0xffb347;
-  const st=STATUS[statusMode];
+  const st=STATUS[(mode==='dock'&&dockStatus)||statusMode];
   if(st){ex=st[1];if(st[0]!==null)col=st[0];else{const h=(now/2000)%1;eyeM.color.setHSL(h,0.85,0.62)}}
   if(statusMode==='batcrit'&&(now/400|0)%2)ex='closed';
   if(!st||st[0]!==null)eyeM.color.setHex(col);
@@ -441,6 +495,40 @@ function steamFrame(now,dt){
 const TW=[[6.0,0.25,0.3,1.35],[7.2,0.25,0.3,1.35],[7.8,0.25,0.2,1.35],[8.4,0.25,0.34,1.35],[9.0,0.95,0.34,1.3],[9.4,0.95,0.2,1.3],[9.6,0.95,0.34,1.3],
  [10.2,0.25,0.36,1.42],[11.4,0.25,0.36,1.42],[11.8,0.25,0.07,1.45],[15.4,0.25,0.07,1.45],[17.6,0.25,0.07,1.45],[18.2,0.95,0.34,1.3],[18.6,0.95,0.2,1.3],[19.0,0.95,0.34,1.3],[19.6,0.25,0.34,1.35],[20.0,0.25,0.2,1.35],[20.4,0.25,0.34,1.35],[21.4,0.25,0.34,1.35]];
 function taTarget(u){if(u<=TW[0][0])return TW[0].slice(1);for(let i=0;i<TW.length-1;i++){const A=TW[i],B=TW[i+1];if(u<=B[0]){const k=ss((u-A[0])/(B[0]-A[0]));return[lerp(A[1],B[1],k),lerp(A[2],B[2],k),lerp(A[3],B[3],k)]}}return TW[TW.length-1].slice(1)}
+
+function dockFrame(now,dt){
+  const u=tdk,st=(a,b)=>clamp((u-a)/(b-a),0,1);
+  const zin=lerp(1.3,DZ+0.05,ss(st(0,4.5)));const zout=lerp(0,1.35,ss(st(24.5,27)));
+  const zc=zin+zout;
+  const tuck=ss(st(4.5,5.6))*(1-ss(st(23.4,24.4)));
+  const steps=[[4.5,'Backing onto his dock','*bip-bip-bip*  (Beep beep, reversing.)',null,-1],[5.6,'Guides + magnets line him up','*clunk*  (Locked in.)',null,-1],
+    [8.6,'Dust out: dock fan empties his bin','*fwoooosh*',  'bin',2],[11.8,'Dirty water out','*glug-glug*  (Ew. Gone.)','dirty',1],[13.2,'Quick rinse of his tank','*swish*',null,1],
+    [16.6,'Clean water in','*bloop-bloop*  (Fresh!)','water',0],[19.2,'Pads rinsed and warm-air dried','*whirr*',null,-1],[23.4,'Charging','*mmm-mmm*  (Nap time.)','charging',-1],
+    [24.4,'All set: tanks swapped, bin empty, battery full','*tweedle-wee!*','happy',-1],[27,'Back to work','*zoom!*',null,-1]];
+  const S=steps.find(([e])=>u<e)||steps[steps.length-1];
+  dockStatus=S[3]==='charging'?'charging':S[3]==='happy'?'happy':null;
+  bot.position.set(0,0,zc);bot.rotation.y=0;
+  const lowerY=lerp(0.6,0.225,tuck);lowerG.position.y=lowerY;lowerG.rotation.z=0;setLift(0);foldTA();upperG.rotation.z=0;
+  if(u<4.5||u>24.5)wheelRot+=dt*(u<4.5?-0.5:0.55)/WR;
+  face({tuck,shut:1-tuck,look:0,happy:u>23.4?1:0.3,curious:0.2,wink:0},now,0);
+  for(const L of limbs){const hipY=lowerY+L.my;let[a1,a2]=ik(0.3,-(hipY-WR));a1=lerp(a1,1.45,tuck);a2=lerp(a2,-2.95,tuck);
+    const rad=lerp(L.hr,0.3,tuck);L.root.position.set(rad*Math.sin(L.th),L.my,rad*Math.cos(L.th));
+    L.sh.rotation.z=a1;L.kn.rotation.z=a2;L.wr.rotation.z=-(a1+a2);setTele(L.T,0);L.hd=0;L.wheelG.position.set(0,0,0);L.wheelG.rotation.y=-L.phi;L.fingers.scale.setScalar(0.001);L.spin.rotation.x=wheelRot}
+  ports.forEach((r,i)=>{const on=S[4]===i;r.scale.setScalar(on?1.25+0.15*Math.sin(now/90):1);r.material.opacity=1});
+  pogos.forEach(g=>g.material.emissive.setHex(u>19.2&&u<23.4?0x3a2408+((now/300|0)%2)*0x221100:0x3a2408));
+  // levels
+  const dIn=ss(st(8.6,11.8)),rins=ss(st(11.8,13.2)),cIn=ss(st(13.2,16.6));
+  if(u<0.2){dustFill.scale.y=0.2}
+  dustFill.scale.y=0.2+0.6*ss(st(5.6,8.6));dustFill.position.y=0.52+0.05*dustFill.scale.y;
+  if(dockKind==='tanks'){dirtyW.scale.y=0.25+0.3*dIn+0.06*rins;cleanW.scale.y=0.8-0.08*rins-0.3*cIn}
+  else{bufW.scale.y=clamp(1-0.1*rins-0.6*cIn+0.7*ss(st(16.6,20)),0.15,1);valveH.rotation.z=u>16.6&&u<20?Math.PI/2:0}
+  tGlowLine.material.color.setHex(S[3]==='charging'?0x5cd67a:S[4]>=0?0x2f9bd6:0xffb347);
+  trayW.material.opacity=u>16.6&&u<19.2?0.85:0.5;
+  if(S[1]!==shown){phaseEl.textContent=S[1];sayEl.textContent='\u201c'+S[2]+'\u201d';shown=S[1]}
+  if(ctl)ctl.update();R.render(scene,cam);
+  ['body','arm','leg'].forEach(k=>tags[k].style.opacity='0');
+  requestAnimationFrame(frame);
+}
 function tableFrame(now,dt){
   const u=tcm;const st=(a,b)=>clamp((u-a)/(b-a),0,1);
   if(u<0.1){mug.position.copy(MUG0);spillM.opacity=1;crumbs.forEach(c=>c.scale.setScalar(1))}
@@ -486,15 +574,18 @@ function tableFrame(now,dt){
   for(const k2 in tags)tags[k2].style.opacity='0';
   requestAnimationFrame(frame);
 }
-function setMode(m){mode=m;document.getElementById('modeR').classList.toggle('on',m==='routine');document.getElementById('modeS').classList.toggle('on',m==='stairs');document.getElementById('modeT').classList.toggle('on',m==='steam');document.getElementById('modeC').classList.toggle('on',m==='counter');table.visible=m==='counter';mist.forEach(P=>P.m.visible=false);foldTA();tile.visible=stain.visible=m==='steam';steamer.visible=false;puffs.forEach(P=>P.b.visible=false);
+function setMode(m){mode=m;document.getElementById('modeR').classList.toggle('on',m==='routine');document.getElementById('modeS').classList.toggle('on',m==='stairs');document.getElementById('modeT').classList.toggle('on',m==='steam');document.getElementById('modeC').classList.toggle('on',m==='counter');document.getElementById('modeD').classList.toggle('on',m==='dock');table.visible=m==='counter';dock.visible=m==='dock';document.getElementById('dockBtns').style.display=m==='dock'?'contents':'none';dockStatus=null;mist.forEach(P=>P.m.visible=false);foldTA();tile.visible=stain.visible=m==='steam';steamer.visible=false;puffs.forEach(P=>P.b.visible=false);
   document.getElementById('routineBtns').style.display=m==='routine'?'contents':'none';
   stairs.visible=bigFloor.visible=m==='stairs';floor.visible=m!=='stairs';shown='';
   limbs.forEach(L=>{L.fh=undefined;L.hd=0});spongeG.visible=false;suds.forEach(q=>q.b.visible=false);
   if(m==='stairs'){ts=0;if(ctl){ctl.target.set(0,3.6,-3.9);ctl.autoRotate=false}cam.position.set(-3.3,4.3,-1.4)}
   else if(m==='counter'){tcm=0;bot.rotation.y=0;cam.position.set(3.3,3.9,-1.1);if(ctl){ctl.target.set(0.3,2.3,1.0);ctl.autoRotate=false}}
+  else if(m==='dock'){tdk=0;bot.rotation.y=0;cam.position.set(2.3,2.5,1.0);if(ctl){ctl.target.set(0,0.25,-1.15);ctl.autoRotate=false}}
   else if(m==='steam'){tsm=0;bot.position.set(0,0,0);bot.rotation.y=0;cam.position.set(2.5,1.5,2.6);if(ctl){ctl.target.set(0.35,0.35,0.6);ctl.autoRotate=false}}
   else{t=0;bot.position.set(0,0,0);bot.rotation.y=0;cam.position.set(2.6,1.9,3.1);if(ctl){ctl.target.set(0,0.5,0);ctl.autoRotate=playing}}}
-document.getElementById('modeR').onclick=()=>setMode('routine');document.getElementById('modeT').onclick=()=>setMode('steam');document.getElementById('modeC').onclick=()=>setMode('counter');document.getElementById('modeS').onclick=()=>setMode('stairs');
+document.getElementById('modeR').onclick=()=>setMode('routine');document.getElementById('modeT').onclick=()=>setMode('steam');document.getElementById('modeC').onclick=()=>setMode('counter');document.getElementById('modeS').onclick=()=>setMode('stairs');document.getElementById('modeD').onclick=()=>setMode('dock');
+function setDock(k){dockKind=k;tankMod.visible=k==='tanks';plumbMod.visible=k==='plumbed';document.getElementById('dkT').classList.toggle('on',k==='tanks');document.getElementById('dkP').classList.toggle('on',k==='plumbed');tdk=0;shown=''}
+document.getElementById('dkT').onclick=()=>setDock('tanks');document.getElementById('dkP').onclick=()=>setDock('plumbed');
 document.getElementById('modeR').classList.add('on');
 document.querySelectorAll('button.st').forEach(b=>b.onclick=()=>{statusMode=b.dataset.s;document.querySelectorAll('button.st').forEach(x=>x.classList.toggle('on',x===b))});
 const fit=()=>{const w=stage.clientWidth,h=stage.clientHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()};
