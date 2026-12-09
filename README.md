@@ -11,7 +11,7 @@ An original, fully autonomous, 3D-printed robot that vacuums, washes, scrubs and
 - **Shell:** glossy white soft-square (squircle) shell, about 13.4 in across, smooth everywhere with no sharp edges or visible screws.
 - **Face:** a black glass screen with two LED dot-matrix eyes, light-bar brows and coral cheeks. Eye color shows status: amber when all is well, green when charging, orange or red for low battery, teal-green when clean water is low, brown when the dirty tank is full, gray when the bin is full.
 - **Light lines:** thin LED strips around his waist, ring lips, screen edge and wheel hubs. They glow in the same color as his eyes.
-- **Paint job:** a warm gold double pinstripe under the face, a fine gold line on the lower body, and a "Comet" nameplate on his back.
+- **Paint job:** a warm gold double pinstripe under the face, a fine gold line on the lower body, and a gold "COMET" nameplate on his back.
 - **Height:** four telescoping rings take him from about 6.5 in tall (fits under furniture) up to about 24 in.
 - **Limbs:** six identical wheel-hand limbs mounted around the base, staggered high and low. Each wheel flips up to reveal four fingers and a palm suction cup. The telescoping forearms double as vacuum ducts.
 - **Tower arm:** a slim arm folds into a groove in the top deck and rises with the rings to reach counters and tables. Its tools are a rotating sponge, a spray and a microfiber pad.
@@ -52,9 +52,9 @@ To update the parts page after editing the spreadsheet: `python3 tools/build_par
 | `index.html` | Website home page (GitHub Pages) |
 | `app/` | Control app (`index.html`), current 3D model (`comet3d.html`), parts list page (`parts.html`), old concept (`comet3d-old.html`) |
 | `tools/` | Site build helpers |
-| `cad/` | Test-leg models (`build_stl.py`; `test_leg.scad` for reference) and valve + duct test (`build_valve_test.py`), all with manifold3d |
-| `stl/` | Print-ready parts: test leg and valve + duct test |
-| `gcode/` | Sliced files for the CR-6 SE SD card |
+| `cad/` | Test-leg models (`build_stl.py`; `test_leg.scad` for reference) valve + duct test (`build_valve_test.py`) and dock port test (`build_dock_port.py`), all with manifold3d; shared fit rules in `fits.py` |
+| `stl/` | Print-ready parts: test leg, valve + duct test, dock port test |
+| `gcode/` | Sliced files for the CR-6 SE SD card (PETG/TPU), plus `gcode/pla/` for PLA fit checks |
 | `firmware/` | ESP32 reflex-brain code (to come) |
 | `ros2/` | Jetson vision, voice and planning nodes (to come) |
 | `docs/` | Design notes, character sheet, test-leg build, parts list (`COMET_parts_list.xlsx`; live version in the Claude Sheet) |
