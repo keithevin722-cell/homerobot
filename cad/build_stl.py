@@ -113,5 +113,5 @@ print("servo snap arm strain %.1f%%" % (100 * snap_strain(wall - c, SNAP_CATCH, 
       "| motor tongue strain %.1f%%" % (100 * snap_strain(2.0, SNAP_CATCH, 14)))
 for name, f, mat in [("hip_bracket", hip, "PETG"), ("femur", femur, "PETG"), ("tibia", tibia, "PETG"),
                      ("wheel", wheel, "PETG"), ("tire_TPU", tire, "TPU")]:
-    t = export(f(), f"{out}/skitter_{name}.stl", mat)
+    t = export(f(), f"{out}/comet_{name}.stl", mat)
     print(name, t.is_watertight, np.round(t.extents, 1), round(t.volume / 1000, 1), "cm3")
