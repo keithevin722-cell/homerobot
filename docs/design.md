@@ -50,6 +50,10 @@ Each limb ends in a **wheel-hand**: a motorized wheel that flips up and tucks be
 - **Wheel mode:** wheel down, fingers folded flat around the hub. Fast, quiet driving on floors.
 - **Walk mode:** wheel tucked, fingers spread into a 4-point foot with TPU pads. Fingertips can hook a stair nose for extra grip; better on carpet edges and thresholds.
 - **Grab mode:** wheel tucked, fingers close around an object, so any limb can pick up pet toys, socks and the like. No separate gripper tool is needed.
+- **Pad mode (soft ground):** the wrist turns the wheel flat and locks it, so the wheel's side face becomes a broad foot, like a snowshoe. A 60 mm wheel face spreads his weight over about 28 cm², many times the area of the fingertips, so he doesn't sink in sand, mud, deep carpet or snow. He walks in pad mode (three feet always planted), and the fingers can spread around the pad for grip.
+  - **Getting unstuck:** if a wheel spins without moving him (wheel speed vs. camera and IMU), he stops, lifts that limb, switches to pad mode and walks out. Once he's on firm ground, he flips back to wheels.
+  - **Wheel face:** the outer face of the wheel gets a snap-on TPU pad cap with shallow cleats, which covers the spoke windows so mud can't pack in. The current test wheel prints without it.
+  - **After soft ground:** he rinses at the dock before driving indoors.
 - **Fingers:** tendon-driven. One small servo per hand closes all four together (underactuated, so they wrap around odd shapes), and springs open them. Soft TPU fingertip pads wipe clean.
 - **Flip:** one small servo per limb swings the wheel up or down and locks it in both positions.
 - **Tools:** the tool connector sits on the back of the palm plate, so a hand can still lock onto a nozzle or brush from the carousel.
