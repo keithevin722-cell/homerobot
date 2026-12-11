@@ -30,6 +30,7 @@ Everything is stored in this repo and hosted with GitHub Pages: **https://keithe
 | Design notes | https://keithevin722-cell.github.io/homerobot/docs/design | `docs/design.md` |
 | Character sheet | https://keithevin722-cell.github.io/homerobot/docs/character | `docs/character.md` |
 | Valve + duct test | https://keithevin722-cell.github.io/homerobot/docs/valve-test | `docs/valve-test.md` |
+| Build log (photos) | https://keithevin722-cell.github.io/homerobot/docs/build-log | `docs/build-log.md` |
 | Dock (base station) | https://keithevin722-cell.github.io/homerobot/docs/dock | `docs/dock.md` |
 | Fits & snap rules | https://keithevin722-cell.github.io/homerobot/docs/fits | `docs/fits.md` |
 
@@ -60,4 +61,4 @@ To update the parts page after editing the spreadsheet: `python3 tools/build_par
 | `docs/` | Design notes, character sheet, test-leg build, parts list (`COMET_parts_list.xlsx`; live version in the Claude Sheet) |
 
 ## Status
-Design phase. The test leg is printing now; the valve + duct test (`docs/valve-test.md`) and the dock port test (`docs/dock.md`) are ready to print next. See `docs/design.md`.
+Building. The first wheel and tire are printed (see `docs/build-log.md`); the rest of the test leg is next; the valve + duct test (`docs/valve-test.md`) and the dock port test (`docs/dock.md`) are ready to print next. See `docs/design.md`.
