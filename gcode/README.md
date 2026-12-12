@@ -13,12 +13,12 @@ Copy these to the SD card and print from the printer's menu. Run the printer's a
 | SK_WHEEL.gcode | PETG | ~2.0 h | ~28 g |
 | SK_TIRE_TPU.gcode | TPU 95A | ~1.0 h | ~12 g |
 
-PETG: 240°C / bed 80°C, 0.2 mm, 4 walls, 4 top/bottom, 25% gyroid, 45 mm/s.
-TPU: 225°C / bed 50°C, 0.2 mm, 3 walls, 20% gyroid, 20 mm/s, retraction off.
+PETG: 240°C / bed 80°C, 0.008 in (0.2 mm) layers, 4 walls, 4 top/bottom, 25% gyroid, 1.8 in/s (45 mm/s).
+TPU: 225°C / bed 50°C, 0.008 in (0.2 mm) layers, 3 walls, 20% gyroid, 0.8 in/s (20 mm/s), retraction off.
 
 Checked: every move inside the 235 × 235 bed, max Z matches each part, heaters off at the end, header time/filament/bounds filled in.
-Servo pockets: Feetech STS3215 (45.2 × 24.7 × 35 mm). Horn holes are radial slots for the M3 horn screws (fit bolt circles 11–20 mm).
-Wheel: 3 mm D-shaft bore for a Pololu micro metal gearmotor; tire is a 1 mm stretch fit on the hub.
+Servo pockets: Feetech STS3215 (1.78 × 0.97 × 1.38 in). Horn holes are radial slots for the M3 horn screws (fit bolt circles 0.43–0.79 in).
+Wheel: 0.12 in (3 mm) D-shaft bore for a Pololu micro metal gearmotor; tire is a 0.04 in stretch fit on the hub.
 
 ## Valve + duct test (prototype 2)
 Prints the vacuum test pieces; see `docs/valve-test.md` for assembly and tests.
@@ -28,7 +28,7 @@ Prints the vacuum test pieces; see `docs/valve-test.md` for assembly and tests.
 | SK_VALVE_TEST_PETG.gcode | PETG | ~7.7 h | ~101 g |
 | SK_VALVE_TEST_TPU.gcode | TPU 95A | ~36 min | ~5 g |
 
-Same PETG and TPU settings as above. Checked: every move inside the bed, max Z matches the tallest part (90 mm duct and 60 mm tube), heaters off at the end, header filled in.
+Same PETG and TPU settings as above. Checked: every move inside the bed, max Z matches the tallest part (3.5 in duct and 2.4 in tube), heaters off at the end, header filled in.
 
 ## Dock port test
 Checks that COMET's base ports seal on the dock and don't drip when he leaves; see `docs/dock.md`.
@@ -40,4 +40,4 @@ Checks that COMET's base ports seal on the dock and don't drip when he leaves; s
 
 PLA fit-check version: `pla/PLA_DOCK_PORT.gcode`.
 
-All files sliced with the first layer pulled in 0.15 mm (`xy_offset_layer_0`) to stop elephant's foot spoiling the fits.
+All files sliced with the first layer pulled in 0.006 in (0.15 mm, `xy_offset_layer_0`) to stop elephant's foot spoiling the fits.

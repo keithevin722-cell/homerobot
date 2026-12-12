@@ -1,6 +1,6 @@
 # Test wheel-leg (prototype 1, v2: snap-fit)
 
-Goal: prove that a simplified version of one of Comet's six base limbs (hip + knee + wheel) can carry its share of the body and place its foot on a step up to 210 mm rise.
+Goal: prove that a simplified version of one of Comet's six base limbs (hip + knee + wheel) can carry its share of the body and place its foot on a step up to 8.3 in rise.
 The full limb adds hip yaw, a wrist, a telescoping forearm, and the flip-up wheel-hand with four fingers. Those come after this test passes.
 
 ## Print (CR-6 SE)
@@ -10,10 +10,10 @@ Ready-to-print G-code (v2) is in `gcode/` (see `gcode/README.md`); STLs are in `
 | hip_bracket | PETG | servo cradle: the hip servo drops in and two flex hooks snap over its ears |
 | femur | PETG | print flat; knee servo snaps into the same kind of cradle at the far end |
 | tibia | PETG | print flat; the wheel motor slides in from the back and a roof tongue clicks behind it |
-| wheel | PETG | spoked hub; presses onto the 3 mm D-shaft (grub screw optional) |
-| tire | TPU 95A | 1 mm stretch fit on the hub; slow (20 mm/s), no retraction |
+| wheel | PETG | spoked hub; presses onto the 0.12 in (3 mm) D-shaft (grub screw optional) |
+| tire | TPU 95A | 0.04 in stretch fit on the hub; slow (0.8 in/s), no retraction |
 
-PETG: 240 °C / bed 80 °C, 0.2 mm, 4 walls, 25% gyroid. Total about 121 g PETG + 12 g TPU and about 10 h of printing.
+PETG: 240 °C / bed 80 °C, 0.008 in (0.2 mm) layers, 4 walls, 25% gyroid. Total about 121 g PETG + 12 g TPU and about 10 h of printing.
 All parts are sized for after they cool and use the allowances in `docs/fits.md`.
 
 **Snap-together (v2):** both servos snap in (the ear screw holes are still there as an optional backup), and the motor snaps in. Only the servo horn screws remain, because they carry the joint torque.
@@ -21,13 +21,13 @@ All parts are sized for after they cool and use the allowances in `docs/fits.md`
 To change dimensions, edit `cad/build_stl.py` (manifold3d) and run `cd cad && python3 build_stl.py ../stl`. `cad/test_leg.scad` is the original OpenSCAD reference.
 
 ## Parts for one leg
-- 2× Feetech STS3215 serial-bus servo (45.2 × 24.7 × 35 mm) + a bus driver board
-- 1× Pololu micro metal gearmotor (3 mm D shaft, 12 V, ~100–200 RPM) + DRV8833 motor driver
+- 2× Feetech STS3215 serial-bus servo (1.78 × 0.97 × 1.38 in) + a bus driver board
+- 1× Pololu micro metal gearmotor (0.12 in / 3 mm D shaft, 12 V, ~100–200 RPM) + DRV8833 motor driver
 - ESP32 dev board, 12 V supply or a 4S pack with a 12 V buck converter, M3 screws (horn screws go in the radial slots)
 
 ## Test plan
 1. Snap a servo into the hip bracket first: press it straight down until both hooks click over the ears. To release it, push the hooks outward with a fingernail. If anything is tight or loose, measure it and update `cad/build_stl.py`.
 2. Mount the hip bracket to a board with the leg hanging free. Sweep the hip and knee, and check the range and that nothing collides.
 3. Add a 0.65 kg weight (about 1/6 of the robot, since he stands on up to six limbs) above the hip. Check that the servos hold position without overheating.
-4. Place a 210 mm block: script the step trajectory. The foot must land fully on top.
+4. Place an 8.3 in block: script the step trajectory. The foot must land fully on top.
 5. Drive the wheel on carpet and wood. Check grip and stall current.

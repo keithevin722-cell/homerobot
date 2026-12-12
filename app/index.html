@@ -74,7 +74,7 @@ input[type=range]{width:100%;accent-color:var(--cu);height:32px}
       <div class="stat"><b id="sBat">100%</b><span>Battery</span></div>
       <div class="stat"><b id="sState">Docked</b><span>Status</span></div>
       <div class="stat"><b id="sWhere">Hallway</b><span>Location</span></div>
-      <div class="stat"><b id="sArea">0 m²</b><span>Cleaned today</span></div>
+      <div class="stat"><b id="sArea">0 ft²</b><span>Cleaned today</span></div>
     </div>
     <div class="btns">
       <button class="go" id="bStart">Clean whole home</button>
@@ -219,7 +219,7 @@ function drawTools(){$("tools").innerHTML=tools.map((t,i)=>`<button class="tool 
   $("tools").querySelectorAll(".tool").forEach(b=>b.onclick=()=>{st.tool=+b.dataset.i;drawTools();log("Swapped to "+tools[st.tool][0]);say("Click, twist, locked. "+tools[st.tool][0]+" on.","focus")})}
 function drawMeters(){const m=[["Battery",st.bat,st.bat<25?"#e24b4a":"var(--ok)"],["Dust bin",st.bin,st.bin>80?"#e24b4a":"var(--cu)"],["Clean water",st.clean,"var(--water)"],["Dirty water",st.dirty,st.dirty>80?"#e24b4a":"#7b6a58"]];
   $("meters").innerHTML=m.map(x=>`<div class="meter"><div class="lab"><span>${x[0]}</span><span>${Math.round(x[1])}%</span></div><div class="bar"><i style="width:${x[1]}%;background:${x[2]}"></i></div></div>`).join("");
-  $("sBat").textContent=Math.round(st.bat)+"%";$("sArea").textContent=Math.round(st.area)+" m²";status()}
+  $("sBat").textContent=Math.round(st.bat)+"%";$("sArea").textContent=Math.round(st.area*10.764)+" ft²";status()}
 function drawSched(){$("sched").innerHTML=st.sched.map((s,i)=>`<li><time>${esc(s[0].split(" ").pop())}</time><span>${esc(s[0].split(" ").slice(0,-1).join(" "))} · ${esc(s[1])} <button style="min-height:32px;padding:0 10px;font-size:13px;margin-left:6px" data-i="${i}" aria-label="Remove">Remove</button></span></li>`).join("")||"<li><time>—</time><span>No schedules yet</span></li>";
   $("sched").querySelectorAll("button").forEach(b=>b.onclick=()=>{st.sched.splice(+b.dataset.i,1);save();drawSched()})}
 const route={"Ground floor":["Hallway","Kitchen","Living room","Dining","Stairs"],"Upstairs":["Landing","Bedroom","Office","Guest room","Bathroom"]};

@@ -8,12 +8,12 @@ Goal: before printing whole limbs, prove that printed parts can hold vacuum and 
 | `gcode/SK_VALVE_TEST_PETG.gcode` | PETG | ~7.7 h | ~101 g | duct outer, duct inner, duct cap, pinch body, plunger, cam, axle pin, segment A, segment B |
 | `gcode/SK_VALVE_TEST_TPU.gcode` | TPU 95A | ~36 min | ~5 g | wiper ring, pinch tube, duckbill, air seal ring, water seal ring |
 
-PETG: 240 °C / bed 80 °C, 0.2 mm, 4 walls, 25% gyroid. TPU: 225 °C / bed 50 °C, 20 mm/s, 3 walls, retraction off.
+PETG: 240 °C / bed 80 °C, 0.008 in (0.2 mm) layers, 4 walls, 25% gyroid. TPU: 225 °C / bed 50 °C, 0.8 in/s, 3 walls, retraction off.
 No supports needed. Sized for after cooling, with the allowances in `docs/fits.md`. STLs are in `stl/valve_*.stl`; the CAD is `cad/build_valve_test.py`.
 
 ## Also needed
 - A hand vacuum pump with a gauge (a "brake bleeder" pump, about $20) or a shop vac
-- A short piece of 10 mm ID silicone tube to join the pump to the pinch tube (or tape)
+- A short piece of 3/8 in (10 mm) ID silicone tube to join the pump to the pinch tube (or tape)
 - Hobby knife (to cut the duckbill slit)
 
 ## Assemble
@@ -21,7 +21,7 @@ No supports needed. Sized for after cooling, with the allowances in `docs/fits.m
 2. **Pinch valve:** push the TPU tube through the channel in the pinch body so the same length sticks out both ends. Drop the plunger into the square hole (rounded tip down). Put the cam between the two cheeks and push the printed axle pin through until its split tip clicks out the far side (squeeze the tip to remove it).
    - Lever horizontal one way: **open**. Flip it over the top to the other side: **pinched shut**.
 3. **Segment joint:** drop the large TPU ring into the groove around the big (air) channel on segment A, and the small ring around the small (water) channel. Set segment B on top, sealing face down, and press until both side arms click into its recesses.
-4. **Duckbill:** cut a 7 mm slit across the flat tip with a fresh blade. Push the duckbill over one end of the pinch tube.
+4. **Duckbill:** cut a 1/4 in slit across the flat tip with a fresh blade. Push the duckbill over one end of the pinch tube.
 
 ## Tests
 1. **Duct seal:** push the tapered end into a shop-vac hose (1.25 in cuff) or the hand pump. Cover the top of the inner tube with your palm. Slide the inner tube in and out. It should slide smoothly and you should feel steady suction with no hiss at the wiper. With the gauge, aim to lose **less than 15%** versus the pump on a capped hose.

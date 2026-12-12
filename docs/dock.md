@@ -67,8 +67,8 @@ This test checks that COMET's ports seal on the dock and stay dry when they sepa
   - **Dock plate:** two nozzles with face-ring grooves, side hose barbs, magnet pockets and pogo-pin pockets
   - **TPU:** 2 duckbills and 2 face rings
 - **You'll also need:**
-  - 4 disc magnets, 8 × 3 mm (press them in, opposite poles facing)
-  - 50 cm of 8 mm ID silicone tubing
+  - 4 disc magnets, 5/16 × 1/8 in (sold as 8 × 3 mm) (press them in, opposite poles facing)
+  - 20 in of 5/16 in ID silicone tubing (sold as 8 mm ID)
   - a syringe or the hand pump
 - **Test steps:**
   1. Fit the face rings and duckbills (slit the duckbill tips first).
@@ -76,4 +76,4 @@ This test checks that COMET's ports seal on the dock and stay dry when they sepa
   3. Push water into the dock-side IN barb. It should flow up and out of the COMET plate's IN barb.
   4. Suck on the dock-side OUT barb. Water poured into the COMET OUT barb should be pulled through.
   5. Lift the COMET plate off. Neither port should drip, and the face rings should leave no puddle.
-- **Pass:** it seals with the plate's weight plus the magnets, there are no drips on separation, and the cones self-center from 3 mm off.
+- **Pass:** it seals with the plate's weight plus the magnets, there are no drips on separation, and the cones self-center from 1/8 in off.

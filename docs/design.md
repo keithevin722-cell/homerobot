@@ -10,16 +10,16 @@ Comet cleans every floor in the house, not just the stairs: all rooms, hallways,
 ## Body shape: soft square
 - Squircle (superellipse, n≈4) footprint: square-ish, but every corner and edge is rounded and nothing is sharp. About 13.4 in across the upper shell and about 12 in across the lower shell.
 - The flat front face carries the black screen face. The face sits between the two front limbs.
-- The shell and rings are larger than the CR-6 SE bed (235 mm), so they print in sections that **snap together** with hidden clips and alignment pins (no glue, so he can be taken apart). See `docs/fits.md`.
+- The shell and rings are larger than the CR-6 SE bed (9.25 in), so they print in sections that **snap together** with hidden clips and alignment pins (no glue, so he can be taken apart). See `docs/fits.md`.
 
 ## Smooth everywhere (styling rule)
-- **Shape:** a squarish box with generously rounded corners and edges (≈15–20 mm corner radius, soft fillets on every edge). It still reads as a box, but nothing is sharp.
+- **Shape:** a squarish box with generously rounded corners and edges (≈0.6–0.8 in corner radius, soft fillets on every edge). It still reads as a box, but nothing is sharp.
 - **Tucked limbs close flush:** each limb folds into a fitted pocket, and its outer panel is shaped to match the shell, so shell mode is one smooth, unbroken box.
 - **Sensor dome retracts flush** into the top deck in shell mode and rises when he's active.
 - **Touchscreen under flush glass**, with no bezel lip. **The stop button sits flush** in a slightly recessed ring, so it can't be bumped by accident but leaves no bump.
 - **Doors and seams:** flush panels, hidden hinges, tight even gaps. No exposed screws (they go in from inside or under covers).
 - **Light lines:** LED strips under frosted diffusers, set flush in printed channels (see `docs/character.md`).
-- **Printing:** fillets on all CAD edges, 0.12–0.16 mm layers on visible shell parts, light sanding, primer and gloss white.
+- **Printing:** fillets on all CAD edges, 0.005–0.006 in layers on visible shell parts, light sanding, primer and gloss white.
 
 ## Body lift: 4 telescoping rings
 - The body is about 6.5 in tall collapsed (drives under couches and beds) and about 24 in fully up. With the tower arm, reach is about 40 in (kitchen counters, tables, desks).
@@ -50,7 +50,7 @@ Each limb ends in a **wheel-hand**: a motorized wheel that flips up and tucks be
 - **Wheel mode:** wheel down, fingers folded flat around the hub. Fast, quiet driving on floors.
 - **Walk mode:** wheel tucked, fingers spread into a 4-point foot with TPU pads. Fingertips can hook a stair nose for extra grip; better on carpet edges and thresholds.
 - **Grab mode:** wheel tucked, fingers close around an object, so any limb can pick up pet toys, socks and the like. No separate gripper tool is needed.
-- **Pad mode (soft ground):** the wrist turns the wheel flat and locks it, so the wheel's side face becomes a broad foot, like a snowshoe. A 60 mm wheel face spreads his weight over about 28 cm², many times the area of the fingertips, so he doesn't sink in sand, mud, deep carpet or snow. He walks in pad mode (three feet always planted), and the fingers can spread around the pad for grip.
+- **Pad mode (soft ground):** the wrist turns the wheel flat and locks it, so the wheel's side face becomes a broad foot, like a snowshoe. A 2.4 in wheel face spreads his weight over about 4.4 in², many times the area of the fingertips, so he doesn't sink in sand, mud, deep carpet or snow. He walks in pad mode (three feet always planted), and the fingers can spread around the pad for grip.
   - **Getting unstuck:** if a wheel spins without moving him (wheel speed vs. camera and IMU), he stops, lifts that limb, switches to pad mode and walks out. Once he's on firm ground, he flips back to wheels.
   - **Wheel face:** the outer face of the wheel gets a snap-on TPU pad cap with shallow cleats, which covers the spoke windows so mud can't pack in. The current test wheel prints without it.
   - **After soft ground:** he rinses at the dock before driving indoors.
@@ -62,7 +62,7 @@ Each limb ends in a **wheel-hand**: a motorized wheel that flips up and tucks be
 - **Cost:** 2 extra small servos per limb (12 total), about 40 g more per limb (the valves are printed; see below).
 
 ### Telescoping forearms (reach under furniture)
-- Each limb's forearm has 2–3 nested stages that slide out (about +150–200 mm of reach), driven by a small motor and a printed rack inside the stages (or a cable reel). They stay put when unpowered.
+- Each limb's forearm has 2–3 nested stages that slide out (about +6–8 in of reach), driven by a small motor and a printed rack inside the stages (or a cable reel). They stay put when unpowered.
 - **The forearm IS the air duct:** the stages are hollow tubes nested inside each other, like a telescoping vacuum wand. A soft TPU wiper ring at each stage joint seals well enough; small leaks are fine.
 - **Water:** fixed segments carry water in sealed internal channels. Only across the sliding forearm stages does water run in a coiled, spring-style tube (like a phone cord), since a sliding water seal would drip.
 - **Wires:** a coiled cable inside, same as the water line, for the hand's servos and fingertip sensors.
@@ -75,7 +75,7 @@ Each limb ends in a **wheel-hand**: a motorized wheel that flips up and tucks be
 - **Rotary selector valve (body):** a printed plug valve under the carousel routes the vacuum to the main nozzle, the limb 1–6 palms, the tower arm palm, or the dirty-water tank. One small servo turns it.
 - **Check valves (water):** printed TPU duckbill valves on the clean and dirty tanks, so they can't spill in a fall (protect mode).
 - **Air parts (vacuum, palm suction):** small leaks are OK because a strong, high-flow blower makes up for them. Print normally (PETG, 3–4 walls, 30–40% infill); only the valve seats need to be smooth.
-- **Water parts must stay sealed** because they sit near electronics: PETG at 100% infill, 4+ walls, ~245 °C, 0.15 mm layers, and a thin epoxy coat inside. TPU 95A for seals, sleeves and flexures.
+- **Water parts must stay sealed** because they sit near electronics: PETG at 100% infill, 4+ walls, ~245 °C, 0.006 in layers, and a thin epoxy coat inside. TPU 95A for seals, sleeves and flexures.
 - Leak budget: aim for under 15% suction loss from the ducts so battery runtime and noise stay reasonable.
 
 ## Tool carousel (inside the body)
@@ -90,15 +90,15 @@ Each limb ends in a **wheel-hand**: a motorized wheel that flips up and tucks be
 ## Stairs: adapt to any step
 Comet measures every step himself (depth camera + downward ToF) and adapts his leg motion. No fixed stair size is programmed in.
 Design envelope (covers US code stairs plus older and steeper homes):
-- Rise: 100–210 mm (code max ~196 mm / 7.75 in)
-- Run: 230–330 mm (code min ~254 mm / 10 in); also handles nosing overhang up to ~32 mm
-- Width: 600 mm+
+- Rise: 4–8.3 in (code max 7.75 in)
+- Run: 9–13 in (code min 10 in); also handles nosing overhang up to ~1.25 in
+- Width: 24 in+
 - Surfaces: carpet, hardwood, tile, painted. Open-riser stairs are detected and handled slowly.
 - Also: thresholds, rug edges, single steps between rooms, landings and winder (turning) steps.
 Per step: measure rise/run/nosing → plan foot placement → step → verify with the IMU → clean the tread → next.
 For an unknown or out-of-range step, he stops, alerts the app, and does not attempt it.
 
-Footprint: the body never needs to sit on a single tread. Comet stands on his legs (body about 4.3 in / 11 cm above the steps) with his feet spread across the two steps below the one he's cleaning, so the ~13.4 in (34 cm) shell is fine.
+Footprint: the body never needs to sit on a single tread. Comet stands on his legs (body about 4.3 in above the steps) with his feet spread across the two steps below the one he's cleaning, so the ~13.4 in (34 cm) shell is fine.
 
 ### Stair cleaning method: work from the step below
 1. Climb to the top without cleaning (or start at the top landing).
@@ -142,7 +142,7 @@ Footprint: the body never needs to sit on a single tread. Comet stands on his le
 - **Power reality:** steam is power-hungry. About 150 W from the 4S pack costs about 2–3% battery per spot, with ~20–30 s of heat-up. It's not for whole-floor steaming. Optionally, top up the battery at the dock afterward.
 - **Floors:** sealed tile, stone, vinyl and carpet spots only. **Never on hardwood, laminate or unsealed floors** (steam warps them). The floor type comes from the map and camera.
 - **Safety (pets and people):**
-  - Steam only when the camera and lidar see no pet or person within ~1 m; stop instantly if one approaches.
+  - Steam only when the camera and lidar see no pet or person within ~3 ft; stop instantly if one approaches.
   - The nozzle points down only, shielded by the brush ring, never above floor level.
   - Thermal fuse + temperature sensor on the heater; auto-off after 30 s per burst.
   - Protect mode (fall or tip): the heater is cut instantly and the steam valve closes.
@@ -203,7 +203,7 @@ Comet tucks into one smooth, closed box: limbs fold under, the tower arm lies fl
 
 ## Targets
 - Total mass about 3.5–4 kg with a full water tank (to be re-checked for six limbs + tower arm)
-- Step time 30–60 s; floor speed ~0.3 m/s
+- Step time 30–60 s; floor speed ~1 ft/s
 
 ## Design history (superseded)
 - v1: four 2-DOF wheel-legs + one arm on a box body. v2: four identical swap-limbs, balancing on two. v3: one-stage telescoping body + internal carousel. v4/v5: six limbs incl. two shoulder arms on the upper shell, 2-ring lift, graphite/copper then earth-tone styling. All replaced by the current design above.

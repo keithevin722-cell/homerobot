@@ -10,7 +10,7 @@ These are the same v2 parts sliced for PLA, so you can check fits and snaps now:
 | PLA_VALVE_TEST.gcode | ~7.7 h | ~98 g |
 | PLA_DOCK_PORT.gcode | ~6.9 h | ~93 g |
 
-PLA: 205 °C (210 °C first layer) / bed 60 °C, 0.2 mm, 4 walls, 25% gyroid, 50 mm/s.
+PLA: 205 °C (210 °C first layer) / bed 60 °C, 0.008 in (0.2 mm) layers, 4 walls, 25% gyroid, 2 in/s (50 mm/s).
 
 **What PLA is good for:** checking that the servos, motor, cam pin, duct cap and segments snap together and slide right, and dry-testing the leg motion.
 **What it isn't good for:**

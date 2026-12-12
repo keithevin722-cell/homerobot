@@ -36,7 +36,7 @@ An original home robot: a sleek, glossy white soft-square shell, a black screen 
 ## Light lines (futuristic styling)
 - Thin LED strips under frosted diffusers run around the waist, every ring lip, the screen edge, the sensor ring, the feeler tips and the wheel hubs.
 - They glow in the **same color as his eyes**, so his status shows from any angle, and they gently "breathe".
-- Build: 5 mm addressable LED strip (WS2812B/SK6812) in printed channels with a frosted or opal PETG or acrylic cover.
+- Build: 3/16 in (5 mm) addressable LED strip (WS2812B/SK6812) in printed channels with a frosted or opal PETG or acrylic cover.
 
 ## Paint job: pinstripe
 - A warm gold double pinstripe (one bold line, one fine line) wraps around the upper shell just under the face screen.
