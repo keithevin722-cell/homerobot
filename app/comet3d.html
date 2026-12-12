@@ -72,7 +72,7 @@ ul{margin:0;padding-left:18px}li{margin:4px 0}
       <tr><td>High reach</td><td>Tower arm, body up</td><td class="n">≈ 40 in with the tower arm</td></tr>
       <tr><td>Side reach</td><td>Any limb out along the floor</td><td class="n">≈ 50 cm from his rim</td></tr>
     </tbody></table>
-    <p style="color:var(--mute);font-size:14px;margin:10px 0 0"><b>Dock demo:</b> he backs onto his dock; guide rails and magnets line him up over three sealed floor ports. The dock empties his dust bin, draws out his dirty water, rinses and refills his clean water, dries his pads, and charges him. Switch between the <b>tank module</b> (two slide-out jugs) and the <b>plumbed module</b> (water line + drain). <b>Table demo:</b> outriggers out, 4 rings up, then the tower arm unfolds from his top to move the mug aside, mist, scrub, dry, and put the mug back. Counters work the same way from a taller stance. All six walking limbs mount evenly around the bottom ring, 60° apart at the same height. <b>Steam demo:</b> he finds a stuck-on spot on sealed tile, checks for pets, steams it in short bursts, swaps to the sponge and scrubs it clean. <b>Stairs demo:</b> he cleans top-down, vacuuming each step with one front hand while a spinning sponge in the other lightly scrubs the riser, standing on the steps below the one he's cleaning (10&quot; deep, 7.75&quot; tall steps, to scale). The face sits between the two front limbs. In shell mode his screen goes dark, so his face disappears into the smooth white shell. Concept numbers only.</p>
+    <p style="color:var(--mute);font-size:14px;margin:10px 0 0"><b>Dock demo:</b> he backs onto his dock; guide rails and magnets line him up over three sealed floor ports. The dock empties his dust bin, draws out his dirty water, rinses and refills his clean water, dries his pads, and charges him. Switch between the <b>tank module</b> (two slide-out jugs) and the <b>plumbed module</b> (water line + drain). <b>Table demo:</b> all six legs swing out as outriggers, 4 rings up, then the tower arm unfolds from his top to move the mug aside, mist, scrub, dry, and put the mug back. Counters work the same way from a taller stance. All six walking limbs mount evenly around the bottom ring, 60° apart at the same height. <b>Steam demo:</b> he finds a stuck-on spot on sealed tile, checks for pets, steams it in short bursts, swaps to the sponge and scrubs it clean. <b>Stairs demo:</b> he cleans top-down, vacuuming each step with one front hand while a spinning sponge in the other lightly scrubs the riser, standing on the steps below the one he's cleaning (10&quot; deep, 7.75&quot; tall steps, to scale). The face sits between the two front limbs. In shell mode his screen goes dark, so his face disappears into the smooth white shell. Concept numbers only.</p>
   </section>
   <section class="card"><h2>Why round?</h2>
     <ul>
@@ -538,7 +538,7 @@ function tableFrame(now,dt){
   const grip=(u>=7.8&&u<9.4)||(u>=18.6&&u<20.0);
   const tool=u>=9.6&&u<11.4?'spray':u>=11.4&&u<15.4?'sponge':u>=15.4&&u<17.6?'pad':'fingers';
   const happy=u>23?1:0.3;
-  const labels=[[2.5,'Rolling up to the table','*bip-bip*  (Table time!)'],[4.2,'Outriggers out','*clunk-clunk*  (Feet wide.)'],[6.0,'Tower up (4 rings)','*whoooo-eep!*'],[7.2,'Tower arm unfolds','*click-whirr*'],[9.6,'Clearing: mug moved aside','*bip?*  (Mind if I borrow this?)'],[11.4,'Misting the spill','*pshh-pshh*'],[15.4,'Scrubbing with the sponge','*swish-swish*'],[17.6,'Drying with microfiber','*squeak-squeak*'],[20.4,'Putting the mug back','*bip.*  (Right where you left it.)'],[23,'Folding up','*brrt-brrt*'],[26,'Table: spotless','*tweedle-wee!*  (You\u2019re welcome.)']];
+  const labels=[[2.5,'Rolling up to the table','*bip-bip*  (Table time!)'],[4.2,'All six outriggers out','*clunk-clunk*  (Feet wide.)'],[6.0,'Tower up (4 rings)','*whoooo-eep!*'],[7.2,'Tower arm unfolds','*click-whirr*'],[9.6,'Clearing: mug moved aside','*bip?*  (Mind if I borrow this?)'],[11.4,'Misting the spill','*pshh-pshh*'],[15.4,'Scrubbing with the sponge','*swish-swish*'],[17.6,'Drying with microfiber','*squeak-squeak*'],[20.4,'Putting the mug back','*bip.*  (Right where you left it.)'],[23,'Folding up','*brrt-brrt*'],[26,'Table: spotless','*tweedle-wee!*  (You\u2019re welcome.)']];
   const L_=labels.find(([e])=>u<e)||labels[labels.length-1];
   bot.position.set(0,0,zc);bot.rotation.y=0;
   const lowerY=lerp(0.6,0.8,out);lowerG.position.y=lowerY;lowerG.rotation.z=0;setLift(lift);upperG.rotation.z=0;
@@ -546,9 +546,8 @@ function tableFrame(now,dt){
   if(u<2.5||u>23)wheelRot+=dt*(u<2.5?0.53:-0.53)/WR;
   for(const L of limbs){const hipY=lowerY+L.my;
     let a1,a2,ext=0;
-    if(L.role==='front'){const[i1,i2]=ik(0.3,-(hipY-WR));a1=lerp(i1,1.45,out);a2=lerp(i2,-2.95,out);
-      const r=lerp(L.hr,0.3,out);L.root.position.set(r*Math.sin(L.th),L.my,r*Math.cos(L.th))}
-    else{const rf=lerp(0.3,0.95,out),dy=-(hipY-WR),d=Math.hypot(rf,dy);ext=clamp(d-(L1+L2-0.03),0,0.66);[a1,a2]=ik(rf,dy,L2+ext);
+    {   // all six limbs plant as outriggers
+const rf=lerp(0.3,0.95,out),dy=-(hipY-WR),d=Math.hypot(rf,dy);ext=clamp(d-(L1+L2-0.03),0,0.66);[a1,a2]=ik(rf,dy,L2+ext);
       L.root.position.set(L.hr*Math.sin(L.th),L.my,L.hr*Math.cos(L.th))}
     L.sh.rotation.z=a1;L.kn.rotation.z=a2;L.wr.rotation.z=-(a1+a2);setTele(L.T,ext/0.66);
     L.hd=0;L.wheelG.position.set(0,0,0);L.wheelG.rotation.y=-L.phi;L.fingers.scale.setScalar(0.001);L.spin.rotation.x=wheelRot;
