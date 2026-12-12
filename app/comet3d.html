@@ -43,7 +43,7 @@ ul{margin:0;padding-left:18px}li{margin:4px 0}
 </head>
 <body>
 <a class="homelink" href="../" style="position:fixed;top:10px;right:12px;z-index:50;font:600 13px Inter,system-ui,sans-serif;color:#c8964f;background:rgba(20,20,22,.55);padding:5px 10px;border-radius:999px;text-decoration:none">Comet home</a>
-<header><h1>COMET</h1><p><b>Cleaning &amp; Organizing Multi-floor, Extendable &amp; Tough.</b> Sleek and futuristic: glossy white shell, rounded limbs, light lines that glow in his eye color, plus a warm gold double pinstripe and a gold COMET nameplate on his back. Black screen face with two LED dot eyes that change color with his mood and status. A soft squarish shell (rounded square, no sharp edges) with six identical limbs spaced evenly around him. All glossy white, smooth everywhere.</p></header>
+<header><h1>COMET</h1><p><b>Cleaning &amp; Organizing Multi-floor, Extendable &amp; Tough.</b> Sleek and futuristic: glossy white shell, rounded limbs, light lines that glow in his eye color, plus a warm gold double pinstripe on the upper shell and a gold COMET nameplate on his back. Black screen face with two LED dot eyes that change color with his mood and status. A soft squarish shell (rounded square, no sharp edges) with six identical limbs spaced evenly around him. All glossy white, smooth everywhere.</p></header>
 <div class="stage" id="stage">
   <div class="phase" id="phase">Shell mode</div>
   <div class="say" id="say">…</div>
@@ -72,7 +72,7 @@ ul{margin:0;padding-left:18px}li{margin:4px 0}
       <tr><td>High reach</td><td>Tower arm, body up</td><td class="n">≈ 40 in with the tower arm</td></tr>
       <tr><td>Side reach</td><td>Any limb out along the floor</td><td class="n">≈ 50 cm from his rim</td></tr>
     </tbody></table>
-    <p style="color:var(--mute);font-size:14px;margin:10px 0 0"><b>Dock demo:</b> he backs onto his dock; guide rails and magnets line him up over three sealed floor ports. The dock empties his dust bin, draws out his dirty water, rinses and refills his clean water, dries his pads, and charges him. Switch between the <b>tank module</b> (two slide-out jugs) and the <b>plumbed module</b> (water line + drain). <b>Table demo:</b> outriggers out, 4 rings up, then the tower arm unfolds from his top to move the mug aside, mist, scrub, dry, and put the mug back. Counters work the same way from a taller stance. All walking limbs mount on the base, staggered high and low. <b>Steam demo:</b> he finds a stuck-on spot on sealed tile, checks for pets, steams it in short bursts, swaps to the sponge and scrubs it clean. <b>Stairs demo:</b> he cleans top-down, vacuuming each step with one front hand while a spinning sponge in the other lightly scrubs the riser, standing on the steps below the one he's cleaning (10&quot; deep, 7.75&quot; tall steps, to scale). The face sits between the two front limbs. In shell mode his screen goes dark, so his face disappears into the smooth white shell. Concept numbers only.</p>
+    <p style="color:var(--mute);font-size:14px;margin:10px 0 0"><b>Dock demo:</b> he backs onto his dock; guide rails and magnets line him up over three sealed floor ports. The dock empties his dust bin, draws out his dirty water, rinses and refills his clean water, dries his pads, and charges him. Switch between the <b>tank module</b> (two slide-out jugs) and the <b>plumbed module</b> (water line + drain). <b>Table demo:</b> outriggers out, 4 rings up, then the tower arm unfolds from his top to move the mug aside, mist, scrub, dry, and put the mug back. Counters work the same way from a taller stance. All six walking limbs mount evenly around the bottom ring, 60° apart at the same height. <b>Steam demo:</b> he finds a stuck-on spot on sealed tile, checks for pets, steams it in short bursts, swaps to the sponge and scrubs it clean. <b>Stairs demo:</b> he cleans top-down, vacuuming each step with one front hand while a spinning sponge in the other lightly scrubs the riser, standing on the steps below the one he's cleaning (10&quot; deep, 7.75&quot; tall steps, to scale). The face sits between the two front limbs. In shell mode his screen goes dark, so his face disappears into the smooth white shell. Concept numbers only.</p>
   </section>
   <section class="card"><h2>Why round?</h2>
     <ul>
@@ -129,7 +129,6 @@ const uring=sqLedge(0.57,0.556,glowM);uring.position.y=-0.105;upperG.add(uring);
 const pinM=M(0xd4a35c,{roughness:0.35,metalness:0.15,emissive:0x3a2408});
 function sqBand(ao,ai,d,mat){const s=sqShape(ao);s.holes.push(sqShape(ai));const g=new THREE.ExtrudeGeometry(s,{depth:d,bevelEnabled:false,curveSegments:4});g.rotateX(-Math.PI/2);return new THREE.Mesh(g,mat)}
 [[-0.122,0.0075],[-0.142,0.0035]].forEach(([y,d])=>{const b=sqBand(0.5625,0.55,d,pinM);b.position.y=y;upperG.add(b)});
-[[0.115,0.0035]].forEach(([y,d])=>{const b=sqBand(0.5125,0.5,d,pinM);b.position.y=y;lowerG.add(b)});
 {const c=document.createElement('canvas');c.width=512;c.height=128;const x=c.getContext('2d');
  x.fillStyle='#f7f7f5';x.fillRect(0,0,512,128);x.strokeStyle='#c8964f';x.lineWidth=5;x.beginPath();x.roundRect(8,8,496,112,56);x.stroke();
  x.fillStyle='#b5833f';x.font='bold 60px Sora,Inter,Arial,sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText('C O M E T',256,68);
@@ -208,7 +207,7 @@ for(let i=0;i<6;i++){
   const fingers=new THREE.Group();fingers.position.x=0.02;wr.add(fingers);
   for(const[fy,fzz]of[[0.03,0.03],[0.03,-0.03],[-0.03,0.03],[-0.03,-0.03]]){const f=new THREE.Mesh(new THREE.CylinderGeometry(0.014,0.012,0.12,10),cu);f.rotation.z=-Math.PI/2;f.position.set(0.06,fy,fzz);fingers.add(f)}
   fingers.scale.setScalar(0.001);shadowAll(root);
-  limbs.push({th,phi,role,i,my:i%2?-0.16:0.04,hr:sqr(th,0.51)+0.02,root,sh,kn,T,wr,wheelG,spin,fingers});
+  limbs.push({th,phi,role,i,my:-0.06,hr:sqr(th,0.51)+0.02,root,sh,kn,T,wr,wheelG,spin,fingers});
 }
 
 

@@ -31,7 +31,7 @@ Comet cleans every floor in the house, not just the stairs: all rooms, hallways,
 - **Personality use:** he pops up tall when curious or excited and squishes down when shy.
 
 ## Limb layout v6 + tower arm (current)
-- **Six identical limbs, all on the base:** mounted around the outside of the bottom base, about 60° apart, staggered high and low so they fold flat in layers and tuck under in shell mode. No limbs ride on the rings, so nothing has to route through moving parts.
+- **Six identical limbs, all on the base:** mounted evenly around the bottom ring, 60° apart, all at the same height. Each folds flat into its own fitted pocket in the ring and tucks under in shell mode. No limbs ride on the rings, so nothing has to route through moving parts.
 - **Any limb can be a leg or an arm.** The controller assigns roles: drive on wheels, walk, brace, or hold a tool. He can scuttle in any direction without turning, and on stairs he always keeps at least three feet planted.
 - Each limb: hip yaw + pitch, knee, wrist, telescoping forearm, and a wheel-hand (below).
 - **Tower arm (counters and tables):** one articulated arm that folds flat into a groove in the top deck (like a desk lamp folding down) and rises with the rings.

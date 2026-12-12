@@ -8,7 +8,7 @@ An original home robot: a sleek, glossy white soft-square shell, a black screen 
 ## Look
 - **Shell:** glossy warm white (#F7F7F5). The squircle (rounded-square) shell is about 13.4 in across the upper body and about 12 in across the lower body. It is smooth everywhere: soft corners and edges, no visible screws, and tucked limbs close flush.
 - **Softer whites** on joints, ring lips and the deck (#DCDCD8 / #C9C9C4) so the shapes still read.
-- **Limbs:** rounded, tube-like segments (no boxy parts). Six identical wheel-hand limbs sit around the base, staggered high and low. The tower arm folds into the top deck.
+- **Limbs:** rounded, tube-like segments (no boxy parts). Six identical wheel-hand limbs sit evenly around the bottom ring, 60° apart at the same height. The tower arm folds into the top deck.
 - **Sensor dome:** black smoked-glass dome on the top deck. Two thin feelers have glowing tips.
 - **Tires:** light gray rubber (#8F8F8A) for grip and to hide scuffs.
 - **Finish:** smooth gloss. Sand 400 → 800 → 1500, then primer, then white enamel or 2K clear for a washable surface.
@@ -40,7 +40,7 @@ An original home robot: a sleek, glossy white soft-square shell, a black screen 
 
 ## Paint job: pinstripe
 - A warm gold double pinstripe (one bold line, one fine line) wraps around the upper shell just under the face screen.
-- A single fine gold line goes around the lower body to echo it.
+- The bottom ring stays plain glossy white, with no pinstripe.
 - A small rounded nameplate on his back reads "COMET" in spaced gold capitals.
 - Build: gold vinyl pinstripe tape (1/4 in + 1/8 in) over the glossy white, or a gold PETG inlay printed into a shallow groove. Print the nameplate in white with raised gold letters (swap filament at the letter layer).
 

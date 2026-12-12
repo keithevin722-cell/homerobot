@@ -11,9 +11,9 @@ An original, fully autonomous, 3D-printed robot that vacuums, washes, scrubs and
 - **Shell:** glossy white soft-square (squircle) shell, about 13.4 in across, smooth everywhere with no sharp edges or visible screws.
 - **Face:** a black glass screen with two LED dot-matrix eyes, light-bar brows and coral cheeks. Eye color shows status: amber when all is well, green when charging, orange or red for low battery, teal-green when clean water is low, brown when the dirty tank is full, gray when the bin is full.
 - **Light lines:** thin LED strips around his waist, ring lips, screen edge and wheel hubs. They glow in the same color as his eyes.
-- **Paint job:** a warm gold double pinstripe under the face, a fine gold line on the lower body, and a gold "COMET" nameplate on his back.
+- **Paint job:** a warm gold double pinstripe under the face (upper shell only; the bottom ring stays plain white) and a gold "COMET" nameplate on his back.
 - **Height:** four telescoping rings take him from about 6.5 in tall (fits under furniture) up to about 24 in.
-- **Limbs:** six identical wheel-hand limbs mounted around the base, staggered high and low. Each wheel flips up to reveal four fingers and a palm suction cup. The telescoping forearms double as vacuum ducts.
+- **Limbs:** six identical wheel-hand limbs mounted evenly around the bottom ring, 60° apart at the same height. Each wheel flips up to reveal four fingers and a palm suction cup. The telescoping forearms double as vacuum ducts.
 - **Tower arm:** a slim arm folds into a groove in the top deck and rises with the rings to reach counters and tables. Its tools are a rotating sponge, a spray and a microfiber pad.
 - **Sensor dome:** smoked-glass lidar dome on top, plus two feelers with glowing tips.
 - **Shell mode:** limbs tuck under, the body drops, and the screen goes dark. He goes into shell mode for shipping, charging, when startled, and to protect himself in a fall.
