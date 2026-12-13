@@ -58,9 +58,9 @@ Comet cleans every floor in the house, not just the stairs: all rooms, hallways,
     - **Glasses and mugs:** the fingers wrap around the body. The wrist twist keeps it level so drips don't spill.
     - **Forks and spoons:** thin fingernail edges on the fingertips slide under the handle, with suction as a backup.
     - **Knives are left for you** (sharp edges), unless you turn that on in the app.
-  - **Dish caddy:** a slim tray with a soft TPU liner slides out of the front of the upper shell (beside the crumb drawer). It holds 2 plates, 1 glass and a utensil cup, so he clears a whole place setting in one trip.
+  - **Dish caddy:** a slim tray with a soft TPU liner slides out of the side of the upper shell, so it never pushes into the table or cabinet. It holds 2 plates, 1 glass and a utensil cup, so he clears a whole place setting in one trip.
   - **Carrying:** he folds the arm, drops the rings low, retracts all forearms and drives slowly with the caddy. He never carries dishes on stairs, and he stops and waits if a pet or person comes within 3 ft.
-  - **At the sink:** he lifts each item from the caddy into the sink, glasses first, then plates, then utensils.
+  - **At the sink:** kitchen cabinets go to the floor, so he stops just short of them with his front legs tucked and his side and rear legs spread wider for the outrigger stance. He lifts each item from the caddy into the sink, glasses first, then plates, then utensils.
   - **At the dishwasher:** this needs the door open and the racks pulled out. He can pull the door down himself with a hand on the handle if you allow it in the app. Plates go upright in the bottom-rack slots, glasses upside down in the top rack, utensils in the basket. The camera finds the empty slots.
   - **Limits:** 2 lb per item, nothing hot (over 120 °F), nothing sharp by default. Slow, gentle moves with soft fingertip pads. If something slips, he sets it down rather than trying to catch it.
 - Interlock: the tower arm and all forearms must be folded before any stepping.
