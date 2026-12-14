@@ -8,7 +8,7 @@ An original home robot: a sleek, glossy white soft-square shell, a black screen 
 ## Look
 - **Shell:** glossy warm white (#F7F7F5). The squircle (rounded-square) shell is about 13.4 in across the upper body and about 12 in across the lower body. It is smooth everywhere: soft corners and edges, no visible screws, and tucked limbs close flush.
 - **Softer whites** on joints, ring lips and the deck (#DCDCD8 / #C9C9C4) so the shapes still read.
-- **Limbs:** rounded, tube-like segments (no boxy parts). Six identical wheel-hand limbs sit evenly around the bottom ring, 60° apart at the same height. The tower arm folds into the top deck.
+- **Limbs:** rounded, tube-like segments (no boxy parts). Six identical wheel-hand limbs sit evenly around the bottom ring, 60° apart at the same height. A matched pair of tower arms folds into grooves on the left and right of the top deck.
 - **Sensor dome:** black smoked-glass dome on the top deck. Two thin feelers have glowing tips.
 - **Tires:** light gray rubber (#8F8F8A) for grip and to hide scuffs.
 - **Finish:** smooth gloss. Sand 400 → 800 → 1500, then primer, then white enamel or 2K clear for a washable surface.
@@ -49,6 +49,7 @@ An original home robot: a sleek, glossy white soft-square shell, a black screen 
 - **Loyal.** He follows you room to room and keeps watch over the house at night.
 - **Sassy and stubborn.** He grumbles a low warble if interrupted, then does it his way anyway.
 - **Speaks only in chirps, whistles and warbles.** He has his own sound set and no words. The touchscreen and the app show a translation.
+- **Two-handed showman.** With both top arms he shrugs, waves, and does a two-handed "ta-da" when a job's done.
 - **Cheeky.** He winks hello, does a victory shuffle, and twitches his feelers when he's plotting.
 - **Startles, then bounces back.** A loud bang sends him into shell mode, then he comes back out with an indignant chirp.
 - **Music lover.** He bops to any beat, and his cheeks glow when he's happy.

@@ -14,7 +14,7 @@ An original, fully autonomous, 3D-printed robot that vacuums, washes, scrubs and
 - **Paint job:** a warm gold double pinstripe under the face (upper shell only; the bottom ring stays plain white) and a gold "COMET" nameplate on his back.
 - **Height:** four telescoping rings take him from about 6.5 in tall (fits under furniture) up to about 24 in.
 - **Limbs:** six identical wheel-hand limbs mounted evenly around the bottom ring, 60° apart at the same height. Each wheel flips up to reveal four fingers and a palm suction cup. The telescoping forearms double as vacuum ducts.
-- **Tower arm:** folds into a groove in the top deck and rises with the rings to reach counters and tables. It's geared to lift 2 lb (plates, glasses, utensils) and carries dishes to the sink or dishwasher in a slide-out caddy. Its tools are a rotating sponge, a spray and a microfiber pad.
+- **Two tower arms:** a matched pair that fold into grooves on the left and right of the top deck and rise with the rings to reach counters and tables. One hand can hold while the other wipes or loads. Each is geared to lift 2 lb (about 4 lb together) for plates, glasses and utensils, and he carries dishes to the sink or dishwasher in a slide-out caddy. Their tools are a rotating sponge, a spray and a microfiber pad.
 - **Sensor dome:** smoked-glass lidar dome on top, plus two feelers with glowing tips.
 - **Shell mode:** limbs tuck under, the body drops, and the screen goes dark. He goes into shell mode for shipping, charging, when startled, and to protect himself in a fall.
 

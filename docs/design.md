@@ -34,16 +34,21 @@ Comet cleans every floor in the house, not just the stairs: all rooms, hallways,
 - **Six identical limbs, all on the base:** mounted evenly around the bottom ring, 60° apart, all at the same height. Each folds flat into its own fitted pocket in the ring and tucks under in shell mode. No limbs ride on the rings, so nothing has to route through moving parts.
 - **Any limb can be a leg or an arm.** The controller assigns roles: drive on wheels, walk, brace, or hold a tool. He can scuttle in any direction without turning, and on stairs he always keeps at least three feet planted.
 - Each limb: hip yaw + pitch, knee, wrist, telescoping forearm, and a wheel-hand (below).
-- **Tower arm (counters and tables):** one articulated arm that folds flat into a groove in the top deck (like a desk lamp folding down) and rises with the rings.
+- **Tower arms (counters, tables, dishes): a matched pair.** Two identical articulated arms fold flat into grooves on the left and right of the top deck (like desk lamps folding down), with the sensor dome and control panel between them, and rise with the rings.
+  - **Why two:** one hand holds a plate or glass while the other wipes, sprays or scrubs it; one holds the dishwasher rack or door while the other loads; both hands together lift about 4 lb (a stack of plates, a pot, a full tray); each hand carries its own item, so a table takes about half the trips. When only one hand is needed, the other stays folded.
+  - **No collisions:** the arms share one workspace map, and the planner keeps their links apart and hands over items hand to hand when needed.
+  - Each arm, as below:
   - Shoulder swivel + lift, elbow, wrist twist + tilt, plus a 3-stage telescoping forearm (about +8 in).
   - Hand: 4 fingers, palm suction, and the tool connector (rotating sponge, spray nozzle, microfiber pad, small squeegee).
-  - **Strong build for dishes (v2):** the arm lifts up to **2 lb** (a ceramic dinner plate is about 1–1.5 lb, a full glass about 1 lb) at its full reach of about 22 in from the shoulder. See "Dishes" below for the numbers. The arm weighs about 1.75 lb, with the heavy servos kept inside the upper shell.
+  - **Strong build for dishes (v2):** each arm lifts up to **2 lb** (about 4 lb with both) (a ceramic dinner plate is about 1–1.5 lb, a full glass about 1 lb) at its full reach of about 22 in from the shoulder. See "Dishes" below for the numbers. Each arm weighs about 1.75 lb (3.5 lb for the pair), with the heavy shoulder servos kept inside the upper shell to keep his balance point low.
 - **Counter/table routine:** outriggers out → tower up to just above the surface → **clear** (slide or lift items aside to a clear zone, or load dishes into his caddy for the sink or dishwasher; up to 2 lb per item) → **spray** a light mist → **scrub/wipe** with the rotating sponge → **dry** with the microfiber pad → put the items back where they were (the camera remembers positions).
 - **Crumb drawer:** a thin squeegee blade slides out of the upper shell's front edge. The arm sweeps crumbs toward it, and palm suction pulls them into a small top bin, which empties into the base bin at the dock.
 - **Water:** a coiled tube runs up the tower to the arm's spray nozzle. It uses tiny amounts only, and drips are checked.
 - **Reach:** with the rings at about 24 in plus the outrigger lift, the arm reaches countertops (36 in) and dining tables (about 30 in), about 14 in in from the edge. For the middle of a big table, he moves around it.
 - **Dishes: plates, glasses and utensils to the sink or dishwasher**
   - **Why it needs to be stronger:** a 2 lb load at 22 in plus the arm's own weight is about 62 lb·in (about 985 oz·in) at the shoulder. One STS3215 alone is about 417 oz·in at stall, so the joints now get gear reductions:
+    Per arm:
+
     | Joint | Drive | Holds (continuous, about) |
     |---|---|---|
     | Shoulder lift | STS3215 through a 20:1 worm drive (steel worm, printed wheel) | ~1,100 oz·in; the worm is self-locking, so a plate can't drop if power cuts |
@@ -63,7 +68,7 @@ Comet cleans every floor in the house, not just the stairs: all rooms, hallways,
   - **At the sink:** kitchen cabinets go to the floor, so he stops just short of them with his front legs tucked and his side and rear legs spread wider for the outrigger stance. He lifts each item from the caddy into the sink, glasses first, then plates, then utensils.
   - **At the dishwasher:** this needs the door open and the racks pulled out. He can pull the door down himself with a hand on the handle if you allow it in the app. Plates go upright in the bottom-rack slots, glasses upside down in the top rack, utensils in the basket. The camera finds the empty slots.
   - **Limits:** 2 lb per item, nothing hot (over 120 °F), nothing sharp by default. Slow, gentle moves with soft fingertip pads. If something slips, he sets it down rather than trying to catch it.
-- Interlock: the tower arm and all forearms must be folded before any stepping.
+- Interlock: both tower arms and all forearms must be folded before any stepping.
 - 3D: "Table demo" in `app/comet3d.html`.
 
 ## Wheel-hands (every limb)

@@ -72,7 +72,7 @@ ul{margin:0;padding-left:18px}li{margin:4px 0}
       <tr><td>High reach</td><td>Tower arm, body up</td><td class="n">≈ 40 in with the tower arm</td></tr>
       <tr><td>Side reach</td><td>Any limb out along the floor</td><td class="n">≈ 20 in from his rim</td></tr>
     </tbody></table>
-    <p style="color:var(--mute);font-size:14px;margin:10px 0 0"><b>Dishes demo:</b> at the table he plants all six legs, slides his dish caddy out of his side, and uses the geared tower arm to load a plate (suction cup + rim pinch), a glass (wrapped, kept level) and a fork (fingernails under the handle). He folds up, backs away, carries the caddy low and slow to the sink, stops just short of the cabinet with his front legs tucked (the cabinet goes to the floor) and his side and rear legs spread wide, rises to counter height and sets each piece in the sink. <b>Dock demo:</b> he backs onto his dock; guide rails and magnets line him up over three sealed floor ports. The dock empties his dust bin, draws out his dirty water, rinses and refills his clean water, dries his pads, and charges him. Switch between the <b>tank module</b> (two slide-out jugs) and the <b>plumbed module</b> (water line + drain). <b>Table demo:</b> all six legs swing out as outriggers, 4 rings up, then the tower arm unfolds from his top to move the mug aside, mist, scrub, dry, and put the mug back. Counters work the same way from a taller stance. All six walking limbs mount evenly around the bottom ring, 60° apart at the same height. <b>Steam demo:</b> he finds a stuck-on spot on sealed tile, checks for pets, steams it in short bursts, swaps to the sponge and scrubs it clean. <b>Stairs demo:</b> he cleans top-down, vacuuming each step with one front hand while a spinning sponge in the other lightly scrubs the riser, standing on the steps below the one he's cleaning (10&quot; deep, 7.75&quot; tall steps, to scale). The face sits between the two front limbs. In shell mode his screen goes dark, so his face disappears into the smooth white shell. Concept numbers only.</p>
+    <p style="color:var(--mute);font-size:14px;margin:10px 0 0"><b>Dishes demo:</b> at the table he plants all six legs, slides his dish caddy out of his side, and uses both geared tower arms at once to load a plate (suction cup + rim pinch) and a glass (wrapped, kept level), then a fork (fingernails under the handle). He folds up, backs away, carries the caddy low and slow to the sink, stops just short of the cabinet with his front legs tucked (the cabinet goes to the floor) and his side and rear legs spread wide, rises to counter height and sets each piece in the sink. <b>Dock demo:</b> he backs onto his dock; guide rails and magnets line him up over three sealed floor ports. The dock empties his dust bin, draws out his dirty water, rinses and refills his clean water, dries his pads, and charges him. Switch between the <b>tank module</b> (two slide-out jugs) and the <b>plumbed module</b> (water line + drain). <b>Table demo:</b> all six legs swing out as outriggers, 4 rings up, then a tower arm unfolds from his top (he has a matched pair; the second stays folded here) to move the mug aside, mist, scrub, dry, and put the mug back. Counters work the same way from a taller stance. All six walking limbs mount evenly around the bottom ring, 60° apart at the same height. <b>Steam demo:</b> he finds a stuck-on spot on sealed tile, checks for pets, steams it in short bursts, swaps to the sponge and scrubs it clean. <b>Stairs demo:</b> he cleans top-down, vacuuming each step with one front hand while a spinning sponge in the other lightly scrubs the riser, standing on the steps below the one he's cleaning (10&quot; deep, 7.75&quot; tall steps, to scale). The face sits between the two front limbs. In shell mode his screen goes dark, so his face disappears into the smooth white shell. Concept numbers only.</p>
   </section>
   <section class="card"><h2>Why round?</h2>
     <ul>
@@ -250,8 +250,8 @@ const spillM=new THREE.MeshStandardMaterial({color:0x8a2f1d,roughness:0.3,transp
 const spill=new THREE.Mesh(new THREE.CircleGeometry(0.14,32),spillM);spill.rotation.x=-Math.PI/2;spill.scale.set(1.4,1,1);spill.position.set(0.25,TH+0.002,1.45);table.add(spill);
 const crumbs=[];const crM=M(0x6b4a2a);for(let i=0;i<16;i++){const c=new THREE.Mesh(new THREE.BoxGeometry(0.025,0.02,0.025),crM);c.position.set(0.25+(Math.random()-0.5)*0.5,TH+0.01,1.45+(Math.random()-0.5)*0.35);c.rotation.y=Math.random()*3;table.add(c);crumbs.push(c)}
 const mistM=new THREE.MeshBasicMaterial({color:0xbfe3f2,transparent:true,opacity:0.8,depthWrite:false});const mist=[];for(let i=0;i<14;i++){const m=new THREE.Mesh(new THREE.SphereGeometry(0.012,6,5),mistM);m.visible=false;scene.add(m);mist.push({m,ph:i/14,dx:(Math.random()-.5)*0.2,dz:(Math.random()-.5)*0.2})}
-const TA={};{
-  const root=new THREE.Group();root.position.set(0.2,top+0.03,-0.05);upperG.add(root);TA.root=root;
+function makeArm(px){const TA={};{
+  const root=new THREE.Group();root.position.set(px,top+0.03,-0.05);upperG.add(root);TA.root=root;
   root.add(new THREE.Mesh(new THREE.CylinderGeometry(0.06,0.07,0.05,20),dark));
   const sh=new THREE.Group();sh.position.y=0.04;root.add(sh);TA.sh=sh;
   const a=rod(0.36,0.03,graph);sh.add(a);
@@ -270,8 +270,14 @@ const TA={};{
   const pad=new THREE.Mesh(new THREE.BoxGeometry(0.02,0.18,0.18),M(0x7fb3d5,{roughness:0.95}));pad.position.x=0.05;hand.add(pad);TA.pad=pad;
   shadowAll(root);
 }
-function showTool(t){TA.fing.visible=t==='fingers';TA.spray.visible=t==='spray';TA.sponge.visible=t==='sponge';TA.pad.visible=t==='pad'}
-function foldTA(){TA.root.rotation.y=Math.PI/2;TA.sh.rotation.z=0;TA.el.rotation.z=-3.0;TA.hand.rotation.z=0;setTele(TA.T,0);showTool('fingers')}
+return TA}
+const TA=makeArm(0.2),TB=makeArm(-0.2);   // matched pair of tower arms, folding into left and right grooves
+function showToolOn(A,t){A.fing.visible=t==='fingers';A.spray.visible=t==='spray';A.sponge.visible=t==='sponge';A.pad.visible=t==='pad'}
+function showTool(t){showToolOn(TA,t)}
+function foldArm(A){A.root.rotation.y=Math.PI/2;A.sh.rotation.z=0;A.el.rotation.z=-3.0;A.hand.rotation.z=0;setTele(A.T,0);showToolOn(A,'fingers')}
+function foldTA(){foldArm(TA);foldArm(TB)}
+function aimArm(A,rx,ry,rz,tgt,k){const dxw=tgt.x-rx,dzw=tgt.z-rz,yaw=Math.atan2(-dzw,dxw),rd=Math.hypot(dxw,dzw),dyy=tgt.y-ry,dd=Math.hypot(rd,dyy),ext=clamp(dd-0.66,0,0.6);const[b1,b2]=ik2(rd,dyy,0.36,0.32+ext);
+  A.root.rotation.y=lerp(Math.PI/2,yaw,k);A.sh.rotation.z=lerp(0,b1,k);A.el.rotation.z=lerp(-3.0,b2,k);A.hand.rotation.z=-(A.sh.rotation.z+A.el.rotation.z)-Math.PI/2*k;setTele(A.T,ext/0.6*k);showToolOn(A,'fingers')}
 const TCT=26;
 function ik2(dx,dy,l1,l2){const d=Math.min(Math.hypot(dx,dy),l1+l2-0.002);const a2=Math.acos(clamp((d*d-l1*l1-l2*l2)/(2*l1*l2),-1,1));const a1=Math.atan2(dy,dx)+Math.acos(clamp((d*d+l1*l1-l2*l2)/(2*l1*d),-1,1));return[a1,-a2]}
 
@@ -299,7 +305,7 @@ const caddy=new THREE.Group();caddy.visible=false;upperG.add(caddy);
  const liner=new THREE.Mesh(new THREE.BoxGeometry(0.58,0.006,0.4),M(0x5c6168,{roughness:0.9}));liner.position.y=0.015;caddy.add(liner);
  for(const[x,z,w,d]of[[0,0.21,0.62,0.02],[0,-0.21,0.62,0.02],[0.3,0,0.02,0.44],[-0.3,0,0.02,0.44]]){const r=new THREE.Mesh(new THREE.BoxGeometry(w,0.05,d),cm);r.position.set(x,0.025,z);caddy.add(r)}
  const cup=new THREE.Mesh(new THREE.CylinderGeometry(0.05,0.05,0.1,16,1,true),cm);cup.position.set(0.2,0.06,-0.1);caddy.add(cup)}
-const DSL=42;let tds=0;
+const DSL=36;let tds=0;
 const SLOT={plate:new THREE.Vector3(-0.1,0.02,0.02),glass:new THREE.Vector3(0.19,0.02,0.09),fork:new THREE.Vector3(0.19,0.03,-0.08)};
 const SRC={plate:new THREE.Vector3(0.0,TH,1.35),glass:new THREE.Vector3(0.5,TH,1.28),fork:new THREE.Vector3(-0.45,TH,1.3)};
 const SINK={glass:new THREE.Vector3(SX+0.25,CTH+0.01,SZ-0.12),plate:new THREE.Vector3(SX-0.15,CTH+0.01,SZ-0.08),fork:new THREE.Vector3(SX+0.05,CTH+0.01,SZ+0.05)};
@@ -558,19 +564,19 @@ function dockFrame(now,dt){
 
 function dishesFrame(now,dt){
   const u=tds,st=(a,b)=>clamp((u-a)/(b-a),0,1);
-  // body path: roll to table, back out, scuttle left, roll to the sink counter
-  const zc=lerp(-1.0,0.32,ss(st(0,2.5)))-lerp(0,0.92,ss(st(19,21)))+lerp(0,0.8,ss(st(24,26)))-lerp(0,1.2,ss(st(39.5,42)));   // stops 2 in short of the cabinet
-  const xc=-4.4*ss(st(21,24));
-  const out=ss(st(2.5,4.2))*(1-ss(st(17.4,19)))+ss(st(26,27.2))*(1-ss(st(38.6,39.5)));
-  const lift=ss(st(4.2,6.0))*(1-ss(st(17.4,18.8)))+ss(st(26.4,27.8))*(1-ss(st(38.4,39.4)));
-  const armK=ss(st(6.0,7.2))*(1-ss(st(16.2,17.4)))+ss(st(27.8,28.9))*(1-ss(st(37.9,38.9)));
-  const cad=ss(st(6.0,7.0))*(1-ss(st(38.6,39.4)));
+  // body path: roll to the table, back out, scuttle left, roll up to the sink counter (stops short of the cabinet)
+  const zc=lerp(-1.0,0.32,ss(st(0,2.5)))-lerp(0,0.92,ss(st(16,18)))+lerp(0,0.8,ss(st(21,23)))-lerp(0,1.2,ss(st(33.5,36)));
+  const xc=-4.4*ss(st(18,21));
+  const out=ss(st(2.5,4.2))*(1-ss(st(14.4,16)))+ss(st(23,24.2))*(1-ss(st(32.6,33.5)));
+  const lift=ss(st(4.2,6.0))*(1-ss(st(14.4,15.8)))+ss(st(23.4,24.8))*(1-ss(st(32.4,33.4)));
+  const armK=ss(st(6.0,7.2))*(1-ss(st(13.2,14.4)))+ss(st(24.8,25.9))*(1-ss(st(31.9,32.9)));
+  const cad=ss(st(6.0,7.0))*(1-ss(st(32.6,33.4)));
   bot.position.set(xc,0,zc);bot.rotation.y=0;
   const lowerY=lerp(0.6,0.8,out);lowerG.position.y=lowerY;lowerG.rotation.z=0;setLift(lift);upperG.rotation.z=0;
   caddy.visible=true;caddy.position.set(lerp(0.25,0.78,cad),0.06,0.02);   // slides out of his side, not toward the furniture
-  const moving=(u<2.5)||(u>19&&u<26)||u>39.5;if(moving)wheelRot+=dt*0.53/WR;
-  face({tuck:0,shut:0,look:armK>0.5?0.25:0,happy:u>39?1:0.35,curious:armK>0.5?0.5:0.2,wink:0},now,0);
-  const atSink=u>=24&&u<41;
+  const moving=(u<2.5)||(u>16&&u<23)||u>33.5;if(moving)wheelRot+=dt*0.53/WR;
+  face({tuck:0,shut:0,look:armK>0.5?0.25:0,happy:u>33?1:0.35,curious:armK>0.5?0.5:0.2,wink:0},now,0);
+  const atSink=u>=21&&u<35;
   for(const L of limbs){const hipY=lowerY+L.my;const front=Math.cos(L.th)>0.5;
     // at the sink the cabinet runs to the floor, so the front legs stay tucked and the side/rear legs splay wider
     const rf=atSink&&front?0.3:lerp(0.3,atSink?1.1:0.95,out),dy=-(hipY-WR),d=Math.hypot(rf,dy);const ext=clamp(d-(L1+L2-0.03),0,0.66);const[a1,a2]=ik(rf,dy,L2+ext);
@@ -578,33 +584,33 @@ function dishesFrame(now,dt){
     L.hd=0;L.wheelG.position.set(0,0,0);L.wheelG.rotation.y=-L.phi;L.fingers.scale.setScalar(0.001);L.spin.rotation.x=wheelRot}
   bot.updateMatrixWorld(true);
   const slotW=k=>caddy.localToWorld(SLOT[k].clone());
-  // pick/place jobs: [item, start, from(), to()]
-  const JOBS=[['plate',7.2,()=>SRC.plate,()=>slotW('plate')],['glass',10.2,()=>SRC.glass,()=>slotW('glass')],['fork',13.2,()=>SRC.fork,()=>slotW('fork')],
-              ['glass',28.9,()=>slotW('glass'),()=>SINK.glass],['plate',31.9,()=>slotW('plate'),()=>SINK.plate],['fork',34.9,()=>slotW('fork'),()=>SINK.fork]];
-  const atTable=u<20,rest=atTable?new THREE.Vector3(0.1,TH+0.55,1.15):new THREE.Vector3(SX+0.1,CTH+0.45,0.95);
-  let tgt=rest.clone(),held=null;
-  for(const[k,t0,from,to]of JOBS){const s_=(u-t0)/3;if(s_<0||s_>1)continue;
-    const A=from().clone(),B=to().clone(),off=GRIPOFF[k];const Ah=A.clone().add(new THREE.Vector3(0,off+0.28,0)),Ag=A.clone().add(new THREE.Vector3(0,off,0));
-    const Bh=B.clone().add(new THREE.Vector3(0,off+0.28,0)),Bg=B.clone().add(new THREE.Vector3(0,off,0));
-    const seg=[[0,rest],[0.3,Ah],[0.4,Ag],[0.47,Ag],[0.6,Ah],[0.85,Bh],[0.93,Bg],[1,Bh]];
-    for(let i=0;i<seg.length-1;i++){if(s_<=seg[i+1][0]){const kk=ss((s_-seg[i][0])/(seg[i+1][0]-seg[i][0]));tgt=seg[i][1].clone().lerp(seg[i+1][1],kk);break}}
-    if(s_>=0.4&&s_<0.93)held=k}
-  const rx=xc+0.2,rz=zc-0.05,ry=lowerY+upperG.position.y+top+0.07;
-  const dxw=tgt.x-rx,dzw=tgt.z-rz,yaw=Math.atan2(-dzw,dxw),rd=Math.hypot(dxw,dzw),dyy=tgt.y-ry,dd=Math.hypot(rd,dyy),ext=clamp(dd-0.66,0,0.6);
-  const[b1,b2]=ik2(rd,dyy,0.36,0.32+ext);
-  TA.root.rotation.y=lerp(Math.PI/2,yaw,armK);TA.sh.rotation.z=lerp(0,b1,armK);TA.el.rotation.z=lerp(-3.0,b2,armK);
-  TA.hand.rotation.z=-(TA.sh.rotation.z+TA.el.rotation.z)-Math.PI/2*armK;setTele(TA.T,ext/0.6*armK);showTool('fingers');
-  bot.updateMatrixWorld(true);TA.hand.getWorldPosition(wp);
-  // where each item is right now
-  const loc=(k)=>{const jobs=JOBS.filter(j=>j[0]===k);const [p1,p2]=jobs;
-    if(held===k)return wp.clone().sub(new THREE.Vector3(0,GRIPOFF[k],0));
-    if(u<p1[1]+3*0.4)return SRC[k].clone();if(u<p2[1]+3*0.93)return slotW(k);return SINK[k].clone()};
+  // jobs: [item, arm, start, from(), to()] - both hands work at once
+  const JOBS=[['plate','A',7.2,()=>SRC.plate,()=>slotW('plate')],['glass','B',7.2,()=>SRC.glass,()=>slotW('glass')],['fork','A',10.2,()=>SRC.fork,()=>slotW('fork')],
+              ['glass','B',25.9,()=>slotW('glass'),()=>SINK.glass],['plate','A',25.9,()=>slotW('plate'),()=>SINK.plate],['fork','A',28.9,()=>slotW('fork'),()=>SINK.fork]];
+  const atTable=u<17;
+  const restA=atTable?new THREE.Vector3(0.2,TH+0.55,1.15):new THREE.Vector3(SX+0.15,CTH+0.45,0.95);
+  const restB=atTable?new THREE.Vector3(-0.3,TH+0.55,1.1):new THREE.Vector3(SX-0.3,CTH+0.45,0.95);
+  const tg={A:restA.clone(),B:restB.clone()},held={A:null,B:null};
+  for(const[k,arm,t0,from,to]of JOBS){const s_=(u-t0)/3;if(s_<0||s_>1)continue;
+    const rest=arm==='A'?restA:restB,A=from().clone(),B=to().clone(),off=GRIPOFF[k];
+    const up=v=>v.clone().add(new THREE.Vector3(0,off+0.28,0)),at=v=>v.clone().add(new THREE.Vector3(0,off,0));
+    const seg=[[0,rest],[0.3,up(A)],[0.4,at(A)],[0.47,at(A)],[0.6,up(A)],[0.85,up(B)],[0.93,at(B)],[1,up(B)]];
+    for(let i=0;i<seg.length-1;i++){if(s_<=seg[i+1][0]){const kk=ss((s_-seg[i][0])/(seg[i+1][0]-seg[i][0]));tg[arm]=seg[i][1].clone().lerp(seg[i+1][1],kk);break}}
+    if(s_>=0.4&&s_<0.93)held[arm]=k}
+  const ry=lowerY+upperG.position.y+top+0.07,rz=zc-0.05;
+  aimArm(TA,xc+0.2,ry,rz,tg.A,armK);aimArm(TB,xc-0.2,ry,rz,tg.B,armK);
+  bot.updateMatrixWorld(true);
+  const hp={A:new THREE.Vector3(),B:new THREE.Vector3()};TA.hand.getWorldPosition(hp.A);TB.hand.getWorldPosition(hp.B);
+  const loc=(k)=>{const jobs=JOBS.filter(j=>j[0]===k);const[p1,p2]=jobs;
+    if(held.A===k)return hp.A.clone().sub(new THREE.Vector3(0,GRIPOFF[k],0));
+    if(held.B===k)return hp.B.clone().sub(new THREE.Vector3(0,GRIPOFF[k],0));
+    if(u<p1[2]+3*0.4)return SRC[k].clone();if(u<p2[2]+3*0.93)return slotW(k);return SINK[k].clone()};
   for(const[k,o]of[['plate',dPlate],['glass',dGlass],['fork',dFork]]){o.visible=true;o.position.copy(loc(k))}
-  const labels=[[2.5,'Rolling up to the table','*bip-bip*  (Dinner\u2019s over?)'],[6.0,'Six outriggers out, rings up','*clunk-clunk*'],[7.2,'Caddy slides out, arm unfolds','*click-whirr*'],
-    [10.2,'Plate: suction cup lifts, fingers pinch the rim','*fwip*  (Got it.)'],[13.2,'Glass: fingers wrap it, wrist keeps it level','*careful-careful*'],[16.2,'Fork: fingernails slide under the handle','*tink*'],
-    [19,'Folding up, rings down for a low, steady carry','*brrt-brrt*'],[26,'Carrying the caddy to the sink, slow and low','*bip... bip...*  (Nothing spills on my watch.)'],
-    [28.9,'Outriggers out, rings up to counter height','*whoooo-eep!*'],[31.9,'Glass into the sink first','*clink*'],[34.9,'Then the plate','*plonk*'],[37.9,'Then the fork','*tink!*'],
-    [39.5,'Caddy back in, folding up','*brrt*'],[42,'Table cleared!','*tweedle-wee!*  (Dishwasher works the same way.)']];
+  const labels=[[2.5,'Rolling up to the table','*bip-bip*  (Dinner\u2019s over?)'],[6.0,'Six outriggers out, rings up','*clunk-clunk*'],[7.2,'Caddy slides out, both arms unfold','*click-whirr, click-whirr*'],
+    [10.2,'Two hands at once: plate (suction + rim pinch) and glass (wrapped, kept level)','*fwip!*  *careful-careful*'],[13.2,'Fork: fingernails slide under the handle','*tink*'],
+    [16,'Both arms fold, rings down for a low, steady carry','*brrt-brrt*'],[23,'Carrying the caddy to the sink, slow and low','*bip... bip...*  (Nothing spills on my watch.)'],
+    [25.9,'Stops short of the cabinet, rings up to counter height','*whoooo-eep!*'],[28.9,'Glass and plate into the sink together','*clink*  *plonk*'],[31.9,'Then the fork','*tink!*'],
+    [33.5,'Caddy back in, arms folding','*brrt*'],[36,'Table cleared!','*tweedle-wee!*  (Dishwasher works the same way.)']];
   const L_=labels.find(([e])=>u<e)||labels[labels.length-1];
   if(L_[1]!==shown){phaseEl.textContent=L_[1];sayEl.textContent='\u201c'+L_[2]+'\u201d';shown=L_[1]}
   if(ctl)ctl.update();R.render(scene,cam);
