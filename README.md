@@ -31,6 +31,7 @@ Everything is stored in this repo and hosted with GitHub Pages: **https://keithe
 | Character sheet | https://keithevin722-cell.github.io/homerobot/docs/character | `docs/character.md` |
 | Valve + duct test | https://keithevin722-cell.github.io/homerobot/docs/valve-test | `docs/valve-test.md` |
 | Build log (photos) | https://keithevin722-cell.github.io/homerobot/docs/build-log | `docs/build-log.md` |
+| Arm gear test + pad cap | https://keithevin722-cell.github.io/homerobot/docs/arm-test | `docs/arm-test.md` |
 | Dock (base station) | https://keithevin722-cell.github.io/homerobot/docs/dock | `docs/dock.md` |
 | Fits & snap rules | https://keithevin722-cell.github.io/homerobot/docs/fits | `docs/fits.md` |
 
@@ -53,7 +54,7 @@ To update the parts page after editing the spreadsheet: `python3 tools/build_par
 | `index.html` | Website home page (GitHub Pages) |
 | `app/` | Control app (`index.html`), current 3D model (`comet3d.html`), parts list page (`parts.html`), old concept (`comet3d-old.html`) |
 | `tools/` | Site build helpers |
-| `cad/` | Test-leg models (`build_stl.py`; `test_leg.scad` for reference) valve + duct test (`build_valve_test.py`) and dock port test (`build_dock_port.py`), all with manifold3d; shared fit rules in `fits.py` |
+| `cad/` | Test-leg models (`build_stl.py`; `test_leg.scad` for reference) valve + duct test (`build_valve_test.py`) and dock port test (`build_dock_port.py`) and arm worm-drive test + pad cap (`build_arm_test.py`), all with manifold3d; shared fit rules in `fits.py` |
 | `stl/` | Print-ready parts: test leg, valve + duct test, dock port test |
 | `gcode/` | Sliced files for the CR-6 SE SD card (PETG/TPU), plus `gcode/pla/` for PLA fit checks |
 | `firmware/` | ESP32 reflex-brain code (to come) |

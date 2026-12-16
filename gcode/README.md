@@ -40,4 +40,12 @@ Checks that COMET's base ports seal on the dock and don't drip when he leaves; s
 
 PLA fit-check version: `pla/PLA_DOCK_PORT.gcode`.
 
+## Arm worm-drive test + wheel pad cap
+See `docs/arm-test.md`.
+
+| File | Material | Time | Weight |
+|---|---|---|---|
+| SK_ARM_WORM_TEST.gcode | PETG | ~6.1 h | ~2.7 oz (76 g) |
+| SK_PAD_CAP_TPU.gcode | TPU 95A | ~43 min | ~0.3 oz (8 g) |
+
 All files sliced with the first layer pulled in 0.006 in (0.15 mm, `xy_offset_layer_0`) to stop elephant's foot spoiling the fits.
