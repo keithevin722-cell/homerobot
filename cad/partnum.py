@@ -1,7 +1,7 @@
 """COMET part numbers, and stamping them into printed parts.
 
 Format: <version>-<group><number>-<revision>, e.g. C-LG101-A
-  version: C = COMET, L = COMET Lite, T = COMET Trail
+  version: C = COMET, L = COMET Lite, T = COMET Trail, S = shared (fits all 3)
   group:   LG leg, AR arm, VT valve test, DK dock (more as the design grows)
   bought parts: C-B0001 ... (parts list only, never stamped)
 The number is sunk 0.016 in (0.4 mm) into the face that sits on the bed, mirrored so it reads
@@ -41,6 +41,9 @@ PARTS = {
     "valve/seal_water_TPU": ("C-VT314-A", "Segment seal ring, water", "TPU"),
     "dock/port_comet":   ("C-DK401-A", "Dock port test: COMET side", "PETG"),
     "dock/port_dock":    ("C-DK402-A", "Dock port test: dock side (nozzles)", "PETG"),
+    "shared/port_socket": ("S-LP101-A", "Limb port, body side (socket plate)", "PETG"),
+    "shared/port_plug":   ("S-LP102-A", "Limb port, module side (plug plate)", "PETG"),
+    "shared/port_cap":    ("S-LP103-A", "Limb port blank cap", "PETG"),
     "dock/face_ring_TPU": ("C-DK403-A", "Dock nozzle face ring", "TPU"),
 }
 STAMPED = {}   # key -> text size in mm, or None if no room (filled in as parts are stamped)

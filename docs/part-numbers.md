@@ -3,12 +3,20 @@
 Every COMET part has its own number, like a UPC for the robot.
 
 **Format:** `C-LG101-A` = version · group + number · revision.
-- **Version:** C = COMET, L = COMET Lite, T = COMET Trail
-- **Group:** LG legs and wheels, AR arms, VT valve and segment tests, DK dock (more groups as the design grows)
+- **Version:** C = COMET, L = COMET Lite, T = COMET Trail, S = shared (fits all 3; see [limb port](limb-port.md))
+- **Group:** LP limb port, LG legs and wheels, AR arms, VT valve and segment tests, DK dock (more groups as the design grows)
 - **Revision:** A is the first version; the letter goes up each time the part's shape changes
 - **Bought parts:** C-B0001 and up, in the parts list order (never stamped)
 
 **Stamp:** printed parts have the number sunk 0.016 in (0.4 mm) into the face that sits on the bed, mirrored so it reads right when you turn the part over. Parts with no flat spot big enough (pins, rings, TPU seals) keep their number here but aren't stamped. Parts printed before Dec 17, 2026 have no stamp.
+
+## Shared: limb port
+
+| Part # | Part | Material | Stamped |
+|---|---|---|---|
+| `S-LP101-A` | Limb port, body side (socket plate) | PETG | Not designed yet |
+| `S-LP102-A` | Limb port, module side (plug plate) | PETG | Not designed yet |
+| `S-LP103-A` | Limb port blank cap | PETG | Not designed yet |
 
 ## Legs and wheels
 

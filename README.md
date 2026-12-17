@@ -31,6 +31,7 @@ Everything is stored in this repo and hosted with GitHub Pages: **https://keithe
 | Character sheet | https://keithevin722-cell.github.io/homerobot/docs/character | `docs/character.md` |
 | COMET Lite page | https://keithevin722-cell.github.io/homerobot/lite/ | `lite/index.html` |
 | COMET Trail page | https://keithevin722-cell.github.io/homerobot/trail/ | `trail/index.html` |
+| Limb port (shared parts) | https://keithevin722-cell.github.io/homerobot/docs/limb-port | `docs/limb-port.md` |
 | Part numbers | https://keithevin722-cell.github.io/homerobot/docs/part-numbers | `docs/part-numbers.md` |
 | Versions (3 designs) | https://keithevin722-cell.github.io/homerobot/docs/versions | `docs/versions.md` |
 | Valve + duct test | https://keithevin722-cell.github.io/homerobot/docs/valve-test | `docs/valve-test.md` |

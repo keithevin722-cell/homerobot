@@ -6,7 +6,7 @@ from openpyxl import load_workbook
 import trimesh, numpy as np
 
 FILES = {"leg": "stl/comet_{}.stl", "arm": "stl/test3_{}.stl", "valve": "stl/valve_{}.stl", "dock": "stl/dock_{}.stl"}
-GROUPS = {"LG": "Legs and wheels", "AR": "Arms", "VT": "Valve and segment tests", "DK": "Dock"}
+GROUPS = {"LP": "Shared: limb port", "LG": "Legs and wheels", "AR": "Arms", "VT": "Valve and segment tests", "DK": "Dock"}
 STAMP_ON = {"leg/pad_cap_TPU": "stl/test3_pad_cap_TPU.stl"}
 
 import json
@@ -25,8 +25,8 @@ def _old(key):
 out = ["# COMET part numbers", "",
        "Every COMET part has its own number, like a UPC for the robot.", "",
        "**Format:** `C-LG101-A` = version · group + number · revision.",
-       "- **Version:** C = COMET, L = COMET Lite, T = COMET Trail",
-       "- **Group:** LG legs and wheels, AR arms, VT valve and segment tests, DK dock (more groups as the design grows)",
+       "- **Version:** C = COMET, L = COMET Lite, T = COMET Trail, S = shared (fits all 3; see [limb port](limb-port.md))",
+       "- **Group:** LP limb port, LG legs and wheels, AR arms, VT valve and segment tests, DK dock (more groups as the design grows)",
        "- **Revision:** A is the first version; the letter goes up each time the part's shape changes",
        "- **Bought parts:** C-B0001 and up, in the parts list order (never stamped)", "",
        "**Stamp:** printed parts have the number sunk 0.016 in (0.4 mm) into the face that sits on the bed, mirrored so it reads right when you turn the part over. Parts with no flat spot big enough (pins, rings, TPU seals) keep their number here but aren't stamped. Parts printed before Dec 17, 2026 have no stamp.", ""]
@@ -34,7 +34,7 @@ for code, title in GROUPS.items():
     out += [f"## {title}", "", "| Part # | Part | Material | Stamped |", "|---|---|---|---|"]
     for key, (pn, name, mat) in PARTS.items():
         if pn.split("-")[1].startswith(code):
-            out.append(f"| `{pn}` | {name} | {mat} | {('Yes, ' + format(LOG[key] / 25.4, '.2f') + ' in letters') if stamped(key) else 'No (too small or no flat face)'} |")
+            out.append(f"| `{pn}` | {name} | {mat} | {('Yes, ' + format(LOG[key] / 25.4, '.2f') + ' in letters') if stamped(key) else ('Not designed yet' if key not in LOG else 'No (too small or no flat face)')} |")
     out.append("")
 ws = load_workbook("docs/COMET_parts_list.xlsx")["Parts"]
 out += ["## Bought parts", "", "Same numbers as the Part # column in the [parts list](../app/parts.html).", "", "| Part # | Part |", "|---|---|"]

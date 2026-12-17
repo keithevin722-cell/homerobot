@@ -30,11 +30,11 @@ ul{padding-left:20px}li{margin:4px 0}a{color:var(--gold)}footer{margin-top:40px;
 <rect x="74" y="40" width="54" height="6" rx="3" fill="#ffb347"/><rect x="192" y="40" width="54" height="6" rx="3" fill="#ffb347"/>
 <g id="eyes"></g></svg>
 <div><span class="tag">Design in progress</span><h1 style="margin-top:8px">COMET Lite</h1><p class="sub" style="margin:4px 0 0;font-weight:600">Floors only. Small, simple, still COMET.</p><div class="stripe"></div>
-<p class="sub">A smaller, simpler COMET for one floor. Same look as his big brother (white squircle shell, dot-matrix eyes, gold pinstripe) and the same floor cleaning, but on two wheels with no stair legs, rings or arms.</p></div></div>
+<p class="sub">A smaller, simpler COMET for one floor. Same look as his big brother (white squircle shell, dot-matrix eyes, gold pinstripe) and the same floor cleaning, but on two wheel pods with no stair legs, rings or arms. The wheel pods plug into the same limb ports as COMET's legs, so parts swap between them.</p></div></div>
 <h2>Concept model</h2>
 <div class="view"><canvas id="c"></canvas></div>
 <p class="note">Concept: he drives a loop and leaves a clean path behind him. Drag to spin, pinch or scroll to zoom. Sizes in inches.</p>
-<h2>What it is</h2><table><tr><th>Job</th><td>Vacuum and wet-scrub hard floors and rugs on one level</td></tr><tr><th>Size (concept)</th><td>About 13 × 13 in footprint, 7 in tall: fits under most couches and beds</td></tr><tr><th>Moves on</th><td>2 drive wheels + 2 casters</td></tr><tr><th>Stairs</th><td>No: cliff sensors keep him off the edge</td></tr><tr><th>Arms</th><td>None</td></tr><tr><th>Face</th><td>Same dot-matrix eyes and status colors as COMET</td></tr><tr><th>Dock</th><td>Charging only (a mini water dock is an open question)</td></tr></table>
+<h2>What it is</h2><table><tr><th>Job</th><td>Vacuum and wet-scrub hard floors and rugs on one level</td></tr><tr><th>Size (concept)</th><td>About 13 × 13 in footprint, 7 in tall: fits under most couches and beds</td></tr><tr><th>Moves on</th><td>2 wheel pods (COMET's wheel + tire) bolted into the side limb ports, + 2 casters</td></tr><tr><th>Stairs</th><td>No: cliff sensors keep him off the edge</td></tr><tr><th>Arms</th><td>None</td></tr><tr><th>Face</th><td>Same dot-matrix eyes and status colors as COMET</td></tr><tr><th>Dock</th><td>Charging only (a mini water dock is an open question)</td></tr></table>
 <h2>Still to design</h2><ul><li>Final size and weight</li><li>2-wheel or 4-wheel drive</li><li>Vacuum + mop layout underneath</li><li>Charging-only dock, or a mini water dock</li><li>Which printed parts he shares with COMET (wheels, eyes, bumpers)</li></ul>
 <h2>The COMET family</h2><div class="grid"><a class="card" href="../"><b>COMET</b><span>The full home robot: stairs, six wheel-hand legs, two arms, water dock.</span></a><a class="card" href="../trail/"><b>COMET Trail</b><span>Heavy-duty on tracks, for the yard, deck, sand and mud.</span></a><a class="card" href="../docs/versions"><b>Compare all 3</b><span>Side by side, and how we'll pick which one to build first.</span></a></div>
 <footer>homerobot · COMET Lite · concept, not final · served from the GitHub repo with GitHub Pages</footer>
@@ -67,6 +67,10 @@ function face(w,h){const f=new THREE.Group();const scr=new THREE.Mesh(new THREE.
  [-w*0.22,w*0.22].forEach(cx=>{for(let i=0;i<9;i++)for(let j=0;j<9;j++){const u=(i-4)/4,v=(j-4)/4;if(u*u+v*v<=1.05){const d=new THREE.Mesh(dg,amber);d.position.set(cx+(i-4)*s,(j-4)*s-h*0.04,0.03);d.userData.v=v;eyes.add(d)}}});
  f.add(eyes);[-w*0.22,w*0.22].forEach(cx=>{const b=new THREE.Mesh(new THREE.PlaneGeometry(w*0.17,h*0.045),amber);b.position.set(cx,h*0.36,0.03);f.add(b)});
  f.userData.eyes=eyes;return f}
+function port(axis,sign){const g=new THREE.Group();const pl=new THREE.Mesh(new THREE.BoxGeometry(0.3,2.4,2.4),gold);pl.castShadow=true;g.add(pl);  // limb port, 2.4 in square
+ const key=new THREE.Mesh(new THREE.BoxGeometry(0.34,0.25,0.4),gold);key.position.y=1.3;g.add(key);
+ [[1,1],[1,-1],[-1,1],[-1,-1]].forEach(([a,b])=>{const bo=new THREE.Mesh(new THREE.CylinderGeometry(0.14,0.14,0.42,10),grey);bo.rotation.z=Math.PI/2;bo.position.set(0,a*0.875,b*0.875);g.add(bo)});
+ if(axis==='z')g.rotation.y=Math.PI/2;return g}
 let blinkT=2;function blink3d(eyes,t){const on=(t%4.3)<0.16;eyes.children.forEach(d=>d.visible=!on||d.userData.v>0.6)}
 function resize(){const w=cv.clientWidth,h=cv.clientHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}
 addEventListener('resize',resize);resize();
@@ -84,7 +88,8 @@ const fc=face(7.4,3.6);fc.position.set(0,4.4,6.52);bot.add(fc);                 
 const dome=new THREE.Mesh(new THREE.CylinderGeometry(1.6,1.8,1.2,32),M(0x2a2b30,{roughness:.2,metalness:.3}));dome.position.set(0,7.3,-1.5);bot.add(dome); // sensor puck
 const btn=new THREE.Mesh(new THREE.CylinderGeometry(0.6,0.6,0.25,24),gold);btn.position.set(2.8,7.0,2.2);bot.add(btn);
 const light=new THREE.Mesh(new THREE.BoxGeometry(9,0.18,0.1),amber);light.position.set(0,1.45,7.45);bot.add(light); // light line
-const wheels=[];[-6.4,6.4].forEach(x=>{const w=new THREE.Mesh(new THREE.CylinderGeometry(1.7,1.7,0.9,28),rubber);w.rotation.z=Math.PI/2;w.position.set(x,1.7,0);w.castShadow=true;bot.add(w);
+const wheels=[];[-1,1].forEach(sg=>{const pp=port('x');pp.position.set(sg*6.72,3.1,0);bot.add(pp);const stub=new THREE.Mesh(new THREE.BoxGeometry(0.9,1.6,1.6),grey);stub.position.set(sg*7.3,2.3,0);bot.add(stub)});
+[-7.9,7.9].forEach(x=>{const w=new THREE.Mesh(new THREE.CylinderGeometry(1.7,1.7,0.9,28),rubber);w.rotation.z=Math.PI/2;w.position.set(x,1.7,0);w.castShadow=true;bot.add(w);
  const hub=new THREE.Mesh(new THREE.CylinderGeometry(0.8,0.8,0.95,20),gold);hub.rotation.z=Math.PI/2;hub.position.copy(w.position);bot.add(hub);wheels.push(w)});
 [4.2,-4.2].forEach(z=>{const c=new THREE.Mesh(new THREE.SphereGeometry(0.55,16,12),grey);c.position.set(0,0.55,z);bot.add(c)});  // casters
 // cleaning trail behind him

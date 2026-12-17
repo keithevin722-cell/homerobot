@@ -57,6 +57,10 @@ function face(w,h){const f=new THREE.Group();const scr=new THREE.Mesh(new THREE.
  [-w*0.22,w*0.22].forEach(cx=>{for(let i=0;i<9;i++)for(let j=0;j<9;j++){const u=(i-4)/4,v=(j-4)/4;if(u*u+v*v<=1.05){const d=new THREE.Mesh(dg,amber);d.position.set(cx+(i-4)*s,(j-4)*s-h*0.04,0.03);d.userData.v=v;eyes.add(d)}}});
  f.add(eyes);[-w*0.22,w*0.22].forEach(cx=>{const b=new THREE.Mesh(new THREE.PlaneGeometry(w*0.17,h*0.045),amber);b.position.set(cx,h*0.36,0.03);f.add(b)});
  f.userData.eyes=eyes;return f}
+function port(axis,sign){const g=new THREE.Group();const pl=new THREE.Mesh(new THREE.BoxGeometry(0.3,2.4,2.4),gold);pl.castShadow=true;g.add(pl);  // limb port, 2.4 in square
+ const key=new THREE.Mesh(new THREE.BoxGeometry(0.34,0.25,0.4),gold);key.position.y=1.3;g.add(key);
+ [[1,1],[1,-1],[-1,1],[-1,-1]].forEach(([a,b])=>{const bo=new THREE.Mesh(new THREE.CylinderGeometry(0.14,0.14,0.42,10),grey);bo.rotation.z=Math.PI/2;bo.position.set(0,a*0.875,b*0.875);g.add(bo)});
+ if(axis==='z')g.rotation.y=Math.PI/2;return g}
 let blinkT=2;function blink3d(eyes,t){const on=(t%4.3)<0.16;eyes.children.forEach(d=>d.visible=!on||d.userData.v>0.6)}
 function resize(){const w=cv.clientWidth,h=cv.clientHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}
 addEventListener('resize',resize);resize();"""
@@ -107,7 +111,8 @@ const fc=face(7.4,3.6);fc.position.set(0,4.4,6.52);bot.add(fc);                 
 const dome=new THREE.Mesh(new THREE.CylinderGeometry(1.6,1.8,1.2,32),M(0x2a2b30,{roughness:.2,metalness:.3}));dome.position.set(0,7.3,-1.5);bot.add(dome); // sensor puck
 const btn=new THREE.Mesh(new THREE.CylinderGeometry(0.6,0.6,0.25,24),gold);btn.position.set(2.8,7.0,2.2);bot.add(btn);
 const light=new THREE.Mesh(new THREE.BoxGeometry(9,0.18,0.1),amber);light.position.set(0,1.45,7.45);bot.add(light); // light line
-const wheels=[];[-6.4,6.4].forEach(x=>{const w=new THREE.Mesh(new THREE.CylinderGeometry(1.7,1.7,0.9,28),rubber);w.rotation.z=Math.PI/2;w.position.set(x,1.7,0);w.castShadow=true;bot.add(w);
+const wheels=[];[-1,1].forEach(sg=>{const pp=port('x');pp.position.set(sg*6.72,3.1,0);bot.add(pp);const stub=new THREE.Mesh(new THREE.BoxGeometry(0.9,1.6,1.6),grey);stub.position.set(sg*7.3,2.3,0);bot.add(stub)});
+[-7.9,7.9].forEach(x=>{const w=new THREE.Mesh(new THREE.CylinderGeometry(1.7,1.7,0.9,28),rubber);w.rotation.z=Math.PI/2;w.position.set(x,1.7,0);w.castShadow=true;bot.add(w);
  const hub=new THREE.Mesh(new THREE.CylinderGeometry(0.8,0.8,0.95,20),gold);hub.rotation.z=Math.PI/2;hub.position.copy(w.position);bot.add(hub);wheels.push(w)});
 [4.2,-4.2].forEach(z=>{const c=new THREE.Mesh(new THREE.SphereGeometry(0.55,16,12),grey);c.position.set(0,0.55,z);bot.add(c)});  // casters
 // cleaning trail behind him
@@ -139,7 +144,8 @@ const rack=new THREE.Group();up.add(rack);const tube=(a,b)=>{const d=new THREE.V
 const lid=new THREE.Mesh(new THREE.CylinderGeometry(1.8,2,1.4,32),M(0x2a2b30,{roughness:.2,metalness:.3}));lid.position.set(-2,15.1,0);up.add(lid);
 // tracks: stadium path, lugs move along it
 const TR=3.4,TL=16,PER=2*TL+2*Math.PI*TR,NL=44;const tracks=[];
-[-10.2,10.2].forEach(z=>{const g=new THREE.Group();g.position.z=z;bot.add(g);
+[-1,1].forEach(sg=>{const pp=port('z');pp.position.set(0,8.2,sg*8.32);up.add(pp);const arm=new THREE.Mesh(new THREE.BoxGeometry(2.4,6,1.6),M(0x3a3c40));arm.position.set(0,6.1,sg*9.3);arm.castShadow=true;bot.add(arm)});
+[-11.6,11.6].forEach(z=>{const g=new THREE.Group();g.position.z=z;bot.add(g);
  [-TL/2,TL/2].forEach(x=>{const w=new THREE.Mesh(new THREE.CylinderGeometry(TR-0.5,TR-0.5,3.4,24),grey);w.rotation.x=Math.PI/2;w.position.set(x,TR,0);g.add(w)});
  [-4,0,4].forEach(x=>{const w=new THREE.Mesh(new THREE.CylinderGeometry(1.6,1.6,3.2,18),rubber);w.rotation.x=Math.PI/2;w.position.set(x,1.9,0);g.add(w)});
  const frame=new THREE.Mesh(new THREE.BoxGeometry(TL,2.6,1.2),M(0x3a3c40));frame.position.set(0,TR,z>0?-1.9:1.9);g.add(frame);
@@ -157,11 +163,11 @@ function loop(now){const dt=Math.min(.05,(now-last)/1000);last=now;t+=dt;
 requestAnimationFrame(loop);"""
 
 lite = page("lite", "COMET Lite", "COMET Lite", "Floors only. Small, simple, still COMET.",
-    "A smaller, simpler COMET for one floor. Same look as his big brother (white squircle shell, dot-matrix eyes, gold pinstripe) and the same floor cleaning, but on two wheels with no stair legs, rings or arms.",
+    "A smaller, simpler COMET for one floor. Same look as his big brother (white squircle shell, dot-matrix eyes, gold pinstripe) and the same floor cleaning, but on two wheel pods with no stair legs, rings or arms. The wheel pods plug into the same limb ports as COMET\'s legs, so parts swap between them.",
     "#f7f7f5", LITE_JS, "0xeef0f2", "[30,20,34]", 3,
     [("Job", "Vacuum and wet-scrub hard floors and rugs on one level"),
      ("Size (concept)", "About 13 × 13 in footprint, 7 in tall: fits under most couches and beds"),
-     ("Moves on", "2 drive wheels + 2 casters"),
+     ("Moves on", "2 wheel pods (COMET's wheel + tire) bolted into the side limb ports, + 2 casters"),
      ("Stairs", "No: cliff sensors keep him off the edge"),
      ("Arms", "None"),
      ("Face", "Same dot-matrix eyes and status colors as COMET"),
@@ -170,11 +176,11 @@ lite = page("lite", "COMET Lite", "COMET Lite", "Floors only. Small, simple, sti
     "Concept: he drives a loop and leaves a clean path behind him.")
 
 trail = page("trail", "COMET Trail", "COMET Trail", "Heavy-duty, on tracks, built for outside.",
-    "A tough COMET on two rubber tracks, for the yard, deck, sand and mud. Same face and paint job, a taller rugged body, headlights, a skid plate and a roll-bar rack on top.",
+    "A tough COMET on two track pods, for the yard, deck, sand and mud. The pods plug into the same limb ports as COMET\'s legs, so COMET can wear them too. Same face and paint job, a taller rugged body, headlights, a skid plate and a roll-bar rack on top.",
     "#f7f7f5", TRAIL_JS, "0xcfe3f2", "[50,22,38]", 7,
     [("Job", "Outdoor work: yard, deck, driveway, sand and mud (exact jobs to be decided)"),
      ("Size (concept)", "About 20 × 26 in footprint, 15 in tall"),
-     ("Moves on", "2 tracks, each on 2 end wheels and 3 road wheels"),
+     ("Moves on", "2 track pods bolted into the side limb ports, each with its own motor, 2 end wheels and 3 road wheels"),
      ("Steps and curbs", "Climbs low curbs, roots and logs; stairs to be decided"),
      ("Arms / tools", "Roll-bar rack on top for tools; arms to be decided"),
      ("Face", "Same dot-matrix eyes, plus headlights"),

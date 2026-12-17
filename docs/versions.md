@@ -4,10 +4,12 @@ COMET will come in 3 designs. We finish all 3 designs first, then choose which o
 
 The names below are working names and can change.
 
+**Shared parts rule:** the three share parts wherever they can: same brain and electronics, battery pack, face module, charging contacts and bought parts. Legs, wheel pods and track pods all plug into the same **limb port**, so modules swap between robots. See [limb-port.md](limb-port.md).
+
 | | COMET (full) | COMET Lite | COMET Trail |
 |---|---|---|---|
 | Job | Whole home: floors, stairs, tables, dishes | Floors only, one level | Outdoors: yard, deck, sand, mud |
-| Moves on | 6 wheel-hand legs (wheel, walk, grab, pad) | Wheels only | Tracks |
+| Moves on | 6 wheel-hand legs (wheel, walk, grab, pad) | 2 wheel pods in the side limb ports | 2 track pods in the side limb ports |
 | Stairs | Yes | No | Steps and curbs (to be designed) |
 | Tower arms | 2 (dishes, 2 lb each) | None | To be decided |
 | Dock | Water bay: tank or plumbed | Charging only | To be decided |
