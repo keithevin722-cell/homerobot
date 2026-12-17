@@ -14,9 +14,10 @@ Every COMET part has its own number, like a UPC for the robot.
 
 | Part # | Part | Material | Stamped |
 |---|---|---|---|
-| `S-LP101-A` | Limb port, body side (socket plate) | PETG | Not designed yet |
-| `S-LP102-A` | Limb port, module side (plug plate) | PETG | Not designed yet |
-| `S-LP103-A` | Limb port blank cap | PETG | Not designed yet |
+| `S-LP101-A` | Limb port, body side (socket plate) | PETG | Yes, 0.20 in letters |
+| `S-LP102-A` | Limb port, module side (plug plate) | PETG | Yes, 0.20 in letters |
+| `S-LP103-A` | Limb port blank cap | PETG | Yes, 0.20 in letters |
+| `S-LP104-A` | Limb port lock pin | PETG | No (too small or no flat face) |
 
 ## Legs and wheels
 

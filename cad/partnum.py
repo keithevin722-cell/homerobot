@@ -44,6 +44,7 @@ PARTS = {
     "shared/port_socket": ("S-LP101-A", "Limb port, body side (socket plate)", "PETG"),
     "shared/port_plug":   ("S-LP102-A", "Limb port, module side (plug plate)", "PETG"),
     "shared/port_cap":    ("S-LP103-A", "Limb port blank cap", "PETG"),
+    "shared/port_lockpin": ("S-LP104-A", "Limb port lock pin", "PETG"),
     "dock/face_ring_TPU": ("C-DK403-A", "Dock nozzle face ring", "TPU"),
 }
 STAMPED = {}   # key -> text size in mm, or None if no room (filled in as parts are stamped)

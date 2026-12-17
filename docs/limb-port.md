@@ -14,18 +14,33 @@
 
 COMET's six ports sit evenly around the bottom ring at 30°, 90°, 150°, 210°, 270° and 330° (0° = straight ahead), all at one height. The ports at **90° and 270°** point straight out the left and right sides, so a track pod there runs front to back. Lite and Trail use the same two side positions.
 
-## Port spec (rev A, concept)
+## Port spec (rev A)
+
+The port is a **twist-lock**, like a camera lens: push the module in, twist 30°, drop in the lock pin. To swap: pull the pin, twist back, pull out.
 
 | | |
 |---|---|
-| Face | 2.4 × 2.4 in square plate, 0.3 in thick |
-| Bolts | 4 × M4, on a 1.75 in square; brass heat-set inserts in the body side |
-| Locating key | 0.4 in tab on top, so a module only goes in one way |
-| Load | Designed for 30 lb per port (Trail rides on 2 ports) |
-| Power | XT60 in the center: 12V, up to 10A for a track pod motor |
-| Data | 3-pin servo bus (power, ground, signal), same as the STS3215 servos |
-| Module ID | Each module answers on the servo bus with its own ID range, so the robot knows a leg from a track pod |
-| Water and air | Two optional through-ports with the seal rings from the segment test (C-VT313 / C-VT314), capped when not used |
+| Size | 2.4 × 2.4 in square face; the socket is 0.71 in deep |
+| Bore | 1.57 in across, with 3 slots for the module's 3 lugs |
+| One way only | The lugs are spaced unevenly (0°, 110°, 230°) and there's an index notch on the edge to line up |
+| Lock | 30° twist, then a 0.12 in lock pin drops through both flanges so it can't twist loose |
+| Load | The lugs take the pull on 45° faces (so both parts print with no supports). Designed for 30 lb per port |
+| Power + data | 5 spring (pogo) pins in the socket floor: 2 for 12V power (up to 10A), 3 for the servo bus. They touch copper pads on the module's tip only when it's locked, so nothing is live while you twist |
+| Mounting | 4 × M4 bolts on a 1.75 in square fix the socket to the body and the plug to the module |
+| Water and air | Later: two through-ports with the seal rings from the segment test (C-VT313 / C-VT314) |
+
+## Test print
+
+`gcode/SK_LIMB_PORT_TEST.gcode` (PETG, about 6.3 h, 2.9 oz) prints the socket, a plug, a blank cap and the lock pin, all flat with no supports. PLA version: `gcode/pla/PLA_LIMB_PORT_TEST.gcode`.
+
+What to check:
+1. Line up the notches, push the plug in: it should slide in without forcing.
+2. Twist 30°: smooth, no binding. The lock pin holes line up at the end.
+3. Drop the pin in, then pull hard on the plug: it shouldn't move more than a hair.
+4. Try the plug in the wrong orientation: it shouldn't go in.
+5. The cap should twist in and out the same way.
+
+Later checks, once parts arrive: press in five 3/16 in pogo pins, stick copper tape on the plug's pads, and confirm each pin only touches its pad when locked. Then bolt the socket to a board and hang weight from the plug to test the 30 lb load.
 
 ## Shared part numbers
 
@@ -36,5 +51,5 @@ Shared parts start with **S** instead of C, L or T: `S-LP101-A` fits all three r
 | `S-LP101-A` | Limb port, body side (socket plate with heat-set inserts) |
 | `S-LP102-A` | Limb port, module side (plug plate with key) |
 | `S-LP103-A` | Limb port blank cap |
+| `S-LP104-A` | Limb port lock pin |
 
-Next: a printable limb-port test (socket + plug + cap) to check the fit and bolt strength before it goes into any body.

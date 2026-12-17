@@ -52,3 +52,11 @@ See `docs/arm-test.md`.
 | SK_PAD_CAP_TPU.gcode | TPU 95A | ~43 min | ~0.3 oz (8 g) |
 
 All files sliced with the first layer pulled in 0.006 in (0.15 mm, `xy_offset_layer_0`) to stop elephant's foot spoiling the fits.
+
+## Limb port test (twist-lock, rev A)
+
+| File | Material | Time | Filament |
+|---|---|---|---|
+| SK_LIMB_PORT_TEST.gcode | PETG | ~6.3 h | ~2.9 oz (81 g) |
+
+Socket, plug, blank cap and lock pin. See `docs/limb-port.md` for what to check.
