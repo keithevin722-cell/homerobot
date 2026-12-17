@@ -13,3 +13,10 @@ In PETG: the femur (with its snap-in knee-servo cradle), the hip bracket, the wh
 ![The printer running SK_VALVE_TEST_TPU at 225 °C nozzle and 50 °C bed](photos/2026-12-13-tpu-printing.jpg)
 
 Next on the printer: the TPU seals for the valve test (`SK_VALVE_TEST_TPU`).
+
+## Dec 17, 2026: arm gear test, first try failed
+![The first arm gear test print: the base and snap pin came out, but the worm and the axle walls turned into spaghetti](photos/2026-12-17-arm-test-v1-failed.jpg)
+
+The base, bearing blocks and snap pin printed fine. The worm was laid on its side, so the threads underneath had nothing to print on and turned to spaghetti; the nozzle then dragged the mess into the other parts. The wheel's hub also stuck out below the teeth, which left the teeth and lever starting in mid-air.
+
+Fixed in v2 (`SK_ARM_WORM_TEST`, reprint): the worm now prints as two halves, cut face down, glued and lined up with 3 filament pins; the wheel's hub is on one side only so it prints flat (a loose spacer ring makes up the rest); the axle walls are thicker (0.24 in) with gussets. Everything prints flat with no supports.

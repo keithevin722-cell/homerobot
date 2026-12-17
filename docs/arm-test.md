@@ -1,19 +1,23 @@
 # Tower-arm worm drive test + wheel pad cap (prototype 3)
 
-## Worm drive test (`gcode/SK_ARM_WORM_TEST.gcode`, PETG, about 6.1 h)
+## Worm drive test (`gcode/SK_ARM_WORM_TEST.gcode`, PETG, about 7.4 h)
+
+**v2 (Dec 17, 2026):** the first try failed because the worm printed on its side (see the build log). Now every part prints flat with no supports.
 The shoulder of each tower arm lifts through a 20:1 worm drive. This test proves the printed gears mesh, turn smoothly and **self-lock**, so a plate can't drop if power cuts.
 
 **Parts on the plate:**
 - **Base:** two snap-in bearing blocks for the worm, plus two walls that hold the wheel's axle.
-- **Worm:** the thread, with a crank flange and knob on one end. The flange has slots for an STS3215 servo horn later.
-- **Wheel with lever:** a 20-tooth wheel with a 4.7 in lever arm and weight holes at 1.6, 3.1 and 4.7 in from the center.
+- **Worm, in two halves:** the thread, with a crank flange and knob on one end, split lengthwise so each half prints cut face down. The flange has slots for an STS3215 servo horn later.
+- **Wheel with lever:** a 20-tooth wheel with a 4.7 in lever arm and weight holes at 1.6, 3.1 and 4.7 in from the center. Its hub sticks out on one side only.
+- **Spacer ring:** sits on the pin on the flat side of the wheel.
 - **Snap pin:** the wheel's axle, so no bolt is needed.
 
 **Assemble:**
-1. Press the worm's two shafts straight down into the bearing blocks until they snap in.
-2. Set the wheel between the two walls so its teeth rest in the worm's thread.
-3. Push the snap pin through the walls and the wheel until its tip clicks out the far side.
-4. Put a drop of light oil or grease on the teeth.
+1. **Glue the worm:** cut 3 pieces of 1.75 mm filament, each 0.43 in (11 mm) long. Push them into the holes in one half, put a thin line of CA (super) glue on the cut face, press the other half on so the threads line up, and hold for a minute. Let it cure 10 minutes. Sand off any glue squeeze-out on the threads.
+2. Press the worm's two shafts straight down into the bearing blocks until they snap in.
+3. Set the wheel between the two walls so its teeth rest in the worm's thread, with the spacer ring on its flat side.
+4. Push the snap pin through the walls, wheel and spacer until its tip clicks out the far side.
+5. Put a drop of light oil or grease on the teeth.
 
 **Test:**
 1. **Turn the crank knob.** The wheel should turn smoothly, one tooth per crank turn: 20 turns = one full wheel turn.

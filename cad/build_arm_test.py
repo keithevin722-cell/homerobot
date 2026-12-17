@@ -2,7 +2,8 @@
 1) Worm-drive test (PETG): the tower-arm shoulder gear. A printed worm turns a 20-tooth wheel (20:1)
    with a lever arm. Turn it by hand now; the crank flange takes an STS3215 horn later.
    Checks mesh, backlash, and that the worm self-locks (a weight on the lever can't turn it back).
-   Parts: arm_base (snap-in bearing blocks + axle walls), arm_worm, arm_wheel (with lever), arm_pin.
+   Parts: arm_base (snap-in bearing blocks + gusseted axle walls), arm_worm in two halves (glued, pinned),
+   arm_wheel (with lever, hub on one side), arm_spacer, arm_pin. v2: everything prints flat, no supports.
 2) Wheel pad cap (TPU): snaps over the outer face of the test wheel for pad mode (sand, mud).
 Fits from cad/fits.py (docs/fits.md). The CAD works in millimeters; the docs give inches."""
 import math, numpy as np
@@ -53,6 +54,18 @@ def worm():
     m += fl.translate((0, 0, flange_z))
     return m.rotate((0, 90, 0))                                         # axis along x, thread centered at 0
 
+PIN_X = (-(THREAD_L / 2 + 7), 0.0, THREAD_L / 2 + 6.5)                  # alignment pins: journal, thread core, journal
+def worm_halves():
+    """The worm split along its axis into two halves that print flat-face down with no supports
+    (the first test printed the whole worm on its side and the threads underneath had nothing to sit on).
+    Glue the halves with CA, lined up by three 1.75 mm filament pins, each 0.43 in (11 mm) long."""
+    w = worm()
+    for x in PIN_X:
+        w -= Manifold.cylinder(12, (1.75 + HOLE) / 2).translate((x, 0, -6))
+    top = w.trim_by_plane((0, 0, 1), 0)                                 # z >= 0, cut face at z = 0
+    bot = w.trim_by_plane((0, 0, -1), 0).rotate((180, 0, 0))            # flipped so its cut face is down too
+    return top, bot
+
 def wheel():
     pts = []
     rp, rt, rr = GP / 2, GO / 2, GR / 2
@@ -68,13 +81,16 @@ def wheel():
     t = 6.0
     helix = math.degrees(t * math.tan(math.atan(LEAD / (math.pi * WP))) / rp)
     g = Manifold.extrude(CrossSection([pts]), t, n_divisions=8, twist_degrees=helix)
-    g += cyl(17.2, 6, z=-(17.2 - t) / 2)   # hub doubles as spacers between the axle walls                                 # hub doubles as spacers
+    g += cyl(17.2 - 5.6, 6)                # hub on one side only, so the teeth and lever print flat on the bed
     lever = Manifold.batch_hull([cyl(6, 9), cyl(6, 6).translate((120, 0, 0))])
-    g += lever.translate((0, 0, 1))
+    g += lever
     for x in (40, 80, 120):
         g -= cyl(10, (5 + HOLE) / 2, z=-1).translate((x, 0, 0))         # weight holes
     g -= cyl(30, (5.0 + HOLE + SLIDE) / 2, z=-10)                       # spins on the 5 mm pin
     return g
+
+def spacer():   # loose ring on the pin: with the one-sided hub it centers the wheel between the walls
+    return cyl(5.6, 6) - cyl(8, (5.0 + HOLE + SLIDE) / 2, z=-1)
 
 GAP = 18.0                     # between the axle walls (worm passes between them)
 def base():
@@ -89,9 +105,13 @@ def base():
         blk -= box(10, 1.2, 12, (x - 5, JOURNAL / 2 + 2.0, zc - 4))
         m += blk
     wz = zc + CD
-    for y in (-GAP / 2 - 4, GAP / 2):                                   # axle walls for the wheel
-        wall = box(24, 4, wz + 9, (-12, y, 0))
-        wall -= Manifold.cylinder(10, (5.0 + HOLE) / 2).rotate((90, 0, 0)).translate((0, y + 6, wz))
+    WT = 6.0                                                            # wall thickness (was 4: too thin for 2.4 in tall)
+    for y, out in ((-GAP / 2 - WT, -1), (GAP / 2, 1)):                  # axle walls for the wheel
+        wall = box(24, WT, wz + 9, (-12, y, 0))
+        for gx in (-12, 9):                                             # outside gussets, so the walls can't snap off
+            yo = y + WT if out > 0 else y
+            wall += Manifold.batch_hull([box(3, 0.1, wz * 0.75, (gx, yo - 0.05, 0)), box(3, 12, 0.1, (gx, yo if out > 0 else yo - 12, 0))])
+        wall -= Manifold.cylinder(WT + 4, (5.0 + HOLE) / 2).rotate((90, 0, 0)).translate((0, y + WT + 2, wz))
         m += wall
     for x in (-L / 2 + 8, L / 2 - 8):
         for y in (-W / 2 + 8, W / 2 - 8):
@@ -99,7 +119,7 @@ def base():
     return m
 
 def pin():
-    span = 4 + GAP + 4 + 1.2
+    span = 6 + GAP + 6 + 1.2
     d = 5.0 - 0.1
     m = cyl(2, 9 / 2) + cyl(span + 2, d / 2, z=2)
     m += cyl(1.2, 5.8 / 2, z=2 + span) + cyl(1.2, 5.8 / 2, 4.4 / 2, z=2 + span + 1.2)
@@ -118,12 +138,15 @@ def pad_cap():   # TPU: stretches over the 3 mm rim band on the wheel's outer fa
 def drop(m):
     b = m.bounding_box(); return m.translate((0, 0, -b[2]))
 
-parts = {"arm_base": base(), "arm_worm": worm(), "arm_wheel": wheel(), "arm_pin": pin(), "pad_cap_TPU": pad_cap()}
+wt, wb = worm_halves()
+parts = {"arm_base": base(), "arm_worm_top": wt, "arm_worm_bottom": wb, "arm_wheel": wheel(), "arm_spacer": spacer(),
+         "arm_pin": pin(), "pad_cap_TPU": pad_cap()}
 for k, m in parts.items():
     export(m, f"stl/test3_{k}.stl", "TPU" if k.endswith("TPU") else "PETG")
     b = np.array(m.bounding_box()); print(k, "vol cm3 %.1f" % (m.volume() / 1000), "size", np.round(b[3:] - b[:3], 1))
-petg = (drop(parts["arm_base"]).translate((0, 40, 0)) + drop(parts["arm_wheel"]).translate((-55, -35, 0))
-        + drop(parts["arm_worm"]).translate((10, -80, 0)) + drop(parts["arm_pin"]).translate((60, -50, 0)))
+petg = (drop(parts["arm_base"]).translate((0, 45, 0)) + drop(parts["arm_wheel"]).translate((-62, -28, 0))
+        + drop(parts["arm_worm_top"]).translate((-20, -68, 0)) + drop(parts["arm_worm_bottom"]).translate((-20, -90, 0))
+        + drop(parts["arm_pin"]).translate((62, -60, 0)) + drop(parts["arm_spacer"]).translate((62, -85, 0)))
 export(petg, "stl/test3_arm_PETG.stl", "PETG", center=False)
 export(drop(parts["pad_cap_TPU"]), "stl/test3_pad_cap_TPU.stl", "TPU")
 print("plate", np.round(np.array(petg.bounding_box()), 1))
