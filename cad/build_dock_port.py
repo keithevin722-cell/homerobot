@@ -10,6 +10,7 @@ Fits from cad/fits.py (docs/fits.md)."""
 import numpy as np
 from manifold3d import Manifold, set_circular_segments
 from fits import HOLE, SLIDE, export
+from partnum import stamp, STAMPED
 set_circular_segments(96)
 
 def cyl(h, r, r2=None, z=0):
@@ -87,16 +88,18 @@ def drop(m):
 
 parts = {"port_comet": port_comet(), "port_dock": port_dock(), "face_ring_TPU": face_ring()}
 for k, m in parts.items():
-    export(m, f"stl/dock_{k}.stl", "TPU" if k.endswith("TPU") else "PETG")
+    export(stamp("dock/" + k, m), f"stl/dock_{k}.stl", "TPU" if k.endswith("TPU") else "PETG")
     print(k, "vol cm3 %.1f" % (m.volume() / 1000), "bbox", np.round(np.array(m.bounding_box()), 1))
 
 from manifold3d import Manifold as _M
 import trimesh
 duck = trimesh.load("stl/valve_duckbill_TPU.stl")                # already shrink-compensated
-petg = drop(parts["port_comet"]).translate((0, 32, 0)) + drop(parts["port_dock"]).translate((0, -38, 0))
+petg = stamp("dock/port_comet", parts["port_comet"]).translate((0, 32, 0)) + stamp("dock/port_dock", parts["port_dock"]).translate((0, -38, 0))
 export(petg, "stl/dock_port_test_PETG.stl", "PETG", center=False)
-tpu = drop(parts["face_ring_TPU"]).translate((-20, 0, 0)) + drop(parts["face_ring_TPU"]).translate((20, 0, 0))
+tpu = stamp("dock/face_ring_TPU", parts["face_ring_TPU"]).translate((-20, 0, 0)) + stamp("dock/face_ring_TPU", parts["face_ring_TPU"]).translate((20, 0, 0))
 t = export(tpu, "stl/dock_port_test_TPU_rings.stl", "TPU", center=False)
 d1 = duck.copy(); d1.apply_translation([-20, 25, 0]); d2 = duck.copy(); d2.apply_translation([20, 25, 0])
 trimesh.util.concatenate([t, d1, d2]).export("stl/dock_port_test_TPU.stl")
 print("plates written")
+
+print("stamped:", STAMPED)

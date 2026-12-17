@@ -6,6 +6,7 @@ Fits come from cad/fits.py (docs/fits.md):
   - the wheel PRESSES onto the D-shaft; the TPU tire STRETCHES onto the wheel
   - servo horns still use their M3 screws: they carry the joint torque
 """
+from partnum import stamp, STAMPED
 import sys, numpy as np
 from manifold3d import Manifold, set_circular_segments
 from fits import HOLE, SLIDE, PRESS, SNAP_CATCH, SNAP_GAP, snap_strain, export
@@ -113,5 +114,7 @@ print("servo snap arm strain %.1f%%" % (100 * snap_strain(wall - c, SNAP_CATCH, 
       "| motor tongue strain %.1f%%" % (100 * snap_strain(2.0, SNAP_CATCH, 14)))
 for name, f, mat in [("hip_bracket", hip, "PETG"), ("femur", femur, "PETG"), ("tibia", tibia, "PETG"),
                      ("wheel", wheel, "PETG"), ("tire_TPU", tire, "TPU")]:
-    t = export(f(), f"{out}/comet_{name}.stl", mat)
+    t = export(stamp("leg/" + name, f()), f"{out}/comet_{name}.stl", mat)
     print(name, t.is_watertight, np.round(t.extents, 1), round(t.volume / 1000, 1), "cm3")
+
+print("stamped:", STAMPED)

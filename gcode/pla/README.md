@@ -3,12 +3,12 @@
 These are the same v2 parts sliced for PLA, so you can check fits and snaps now:
 | File | Time | Weight |
 |---|---|---|
-| PLA_HIP.gcode | ~2.4 h | ~29 g |
-| PLA_FEMUR.gcode | ~3.3 h | ~42 g |
-| PLA_TIBIA.gcode | ~1.5 h | ~19 g |
-| PLA_WHEEL.gcode | ~2.0 h | ~27 g |
-| PLA_VALVE_TEST.gcode | ~7.7 h | ~98 g |
-| PLA_DOCK_PORT.gcode | ~6.9 h | ~93 g |
+| PLA_HIP.gcode | ~2.5 h | ~30 g |
+| PLA_FEMUR.gcode | ~3.6 h | ~45 g |
+| PLA_TIBIA.gcode | ~1.7 h | ~21 g |
+| PLA_WHEEL.gcode | ~2.1 h | ~28 g |
+| PLA_VALVE_TEST.gcode | ~8.0 h | ~101 g |
+| PLA_DOCK_PORT.gcode | ~7.7 h | ~100 g |
 
 PLA: 205 °C (210 °C first layer) / bed 60 °C, 0.008 in (0.2 mm) layers, 4 walls, 25% gyroid, 2 in/s (50 mm/s).
 

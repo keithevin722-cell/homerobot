@@ -1,0 +1,128 @@
+# COMET part numbers
+
+Every COMET part has its own number, like a UPC for the robot.
+
+**Format:** `C-LG101-A` = version · group + number · revision.
+- **Version:** C = COMET, L = COMET Lite, T = COMET Trail
+- **Group:** LG legs and wheels, AR arms, VT valve and segment tests, DK dock (more groups as the design grows)
+- **Revision:** A is the first version; the letter goes up each time the part's shape changes
+- **Bought parts:** C-B0001 and up, in the parts list order (never stamped)
+
+**Stamp:** printed parts have the number sunk 0.016 in (0.4 mm) into the face that sits on the bed, mirrored so it reads right when you turn the part over. Parts with no flat spot big enough (pins, rings, TPU seals) keep their number here but aren't stamped. Parts printed before Dec 17, 2026 have no stamp.
+
+## Legs and wheels
+
+| Part # | Part | Material | Stamped |
+|---|---|---|---|
+| `C-LG101-B` | Test leg: hip bracket | PETG | Yes, 0.20 in letters |
+| `C-LG102-B` | Test leg: femur (snap-in knee servo cradle) | PETG | Yes, 0.20 in letters |
+| `C-LG103-B` | Test leg: tibia (snap-in motor tongue) | PETG | Yes, 0.20 in letters |
+| `C-LG104-A` | Wheel-hand wheel | PETG | Yes, 0.12 in letters |
+| `C-LG105-A` | Wheel-hand tire | TPU | No (too small or no flat face) |
+| `C-LG106-A` | Wheel pad cap (pad mode) | TPU | No (too small or no flat face) |
+
+## Arms
+
+| Part # | Part | Material | Stamped |
+|---|---|---|---|
+| `C-AR201-B` | Arm gear test: base, bearing blocks, axle walls | PETG | Yes, 0.20 in letters |
+| `C-AR202-A` | Arm gear test: worm, top half | PETG | No (too small or no flat face) |
+| `C-AR203-A` | Arm gear test: worm, bottom half | PETG | No (too small or no flat face) |
+| `C-AR204-B` | Arm gear test: 20-tooth wheel with lever | PETG | Yes, 0.16 in letters |
+| `C-AR205-A` | Arm gear test: spacer ring | PETG | No (too small or no flat face) |
+| `C-AR206-B` | Arm gear test: snap pin (wheel axle) | PETG | No (too small or no flat face) |
+
+## Valve and segment tests
+
+| Part # | Part | Material | Stamped |
+|---|---|---|---|
+| `C-VT301-A` | Valve test: duct, outer | PETG | No (too small or no flat face) |
+| `C-VT302-A` | Valve test: duct, inner | PETG | No (too small or no flat face) |
+| `C-VT303-A` | Valve test: duct cap (snap) | PETG | No (too small or no flat face) |
+| `C-VT304-A` | Valve test: wiper | TPU | No (too small or no flat face) |
+| `C-VT305-A` | Valve test: pinch valve body | PETG | Yes, 0.16 in letters |
+| `C-VT306-A` | Valve test: pinch plunger | PETG | No (too small or no flat face) |
+| `C-VT307-A` | Valve test: pinch cam | PETG | No (too small or no flat face) |
+| `C-VT308-A` | Valve test: pinch tube | TPU | No (too small or no flat face) |
+| `C-VT309-A` | Duckbill check valve (also used in the dock ports) | TPU | No (too small or no flat face) |
+| `C-VT310-A` | Valve test: axle pin | PETG | No (too small or no flat face) |
+| `C-VT311-A` | Segment joint test: segment A | PETG | Yes, 0.12 in letters |
+| `C-VT312-A` | Segment joint test: segment B | PETG | Yes, 0.12 in letters |
+| `C-VT313-A` | Segment seal ring, air | TPU | No (too small or no flat face) |
+| `C-VT314-A` | Segment seal ring, water | TPU | No (too small or no flat face) |
+
+## Dock
+
+| Part # | Part | Material | Stamped |
+|---|---|---|---|
+| `C-DK401-A` | Dock port test: COMET side | PETG | Yes, 0.20 in letters |
+| `C-DK402-A` | Dock port test: dock side (nozzles) | PETG | Yes, 0.20 in letters |
+| `C-DK403-A` | Dock nozzle face ring | TPU | No (too small or no flat face) |
+
+## Bought parts
+
+Same numbers as the Part # column in the [parts list](../app/parts.html).
+
+| Part # | Part |
+|---|---|
+| `C-B0001` | Feetech STS3215 12V 30 kg·cm (417 oz·in) serial servo (ST3215-C047) |
+| `C-B0002` | Waveshare Bus Servo Driver HAT (A), ESP32 onboard |
+| `C-B0003` | Pololu 150:1 micro metal gearmotor, 12V (wheel motor) |
+| `C-B0004` | Adafruit DRV8833 dual motor driver |
+| `C-B0005` | Adafruit 12V 5A switching power supply (#352) |
+| `C-B0006` | PETG filament, 1 kg (white) |
+| `C-B0007` | Overture TPU 95A filament, 1 kg (black) |
+| `C-B0008` | Amass XT60H connectors, 5 pairs |
+| `C-B0009` | M3 screw assortment + silicone wire |
+| `C-B0010` | NVIDIA Jetson Orin Nano Super dev kit |
+| `C-B0011` | Luxonis OAK-D Lite depth camera |
+| `C-B0012` | LD19 (D500) 360° lidar kit |
+| `C-B0013` | Adafruit BNO085 9-DOF IMU |
+| `C-B0014` | Adafruit VL53L1X time-of-flight sensor |
+| `C-B0015` | 4S 14.8V 5500 mAh LiPo, XT60 |
+| `C-B0016` | ToolkitRC M6 V2 balance charger, 150W 1-6S |
+| `C-B0017` | 12V buck converter, 20A (battery → servo rail) |
+| `C-B0018` | 12V mini diaphragm water pump |
+| `C-B0019` | Sunon PF97331BX 9733 blower, 12V 42W |
+| `C-B0020` | Adafruit mini USB microphone (#3367) |
+| `C-B0021` | Silicone tubing 5/16 in ID × 7/16 in OD, 10 ft |
+| `C-B0022` | MG90S metal-gear micro servo |
+| `C-B0023` | Adafruit PCA9685 16-channel servo driver |
+| `C-B0024` | Pololu 100:1 micro metal gearmotor HPCB 12V (#3041) |
+| `C-B0025` | Pololu 50:1 37D gearmotor 12V, 64 CPR encoder (#4753) |
+| `C-B0026` | Pololu DRV8874 motor driver carrier (#4035) |
+| `C-B0027` | Adafruit NeoPixel NeoMatrix 8×8 RGB |
+| `C-B0028` | WS2812B LED strip, 16.4 ft, 60 LEDs per 3.3 ft (300 LEDs) |
+| `C-B0029` | MatterHackers clear translucent PETG, 1 kg |
+| `C-B0030` | Waveshare ESP32-S3-Touch-LCD-3.5 (320×480 touch) |
+| `C-B0031` | Flush emergency stop button |
+| `C-B0032` | Adafruit MAX98357A I2S 3W amplifier |
+| `C-B0033` | Adafruit mono enclosed speaker 3W 4Ω (#3351) |
+| `C-B0034` | Spot steamer parts (heater block, thermal fuse, thermistor, solenoid valve) |
+| `C-B0035` | Acrylic camera dome, 5 in (lidar cover) |
+| `C-B0036` | Trimbrite gold pinstripe tape 1/4 in (T1222) |
+| `C-B0037` | Prusament PETG Yellow Gold, 1 kg |
+| `C-B0038` | SprayMax 2K Glamour high-gloss clear, 11.8 oz |
+| `C-B0039` | Filler primer + gloss white enamel spray |
+| `C-B0040` | Dock: 12V mini diaphragm water pump |
+| `C-B0041` | Dock: Delta BFB1012EH 9733 blower, 12V 2.94A |
+| `C-B0042` | Dock: Mean Well LRS-150-24 (24V 6.5A) |
+| `C-B0043` | Dock: ToolkitRC M6 V2 balance charger |
+| `C-B0044` | Dock: Adafruit ESP32-S3 Feather (#5323) |
+| `C-B0045` | Dock: DFRobot non-contact liquid level sensor (SEN0204) |
+| `C-B0046` | Dock: spring contact pogo pins, 3/16 in (5 mm), 10A |
+| `C-B0047` | Dock: K&J D52 disc magnet 5/16 × 1/8 in |
+| `C-B0048` | Dock: 1-gallon HDPE utility jugs, case of 12 (S-10746) |
+| `C-B0049` | Dock: Adafruit water detection sensor (#4965) |
+| `C-B0050` | Dock: washable HEPA filter + dust bag |
+| `C-B0051` | Dock: silicone tubing 5/16 in ID, 10 ft |
+| `C-B0052` | Dock: PETG filament, 1 kg |
+| `C-B0053` | Plumbed module: Adafruit 12V solenoid valve (#997) |
+| `C-B0054` | Plumbed module: ice-maker line kit, 25 ft + shut-off |
+| `C-B0055` | Plumbed module: GE GXRTDR inline filter |
+| `C-B0056` | Plumbed module: John Guest 5/16 in check valve |
+| `C-B0057` | Plumbed module: float overflow switch |
+| `C-B0058` | Tower arms: steel worm set 20:1, module 1.5, 20T |
+| `C-B0059` | Tower arms: GT2 20T/60T pulley + belt kit (3:1) |
+| `C-B0060` | Tower arms: carbon-fiber tube set (upper arm + 3 telescoping stages) |
+| `C-B0061` | Tower arms: DSSERVO DS3218MG 20 kg·cm servo |

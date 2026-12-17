@@ -9,6 +9,7 @@ Fits from cad/fits.py (docs/fits.md). The CAD works in millimeters; the docs giv
 import math, numpy as np
 from manifold3d import Manifold, CrossSection, set_circular_segments
 from fits import HOLE, SLIDE, export
+from partnum import stamp, STAMPED
 set_circular_segments(96)
 
 def cyl(h, r, r2=None, z=0):
@@ -142,11 +143,12 @@ wt, wb = worm_halves()
 parts = {"arm_base": base(), "arm_worm_top": wt, "arm_worm_bottom": wb, "arm_wheel": wheel(), "arm_spacer": spacer(),
          "arm_pin": pin(), "pad_cap_TPU": pad_cap()}
 for k, m in parts.items():
-    export(m, f"stl/test3_{k}.stl", "TPU" if k.endswith("TPU") else "PETG")
+    export(stamp(("leg/" if k.endswith("TPU") else "arm/") + k, m), f"stl/test3_{k}.stl", "TPU" if k.endswith("TPU") else "PETG")
     b = np.array(m.bounding_box()); print(k, "vol cm3 %.1f" % (m.volume() / 1000), "size", np.round(b[3:] - b[:3], 1))
-petg = (drop(parts["arm_base"]).translate((0, 45, 0)) + drop(parts["arm_wheel"]).translate((-62, -28, 0))
-        + drop(parts["arm_worm_top"]).translate((-20, -68, 0)) + drop(parts["arm_worm_bottom"]).translate((-20, -90, 0))
-        + drop(parts["arm_pin"]).translate((62, -60, 0)) + drop(parts["arm_spacer"]).translate((62, -85, 0)))
+petg = (stamp("arm/arm_base", parts["arm_base"]).translate((0, 45, 0)) + stamp("arm/arm_wheel", parts["arm_wheel"]).translate((-62, -28, 0))
+        + stamp("arm/arm_worm_top", parts["arm_worm_top"]).translate((-20, -68, 0)) + stamp("arm/arm_worm_bottom", parts["arm_worm_bottom"]).translate((-20, -90, 0))
+        + stamp("arm/arm_pin", parts["arm_pin"]).translate((62, -60, 0)) + stamp("arm/arm_spacer", parts["arm_spacer"]).translate((62, -85, 0)))
 export(petg, "stl/test3_arm_PETG.stl", "PETG", center=False)
-export(drop(parts["pad_cap_TPU"]), "stl/test3_pad_cap_TPU.stl", "TPU")
+export(stamp("leg/pad_cap_TPU", parts["pad_cap_TPU"]), "stl/test3_pad_cap_TPU.stl", "TPU")
+print("stamped:", STAMPED)
 print("plate", np.round(np.array(petg.bounding_box()), 1))

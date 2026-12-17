@@ -14,6 +14,7 @@ Two print plates are written: valve_test_PETG.stl and valve_test_TPU.stl."""
 import numpy as np
 from manifold3d import Manifold, set_circular_segments
 from fits import HOLE, SLIDE, SNAP_CATCH, SNAP_GAP, snap_strain, export
+from partnum import stamp, STAMPED
 set_circular_segments(96)
 
 def cyl(h, r, r2=None, z=0):
@@ -149,18 +150,20 @@ parts = {
 }
 print("snap strain: cap finger %.1f%%, segment arm %.1f%%" % (100 * snap_strain(1.9, 0.5, 9), 100 * snap_strain(2.0, SNAP_CATCH, 16)))
 for k, m in parts.items():
-    export(m, f"stl/valve_{k}.stl", "TPU" if k.endswith("TPU") else "PETG")
+    export(stamp("valve/" + k, m), f"stl/valve_{k}.stl", "TPU" if k.endswith("TPU") else "PETG")
     print(k, "vol cm3 %.1f" % (m.volume() / 1000), "bbox", np.round(np.array(m.bounding_box()), 1))
 
 # print plates (centred on the 235 x 235 bed)
-petg = (drop(parts["duct_outer"]).translate((-55, 40, 0)) + drop(parts["duct_inner"]).translate((-55, 0, 0))
-        + drop(parts["duct_cap"]).translate((-55, -42, 0)) + drop(parts["pinch_body"]).translate((-5, 45, 0))
-        + drop(parts["pinch_plunger"].rotate((90, 0, 0))).translate((40, 50, 0)) + drop(parts["pinch_cam"]).translate((-15, 5, 0))
-        + drop(parts["axle_pin"]).translate((45, 28, 0))
-        + drop(parts["seg_a"]).translate((0, -45, 0)) + drop(parts["seg_b"]).translate((50, -10, 0)))
-tpu = (drop(parts["wiper_TPU"]).translate((-30, 0, 0)) + drop(parts["pinch_tube_TPU"]).translate((5, 0, 0))
-       + drop(parts["duckbill_TPU"]).translate((30, 0, 0)) + drop(parts["seal_air_TPU"]).translate((-30, 30, 0))
-       + drop(parts["seal_water_TPU"]).translate((5, 30, 0)))
+petg = (stamp("valve/duct_outer", parts["duct_outer"]).translate((-55, 40, 0)) + stamp("valve/duct_inner", parts["duct_inner"]).translate((-55, 0, 0))
+        + stamp("valve/duct_cap", parts["duct_cap"]).translate((-55, -42, 0)) + stamp("valve/pinch_body", parts["pinch_body"]).translate((-5, 45, 0))
+        + stamp("valve/pinch_plunger", parts["pinch_plunger"].rotate((90, 0, 0))).translate((40, 50, 0)) + stamp("valve/pinch_cam", parts["pinch_cam"]).translate((-15, 5, 0))
+        + stamp("valve/axle_pin", parts["axle_pin"]).translate((45, 28, 0))
+        + stamp("valve/seg_a", parts["seg_a"]).translate((0, -45, 0)) + stamp("valve/seg_b", parts["seg_b"]).translate((50, -10, 0)))
+tpu = (stamp("valve/wiper_TPU", parts["wiper_TPU"]).translate((-30, 0, 0)) + stamp("valve/pinch_tube_TPU", parts["pinch_tube_TPU"]).translate((5, 0, 0))
+       + stamp("valve/duckbill_TPU", parts["duckbill_TPU"]).translate((30, 0, 0)) + stamp("valve/seal_air_TPU", parts["seal_air_TPU"]).translate((-30, 30, 0))
+       + stamp("valve/seal_water_TPU", parts["seal_water_TPU"]).translate((5, 30, 0)))
 export(petg, "stl/valve_test_PETG.stl", "PETG", center=False); export(tpu, "stl/valve_test_TPU.stl", "TPU", center=False)
 for n, m in (("PETG", petg), ("TPU", tpu)):
     print("plate", n, np.round(np.array(m.bounding_box()), 1))
+
+print("stamped:", STAMPED)
