@@ -29,6 +29,10 @@ The port is a **twist-lock**, like a camera lens: push the module in, twist 30°
 | Mounting | 4 × M4 bolts on a 1.75 in square fix the socket to the body and the plug to the module |
 | Water and air | Later: two through-ports with the seal rings from the segment test (C-VT313 / C-VT314) |
 
+## Rev B: powered lock (so COMET can swap parts himself)
+
+Same lugs, slots and contacts as rev A, but the socket gets a lock collar turned by a small servo, plus a spring latch that holds if power fails. A module just pushes in straight; the collar turns 30° to capture it. Rev A (manual twist + pin) comes first to prove the fit and the strength. See "Swappable parts" in `design.md`.
+
 ## Test print
 
 `gcode/SK_LIMB_PORT_TEST.gcode` (PETG, about 6.3 h, 2.9 oz) prints the socket, a plug, a blank cap and the lock pin, all flat with no supports. PLA version: `gcode/pla/PLA_LIMB_PORT_TEST.gcode`.

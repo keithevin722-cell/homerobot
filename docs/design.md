@@ -71,6 +71,29 @@ Comet cleans every floor in the house, not just the stairs: all rooms, hallways,
 - Interlock: both tower arms and all forearms must be folded before any stepping.
 - 3D: "Table demo" in `app/comet3d.html`.
 
+## Swappable parts: one body, many jobs
+COMET keeps one body and one personality and changes his parts for the job. Every limb plugs into a **limb port** (`docs/limb-port.md`), so a leg can come off and a track pod, an arm, a hand or a yard tool can go on. On garden day he takes his legs off and puts his garden parts on, by himself.
+
+- **Same outer body every day:** white shell, face, pinstripe, six ports. Inner shells and internal modules (water tank, bigger battery, debris bin) swap too, through the top deck.
+- **Twist-lock with a powered collar (port rev B):** rev A is a manual twist plus a lock pin, to prove the fit and strength. Rev B keeps the same lugs and slots, but the socket gets a **lock collar turned by a small servo**. The module just pushes in straight; the collar turns 30 degrees to capture its lugs and a spring latch clicks in. To let go, the collar turns back. No hands needed, so he can swap parts himself. If power fails, the spring latch keeps the module locked.
+- **Parts rack (on the dock):** each module stands in its own cradle, held at the right height and angle for a port.
+- **How he swaps a leg:**
+  1. He stands on the other legs (at least 4) and drops his rings low.
+  2. He turns his body so the port faces an empty cradle, slides the leg into it, and his collar lets go.
+  3. He turns to the cradle with the new module, pushes the port onto it, and the collar locks.
+  4. The servo bus reads the new module's ID, and he checks it moves before he drives off.
+  He swaps one port at a time and never lifts a leg he needs for balance. For a full change (legs off, tracks on) he works in an order that always leaves him standing on at least 4 supports, or he sits on the rack's support pad while the side ports change.
+- **Garden setup (example):** track pods in the two side ports, a weed-picking hand in front, a string trimmer or leaf rake in back, debris bin inside. Yard tools have guards and stop if anything comes close.
+
+## Long-reach wand (under beds, ceiling corners)
+- **Why:** a king bed is 76 in deep, so its middle is 38 in in from the side; a queen's is 30 in. His leg reaches only about 10 in past his body. An 8 ft ceiling is 96 in; he reaches about 40 in high.
+- **The wand:** a 3-stage telescoping carbon-fiber tube, about 30 in collapsed and 72 in extended. It stands in a holder on the dock and he only picks it up when he needs it.
+- **Heads:** a flat under-bed nozzle (about 10 in wide, 1 in tall, on small rollers) and a soft round ceiling brush.
+- **Under the bed:** a front hand grabs the wand's handle in grab mode; the handle seals over the hand's nozzle, so suction runs through the leg's air channel into the wand. He zigzags to the middle and back while driving along the side, then does the other side. The nozzle slides on the floor, so the wand's weight is carried by the floor, not his hand. (Bed demo in `app/comet3d.html`.)
+- **Beds with 7 in or more underneath:** he can also drop his rings and drive part way under (he's about 6.5 in tall collapsed).
+- **Ceiling corners:** a tower arm holds the wand straight up with the ceiling brush, rings up. The brush loosens cobwebs and dust; he vacuums the floor after.
+- **Safety:** he only extends the wand all the way when it's straight up or the nozzle is resting on the floor, never sticking straight out in the air.
+
 ## Wheel-hands (every limb)
 Each limb ends in a **wheel-hand**: a motorized wheel that flips up and tucks behind the wrist, uncovering a 4-finger hand.
 - **Wheel mode:** wheel down, fingers folded flat around the hub. Fast, quiet driving on floors.

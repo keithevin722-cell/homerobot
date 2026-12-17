@@ -54,7 +54,7 @@ ul{margin:0;padding-left:18px}li{margin:4px 0}
 </div>
 <div class="bar">
   <button id="play">Pause</button>
-  <button id="modeR" class="mode">Routine</button><button id="modeS" class="mode">Stairs demo</button><button id="modeT" class="mode">Steam demo</button><button id="modeC" class="mode">Table demo</button><button id="modeK" class="mode">Dishes demo</button><button id="modeD" class="mode">Dock demo</button><span id="dockBtns" style="display:none"><button id="dkT" class="mode on">Tank module</button><button id="dkP" class="mode">Plumbed module</button></span>
+  <button id="modeR" class="mode">Routine</button><button id="modeS" class="mode">Stairs demo</button><button id="modeT" class="mode">Steam demo</button><button id="modeC" class="mode">Table demo</button><button id="modeK" class="mode">Dishes demo</button><button id="modeD" class="mode">Dock demo</button><button id="modeB" class="mode">Bed demo</button><span id="dockBtns" style="display:none"><button id="dkT" class="mode on">Tank module</button><button id="dkP" class="mode">Plumbed module</button></span>
   <span id="routineBtns" style="display:contents">
   <button data-t="0">Shell</button><button data-t="2">Peek</button><button data-t="4.4">Unfold</button>
   <button data-t="5.6">Hello</button><button data-t="7.2">Scuttle</button><button data-t="12.3">Reach test</button>
@@ -72,7 +72,7 @@ ul{margin:0;padding-left:18px}li{margin:4px 0}
       <tr><td>High reach</td><td>Tower arm, body up</td><td class="n">≈ 40 in with the tower arm</td></tr>
       <tr><td>Side reach</td><td>Any limb out along the floor</td><td class="n">≈ 20 in from his rim</td></tr>
     </tbody></table>
-    <p style="color:var(--mute);font-size:14px;margin:10px 0 0"><b>Dishes demo:</b> at the table he plants all six legs, slides his dish caddy out of his side, and uses both geared tower arms at once to load a plate (suction cup + rim pinch) and a glass (wrapped, kept level), then a fork (fingernails under the handle). He folds up, backs away, carries the caddy low and slow to the sink, stops just short of the cabinet with his front legs tucked (the cabinet goes to the floor) and his side and rear legs spread wide, rises to counter height and sets each piece in the sink. <b>Dock demo:</b> he backs onto his dock; guide rails and magnets line him up over three sealed floor ports. The dock empties his dust bin, draws out his dirty water, rinses and refills his clean water, dries his pads, and charges him. Switch between the <b>tank module</b> (two slide-out jugs) and the <b>plumbed module</b> (water line + drain). <b>Table demo:</b> all six legs swing out as outriggers, 4 rings up, then a tower arm unfolds from his top (he has a matched pair; the second stays folded here) to move the mug aside, mist, scrub, dry, and put the mug back. Counters work the same way from a taller stance. All six walking limbs mount evenly around the bottom ring, 60° apart at the same height, each on a standard limb port that COMET Lite's wheel pods and COMET Trail's track pods also plug into. <b>Steam demo:</b> he finds a stuck-on spot on sealed tile, checks for pets, steams it in short bursts, swaps to the sponge and scrubs it clean. <b>Stairs demo:</b> he cleans top-down, vacuuming each step with one front hand while a spinning sponge in the other lightly scrubs the riser, standing on the steps below the one he's cleaning (10&quot; deep, 7.75&quot; tall steps, to scale). The face sits between the two front limbs. In shell mode his screen goes dark, so his face disappears into the smooth white shell. Concept numbers only.</p>
+    <p style="color:var(--mute);font-size:14px;margin:10px 0 0"><b>Dishes demo:</b> at the table he plants all six legs, slides his dish caddy out of his side, and uses both geared tower arms at once to load a plate (suction cup + rim pinch) and a glass (wrapped, kept level), then a fork (fingernails under the handle). He folds up, backs away, carries the caddy low and slow to the sink, stops just short of the cabinet with his front legs tucked (the cabinet goes to the floor) and his side and rear legs spread wide, rises to counter height and sets each piece in the sink. <b>Bed demo:</b> on bed day he picks up his long-reach wand from its stand (30 in collapsed, up to 72 in extended), rolls up to the side of a king bed (shown see-through), and zigzags the flat nozzle under it to the middle (the gold line) and back while driving the whole length of the side. Then he puts the wand back and does the other side. <b>Dock demo:</b> he backs onto his dock; guide rails and magnets line him up over three sealed floor ports. The dock empties his dust bin, draws out his dirty water, rinses and refills his clean water, dries his pads, and charges him. Switch between the <b>tank module</b> (two slide-out jugs) and the <b>plumbed module</b> (water line + drain). <b>Table demo:</b> all six legs swing out as outriggers, 4 rings up, then a tower arm unfolds from his top (he has a matched pair; the second stays folded here) to move the mug aside, mist, scrub, dry, and put the mug back. Counters work the same way from a taller stance. All six walking limbs mount evenly around the bottom ring, 60° apart at the same height, each on a standard limb port that COMET Lite's wheel pods and COMET Trail's track pods also plug into. <b>Steam demo:</b> he finds a stuck-on spot on sealed tile, checks for pets, steams it in short bursts, swaps to the sponge and scrubs it clean. <b>Stairs demo:</b> he cleans top-down, vacuuming each step with one front hand while a spinning sponge in the other lightly scrubs the riser, standing on the steps below the one he's cleaning (10&quot; deep, 7.75&quot; tall steps, to scale). The face sits between the two front limbs. In shell mode his screen goes dark, so his face disappears into the smooth white shell. Concept numbers only.</p>
   </section>
   <section class="card"><h2>Why round?</h2>
     <ul>
@@ -390,12 +390,13 @@ function place(el,obj,op){obj.getWorldPosition(v);v.project(cam);el.style.left=(
 let mode='routine',ts=0,tsm=0,tcm=0,t=0,playing=true,last=performance.now(),wheelRot=0,prevX=0,prevZ=0,shown='';
 const phaseEl=document.getElementById('phase'),sayEl=document.getElementById('say');
 function frame(now){
-  const dt=Math.min(0.05,(now-last)/1000);last=now;if(playing){if(mode==='stairs')ts=(ts+dt)%SLOOP;else if(mode==='steam')tsm=(tsm+dt)%TSL;else if(mode==='counter')tcm=(tcm+dt)%TCT;else if(mode==='dock')tdk=(tdk+dt)%DKL;else if(mode==='dishes')tds=(tds+dt)%DSL;else t=(t+dt)%LOOP}
+  const dt=Math.min(0.05,(now-last)/1000);last=now;if(playing){if(mode==='stairs')ts=(ts+dt)%SLOOP;else if(mode==='steam')tsm=(tsm+dt)%TSL;else if(mode==='counter')tcm=(tcm+dt)%TCT;else if(mode==='dock')tdk=(tdk+dt)%DKL;else if(mode==='dishes')tds=(tds+dt)%DSL;else if(mode==='bed')tbd=(tbd+dt)%BL;else t=(t+dt)%LOOP}
   if(mode==='stairs'){stairsFrame(now,dt);return}
   if(mode==='steam'){steamFrame(now,dt);return}
   if(mode==='counter'){tableFrame(now,dt);return}
   if(mode==='dock'){dockFrame(now,dt);return}
   if(mode==='dishes'){dishesFrame(now,dt);return}
+  if(mode==='bed'){bedFrame(now,dt);return}
   const p=poseAt(t);
   let bounce=0,sway=0;
   if(t>17.6&&t<22.3){bounce=Math.sin(t*Math.PI*4)*0.035*p.arms;sway=Math.sin(t*Math.PI*2)*0.08*p.arms}
@@ -663,17 +664,87 @@ const rf=lerp(0.3,0.95,out),dy=-(hipY-WR),d=Math.hypot(rf,dy);ext=clamp(d-(L1+L2
   for(const k2 in tags)tags[k2].style.opacity='0';
   requestAnimationFrame(frame);
 }
-function setMode(m){mode=m;document.getElementById('modeR').classList.toggle('on',m==='routine');document.getElementById('modeS').classList.toggle('on',m==='stairs');document.getElementById('modeT').classList.toggle('on',m==='steam');document.getElementById('modeC').classList.toggle('on',m==='counter');document.getElementById('modeD').classList.toggle('on',m==='dock');table.visible=m==='counter'||m==='dishes';mug.visible=spill.visible=m==='counter';crumbs.forEach(c=>c.visible=m==='counter');kitchen.visible=m==='dishes';caddy.visible=false;[dPlate,dGlass,dFork].forEach(o=>o.visible=false);document.getElementById('modeK').classList.toggle('on',m==='dishes');dock.visible=m==='dock';document.getElementById('dockBtns').style.display=m==='dock'?'contents':'none';dockStatus=null;mist.forEach(P=>P.m.visible=false);foldTA();tile.visible=stain.visible=m==='steam';steamer.visible=false;puffs.forEach(P=>P.b.visible=false);
+
+// ---- Bed demo: long-reach wand under a king bed (1 unit = about 11.8 in) ----
+const BL=26;let tbd=0;const bedG=new THREE.Group();scene.add(bedG);bedG.visible=false;
+const BZ0=1.0,BW=80*0.0847,BD=76*0.0847,BCL=7*0.0847;                 // king: 80 in long side faces him, 76 in deep, 7 in clearance
+{const fl=new THREE.Mesh(new THREE.PlaneGeometry(16,16),M(0xb9824f,{roughness:0.8}));fl.rotation.x=-Math.PI/2;fl.position.z=2;fl.receiveShadow=true;bedG.add(fl);
+ const seeM=M(0xe9e4da,{roughness:0.9,transparent:true,opacity:0.28,depthWrite:false});
+ const frameM=M(0x6b4a2f,{roughness:0.7,transparent:true,opacity:0.45,depthWrite:false});
+ const fr=new THREE.Mesh(new THREE.BoxGeometry(BW,0.25,BD),frameM);fr.position.set(0,BCL+0.125,BZ0+BD/2);bedG.add(fr);
+ const mat=new THREE.Mesh(new THREE.BoxGeometry(BW,1.0,BD),seeM);mat.position.set(0,BCL+0.25+0.5,BZ0+BD/2);bedG.add(mat);
+ for(const[x,z]of[[-1,0],[1,0],[-1,1],[1,1]]){const lg=new THREE.Mesh(new THREE.BoxGeometry(0.25,BCL,0.25),M(0x6b4a2f));lg.position.set(x*(BW/2-0.15),BCL/2,BZ0+0.15+z*(BD-0.3));lg.castShadow=true;bedG.add(lg)}
+ const mid=new THREE.Mesh(new THREE.PlaneGeometry(BW,0.03),new THREE.MeshBasicMaterial({color:0xffb347,transparent:true,opacity:0.6}));mid.rotation.x=-Math.PI/2;mid.position.set(0,0.004,BZ0+BD/2);bedG.add(mid)}  // gold line = middle of the bed
+const dust=[];{const dm=new THREE.MeshBasicMaterial({color:0x8d877c});for(let i=0;i<260;i++){const d=new THREE.Mesh(new THREE.CircleGeometry(0.03+Math.random()*0.03,6),dm);d.rotation.x=-Math.PI/2;
+  d.position.set((Math.random()-0.5)*(BW-0.4),0.006,BZ0+0.15+Math.random()*(BD/2+0.1));bedG.add(d);dust.push(d)}}
+// wand stand on the dock side, and the wand itself: 3-stage carbon tube + flat under-bed nozzle
+const STAND=new THREE.Vector3(2.6,0,-0.9);
+{const b=new THREE.Mesh(new THREE.CylinderGeometry(0.22,0.26,0.08,24),low);b.position.copy(STAND).setY(0.04);bedG.add(b);
+ const c=new THREE.Mesh(new THREE.TorusGeometry(0.06,0.015,8,20),cu);c.rotation.x=Math.PI/2;c.position.copy(STAND).setY(1.6);bedG.add(c);
+ const pst=new THREE.Mesh(new THREE.CylinderGeometry(0.02,0.02,1.6,8),graph);pst.position.copy(STAND).add(new THREE.Vector3(0.09,0.8,0));bedG.add(pst)}
+const wand=new THREE.Group();bedG.add(wand);
+const wtubes=[0.034,0.028,0.022].map((r,i)=>{const m=new THREE.Mesh(new THREE.CylinderGeometry(r,r,1,14),i%2?graph:dark);m.castShadow=true;wand.add(m);return m});
+const nozzle=new THREE.Group();wand.add(nozzle);
+{const n=new THREE.Mesh(new THREE.BoxGeometry(10*0.0847,0.085,0.2),dark);n.position.y=0.045;nozzle.add(n);
+ const lip=new THREE.Mesh(new THREE.BoxGeometry(10*0.0847,0.012,0.04),glowM);lip.position.set(0,0.005,0.1);nozzle.add(lip);
+ for(const x of[-0.36,0.36]){const r=new THREE.Mesh(new THREE.CylinderGeometry(0.02,0.02,0.05,10),cu);r.rotation.z=Math.PI/2;r.position.set(x,0.02,-0.08);nozzle.add(r)}}
+const _a=new THREE.Vector3(),_b=new THREE.Vector3(),_d=new THREE.Vector3(),_up=new THREE.Vector3(0,1,0);
+function setWand(H,N){_d.subVectors(N,H);const Lw=_d.length(),dir=_d.clone().normalize();
+  wtubes.forEach((m,i)=>{const a=Lw*i/3-(i?0.04:0),b=Lw*(i+1)/3;m.position.copy(H).addScaledVector(dir,(a+b)/2);m.scale.y=b-a;m.quaternion.setFromUnitVectors(_up,dir)});
+  nozzle.position.copy(N);nozzle.rotation.set(0,Math.atan2(dir.x,dir.z),0);return Lw}
+function bedFrame(now,dt){
+  const u=tbd,st=(a,b)=>clamp((u-a)/(b-a),0,1);
+  // path: roll to the wand stand, pick it up, roll to the bed side, sweep under it along the whole side, put it back
+  const KP=[[0,0,-0.6],[2.5,STAND.x-0.9,-0.5],[4.5,STAND.x-0.9,-0.5],[7,-2.4,BZ0-0.62],[9.5,-2.4,BZ0-0.62],[18,2.4,BZ0-0.62],[21,2.4,BZ0-0.62],[23.5,STAND.x-0.9,-0.5],[26,STAND.x-0.9,-0.5]];
+  let xs=0,zs=0;for(let i=0;i<KP.length-1;i++){const[a0,x0,z0]=KP[i],[a1_,x1,z1]=KP[i+1];if(u>=a0&&u<=a1_){const k=ss((u-a0)/(a1_-a0));xs=lerp(x0,x1,k);zs=lerp(z0,z1,k);break}}
+  bot.position.set(xs,0,zs);bot.rotation.y=0;
+  const moving=u<2.5||(u>4.5&&u<7)||(u>9.5&&u<18)||(u>21&&u<23.5);if(moving)wheelRot+=dt*0.45/WR;
+  const lowerY=0.6;lowerG.position.y=lowerY;lowerG.rotation.z=0;setLift(0);foldTA();upperG.rotation.z=0;
+  const reachOut=ss(st(7,8.5))*(1-ss(st(18.5,20)));                    // into the bed
+  const depth=reachOut*(0.6+(BD/2-0.6)*(0.5+0.5*Math.sin((u-8.5)*1.7-Math.PI/2))*ss(st(8.5,9.5))*(1-ss(st(17.5,18.5))));  // zigzag to the middle and back
+  const sweepX=0.9*Math.sin((u-8.5)*0.85)*ss(st(8.5,9.5))*(1-ss(st(17.5,18.5)));
+  face({tuck:0,shut:0,look:reachOut>0.5?0.2:0,happy:u>23.5?1:0.35,curious:reachOut>0.5?0.6:0.2,wink:0},now,0);
+  bot.updateMatrixWorld(true);
+  for(const L of limbs){const hipY=lowerY+L.my;const holder=L.i===0;
+    let rf=0.3,hy=WR;if(holder){const hold=ss(st(2.0,3.0))*(1-ss(st(24.2,25)));rf=lerp(0.3,0.62,hold);hy=lerp(WR,0.32,hold)}
+    const dy=-(hipY-hy),d=Math.hypot(rf,dy);const ext=clamp(d-(L1+L2-0.03),0,0.66);const[a1,a2]=ik(rf,dy,L2+ext);
+    L.root.position.set(L.hr*Math.sin(L.th),L.my,L.hr*Math.cos(L.th));L.sh.rotation.z=a1;L.kn.rotation.z=a2;L.wr.rotation.z=-(a1+a2);setTele(L.T,ext/0.66);
+    L.hd=0;L.wheelG.position.set(0,0,0);L.wheelG.rotation.y=-L.phi;L.fingers.scale.setScalar(holder&&u>2.2&&u<24.8?1:0.001);L.spin.rotation.x=wheelRot}
+  bot.updateMatrixWorld(true);
+  const H=new THREE.Vector3();limbs[0].wr.getWorldPosition(H);
+  const stH=STAND.clone().setY(1.75),stN=STAND.clone().setY(0.1);                         // stored standing up, nozzle down
+  const fwd=new THREE.Vector3(Math.sin(0.25),0,Math.cos(0.25));
+  const heldN=H.clone().addScaledVector(fwd,30*0.0847*0.92).setY(0.06);                  // collapsed (30 in), nozzle resting on the floor
+  const underN=new THREE.Vector3(bot.position.x+0.3+sweepX,0.02,BZ0+depth);
+  let Hn,Nn;
+  if(u<2.2||u>24.8){Hn=stH;Nn=stN}
+  else if(u<3.4){const k=ss(st(2.2,3.4));Hn=stH.clone().lerp(H,k);Nn=stN.clone().lerp(heldN,k)}
+  else if(u>23.6){const k=ss(st(23.6,24.8));Hn=H.clone().lerp(stH,k);Nn=heldN.clone().lerp(stN,k)}
+  else{Hn=H;Nn=heldN.clone().lerp(underN,reachOut)}
+  const Lw=setWand(Hn,Nn);
+  if(reachOut>0.6)dust.forEach(dd=>{if(dd.visible&&Math.hypot(dd.position.x-Nn.x,dd.position.z-Nn.z)<0.45)dd.visible=false});
+  if(u<0.1)dust.forEach(dd=>dd.visible=true);
+  const L_=[[2.0,'Bed day: off to the wand stand','*bip-bip*'],[3.4,'Picks up the long-reach wand','*click*  (Got it.)'],[7,'Rolls up to the side of the bed','*trrrip*'],
+    [9.5,'Wand out: 30 in collapsed, up to 72 in extended','*shhhk-shhhk*'],[18,'Zigzags to the middle (the gold line) and back, all along the side','*fwoooo*  (Dust bunnies, gone.)'],
+    [20.5,'Wand back in','*shhhk*'],[23.5,'Back to the stand','*bip-bip*'],[24.8,'Wand stored','*click*'],[26,'Next: the other side of the bed','*tweedle-wee!*']];
+  const S=L_.find(([e])=>u<e)||L_[L_.length-1];
+  if(S[1]!==shown){phaseEl.textContent=S[1];sayEl.textContent='\u201c'+S[2]+'\u201d';shown=S[1]}
+  if(ctl)ctl.update();R.render(scene,cam);
+  for(const k2 in tags)tags[k2].style.opacity='0';
+  requestAnimationFrame(frame);
+}
+function setMode(m){mode=m;document.getElementById('modeR').classList.toggle('on',m==='routine');document.getElementById('modeS').classList.toggle('on',m==='stairs');document.getElementById('modeT').classList.toggle('on',m==='steam');document.getElementById('modeC').classList.toggle('on',m==='counter');document.getElementById('modeD').classList.toggle('on',m==='dock');table.visible=m==='counter'||m==='dishes';mug.visible=spill.visible=m==='counter';crumbs.forEach(c=>c.visible=m==='counter');kitchen.visible=m==='dishes';caddy.visible=false;[dPlate,dGlass,dFork].forEach(o=>o.visible=false);document.getElementById('modeK').classList.toggle('on',m==='dishes');document.getElementById('modeB').classList.toggle('on',m==='bed');bedG.visible=m==='bed';dock.visible=m==='dock';document.getElementById('dockBtns').style.display=m==='dock'?'contents':'none';dockStatus=null;mist.forEach(P=>P.m.visible=false);foldTA();tile.visible=stain.visible=m==='steam';steamer.visible=false;puffs.forEach(P=>P.b.visible=false);
   document.getElementById('routineBtns').style.display=m==='routine'?'contents':'none';
-  stairs.visible=bigFloor.visible=m==='stairs';floor.visible=m!=='stairs';shown='';
+  stairs.visible=bigFloor.visible=m==='stairs';floor.visible=m!=='stairs'&&m!=='bed';shown='';
   limbs.forEach(L=>{L.fh=undefined;L.hd=0});spongeG.visible=false;suds.forEach(q=>q.b.visible=false);
   if(m==='stairs'){ts=0;if(ctl){ctl.target.set(0,3.6,-3.9);ctl.autoRotate=false}cam.position.set(-3.3,4.3,-1.4)}
   else if(m==='counter'){tcm=0;bot.rotation.y=0;cam.position.set(3.3,3.9,-1.1);if(ctl){ctl.target.set(0.3,2.3,1.0);ctl.autoRotate=false}}
   else if(m==='dishes'){tds=0;bot.rotation.y=0;cam.position.set(2.2,5.0,-3.6);if(ctl){ctl.target.set(-2.0,2.2,1.2);ctl.autoRotate=false}}
+  else if(m==='bed'){tbd=0;bot.rotation.y=0;cam.position.set(-3.2,4.2,-3.4);if(ctl){ctl.target.set(0.4,0.3,1.8);ctl.autoRotate=false}}
   else if(m==='dock'){tdk=0;bot.rotation.y=0;cam.position.set(2.3,2.5,1.0);if(ctl){ctl.target.set(0,0.25,-1.15);ctl.autoRotate=false}}
   else if(m==='steam'){tsm=0;bot.position.set(0,0,0);bot.rotation.y=0;cam.position.set(2.5,1.5,2.6);if(ctl){ctl.target.set(0.35,0.35,0.6);ctl.autoRotate=false}}
   else{t=0;bot.position.set(0,0,0);bot.rotation.y=0;cam.position.set(2.6,1.9,3.1);if(ctl){ctl.target.set(0,0.5,0);ctl.autoRotate=playing}}}
-document.getElementById('modeR').onclick=()=>setMode('routine');document.getElementById('modeT').onclick=()=>setMode('steam');document.getElementById('modeC').onclick=()=>setMode('counter');document.getElementById('modeS').onclick=()=>setMode('stairs');document.getElementById('modeD').onclick=()=>setMode('dock');document.getElementById('modeK').onclick=()=>setMode('dishes');
+document.getElementById('modeR').onclick=()=>setMode('routine');document.getElementById('modeT').onclick=()=>setMode('steam');document.getElementById('modeC').onclick=()=>setMode('counter');document.getElementById('modeS').onclick=()=>setMode('stairs');document.getElementById('modeD').onclick=()=>setMode('dock');document.getElementById('modeK').onclick=()=>setMode('dishes');document.getElementById('modeB').onclick=()=>setMode('bed');
 function setDock(k){dockKind=k;tankMod.visible=k==='tanks';plumbMod.visible=k==='plumbed';document.getElementById('dkT').classList.toggle('on',k==='tanks');document.getElementById('dkP').classList.toggle('on',k==='plumbed');tdk=0;shown=''}
 document.getElementById('dkT').onclick=()=>setDock('tanks');document.getElementById('dkP').onclick=()=>setDock('plumbed');
 document.getElementById('modeR').classList.add('on');
