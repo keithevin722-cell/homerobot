@@ -1,18 +1,22 @@
-# Limb port (shared by all 3 COMETs)
+# Limb port
 
-**Rule:** COMET, COMET Lite and COMET Trail share parts wherever they can. The center of that is the **limb port**: one standard socket that a leg, a wheel pod or a track pod plugs into. Any module fits any robot's port.
+**Rule:** there is one COMET, with one body, and he changes his parts for the job (see [setups.md](setups.md)). The center of that is the **limb port**: one standard socket that a leg, a wheel pod, a track pod or a tool plugs into. Any module fits any of his six ports.
 
-| Module | Plugs into | Used on |
+| Module | Plugs into | Used in setup |
 |---|---|---|
-| Wheel-hand leg | Any port | COMET (6 ports) |
-| Wheel pod (COMET's wheel + tire on a short stub) | Side ports | COMET Lite (2) |
-| Track pod (own bigger motor) | Side ports, 90° and 270° | COMET Trail (2); COMET too, for sand or mud |
-| Outrigger stub | Any port | Trail on slopes; COMET for extra footing |
+| Wheel-hand leg | Any port | Home, Bed day (6) |
+| Wheel pod (big wheel on a short stub) | Side ports, 90° and 270° | Floors only (2) |
+| Caster | Any port | Floors only (4) |
+| Track pod (own bigger motor) | Side ports, 90° and 270° | Garden day, Deck and driveway (2) |
+| Weed-picking hand | Front ports | Garden day |
+| String trimmer | Rear ports | Garden day |
+| Scrub brush, spray nozzle | Front ports | Deck and driveway |
+| Outrigger stub | Any port | Extra footing on slopes |
 | Blank cap | Any unused port | All |
 
 ## Where the ports are
 
-COMET's six ports sit evenly around the bottom ring at 30°, 90°, 150°, 210°, 270° and 330° (0° = straight ahead), all at one height. The ports at **90° and 270°** point straight out the left and right sides, so a track pod there runs front to back. Lite and Trail use the same two side positions.
+COMET's six ports sit evenly around the bottom ring at 30°, 90°, 150°, 210°, 270° and 330° (0° = straight ahead), all at one height. The ports at **90° and 270°** point straight out the left and right sides, so a track pod there runs front to back.
 
 ## Port spec (rev A)
 

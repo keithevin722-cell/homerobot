@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>COMET setups — homerobot</title><meta name="description" content="One COMET, one body and personality, with swappable parts for every job.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Sora:wght@600&display=swap" rel="stylesheet">
+<style>:root{color-scheme:light dark;--bg:light-dark(#f7f7f5,#141416);--ink:light-dark(#1b1c1f,#ececea);--mute:light-dark(#66676b,#a3a4a8);--line:light-dark(#e3e3df,#2c2d31);--gold:#c8964f;--card:light-dark(#fff,#1c1d20)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif}
+main{max-width:1000px;margin:auto;padding:24px 16px 60px}
+h1{font:600 36px/1.1 Sora,sans-serif;margin:0}h2{font:600 20px Sora,sans-serif;margin:30px 0 12px}
+.sub{color:var(--mute);margin:8px 0 0}.stripe{height:5px;border-top:3px solid var(--gold);border-bottom:1px solid var(--gold);width:140px;margin:14px 0}
+.view{position:relative;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+#c{display:block;width:100%;height:460px;touch-action:none}
+.status{position:absolute;left:12px;top:10px;font:600 14px Inter,sans-serif;color:#fff;background:rgba(20,20,22,.6);padding:5px 11px;border-radius:999px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.bar button{font:600 14px Inter,sans-serif;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.bar button.on{border-color:var(--gold);background:var(--gold);color:#fff}
+.note{color:var(--mute);font-size:14px;margin:6px 2px 0}
+table{border-collapse:collapse;width:100%;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+td,th{padding:9px 13px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{font-weight:600}tr:last-child td{border-bottom:0}
+.cols{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:16px}@media(max-width:760px){.cols{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 18px}
+ol,ul{padding-left:20px;margin:6px 0}li{margin:4px 0}a{color:var(--gold)}footer{margin-top:40px;color:var(--mute);font-size:13px}
+</style></head><body><main>
+<p><a href="../">← COMET home</a> · <a href="../app/comet3d.html">Full 3D model and demos</a></p>
+<h1>COMET setups</h1>
+<p class="sub" style="font-weight:600">One robot. One body and personality. Swappable parts for every job.</p><div class="stripe"></div>
+<p class="sub">There is only one COMET. His outer shell, face, rings and tower arms never change. What changes is what's plugged into his six limb ports, and the inner shell he carries for the job. Pick a setup and watch him swap.</p>
+
+<div class="bar" id="bar"></div>
+<div class="view"><canvas id="c"></canvas><div class="status" id="status">Home setup</div></div>
+<p class="note">Drag to spin, pinch or scroll to zoom. Sizes in inches. Swaps are sped up here; for real he does it at his dock's parts rack, one or two modules at a time, always standing on at least 4 supports.</p>
+
+<div class="cols" style="margin-top:16px">
+  <div><h2 id="sTitle" style="margin-top:0">Home</h2><p id="sJob" class="sub" style="margin-top:0"></p><table><thead><tr><th>Limb port</th><th>Module</th></tr></thead><tbody id="sPorts"></tbody></table>
+  <p class="note" id="sInner"></p></div>
+  <div class="card"><h2 style="margin-top:4px">How he swaps</h2><ol>
+    <li>Rolls to the parts rack on his dock and parks a limb in an empty cradle.</li>
+    <li>The powered collar in the port twists 30° and unlocks. He pulls away, leaving the module in its cradle.</li>
+    <li>He pushes the empty port onto the new module. The collar twists and locks, and the spring latch holds it even with the power off.</li>
+    <li>The pogo pins connect power and the servo bus. He reads the module's ID, moves it once to check it, and goes on to the next one.</li>
+    <li>For a new inner shell, he lifts his rings and the dock's arm slides the old one out and the new one in.</li>
+  </ol><p class="note">Port spec: <a href="../docs/limb-port">limb port</a>. All setups: <a href="../docs/setups">setups doc</a>.</p></div>
+</div>
+<footer>homerobot · COMET setups · concept, not final · served from the GitHub repo with GitHub Pages</footer>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+// ---------- setups ----------
+// ports at 30,90,150,210,270,330 deg; 0 = straight ahead (his face)
+const PNAME=['Front-left (30°)','Left side (90°)','Rear-left (150°)','Rear-right (210°)','Right side (270°)','Front-right (330°)'];
+const MOD={leg:'Wheel-hand leg',wand:'Wheel-hand leg holding the long-reach wand',wheel:'Wheel pod',caster:'Caster',track:'Track pod',weed:'Weed-picking hand',trim:'String trimmer',brush:'Scrub brush',spray:'Spray nozzle',cap:'Blank cap'};
+const SETUPS={
+ home:{name:'Home',py:5.0,ground:'floor',ports:['leg','leg','leg','leg','leg','leg'],
+  job:'Everyday house cleaning: floors, stairs, tables and dishes. This is his normal look.',
+  inner:'Inner shell: vacuum fan and dust bin, clean and dirty water tanks, dish caddy.'},
+ bed:{name:'Bed day',py:5.0,ground:'floor',ports:['wand','leg','leg','leg','leg','leg'],
+  job:'Same as Home, plus the long-reach wand from its stand on the dock. He reaches to the middle of a king bed from the side.',
+  inner:'Inner shell: same as Home. Suction runs through the hand holding the wand.'},
+ floors:{name:'Floors only',py:2.4,ground:'floor',ports:['caster','wheel','caster','caster','wheel','caster'],
+  job:'Low and quick, for big open floors and under couches. Two big wheel pods drive him; four casters keep him level. No stairs in this setup.',
+  inner:'Inner shell: bigger dust bin and a wide mop pad. Rings stay tucked.'},
+ garden:{name:'Garden day',py:5.6,ground:'grass',ports:['weed','track','cap','trim','track','cap'],
+  job:'Tracks on the sides for grass and dirt, a weed-picking hand in front, a string trimmer in back.',
+  inner:'Inner shell: debris bin for weeds and clippings, sealed vents, bigger battery.'},
+ deck:{name:'Deck and driveway',py:5.6,ground:'deck',ports:['brush','track','cap','cap','track','spray'],
+  job:'Tracks for grip on wet boards and concrete, a spray nozzle and a scrub brush in front.',
+  inner:'Inner shell: big clean-water tank and a dirty-water tank, sealed vents.'}};
+const ORDER=['home','bed','floors','garden','deck'];
+
+// ---------- scene ----------
+const cv=document.getElementById('c');
+const R=new THREE.WebGLRenderer({canvas:cv,antialias:true});R.setPixelRatio(Math.min(devicePixelRatio,2));R.shadowMap.enabled=true;
+const scene=new THREE.Scene();scene.background=new THREE.Color(0xe9edf1);
+const cam=new THREE.PerspectiveCamera(40,1,0.5,800);cam.position.set(34,26,40);window.cam=cam;
+const ctl=new THREE.OrbitControls(cam,cv);ctl.target.set(0,4,0);ctl.enableDamping=true;ctl.maxPolarAngle=1.45;ctl.minDistance=20;ctl.maxDistance=180;ctl.autoRotate=true;ctl.autoRotateSpeed=0.6;
+scene.add(new THREE.HemisphereLight(0xffffff,0x667788,0.75));
+const sun=new THREE.DirectionalLight(0xffffff,0.85);sun.position.set(40,70,30);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);
+Object.assign(sun.shadow.camera,{left:-60,right:60,top:60,bottom:-60});scene.add(sun);
+const M=(c,o={})=>new THREE.MeshStandardMaterial(Object.assign({color:c,roughness:.45,metalness:.05},o));
+const white=M(0xf4f4f1,{roughness:.25}),black=M(0x0d0d0f,{roughness:.35}),gold=M(0xc8964f,{metalness:.6,roughness:.3}),
+ rubber=M(0x26272a,{roughness:.9}),grey=M(0x8a8d92,{metalness:.5,roughness:.4}),dark=M(0x3a3c40),amber=new THREE.MeshBasicMaterial({color:0xffb347});
+function sq(w,d,r){const s=new THREE.Shape(),x=-w/2,y=-d/2;s.moveTo(x+r,y);s.lineTo(x+w-r,y);s.quadraticCurveTo(x+w,y,x+w,y+r);
+ s.lineTo(x+w,y+d-r);s.quadraticCurveTo(x+w,y+d,x+w-r,y+d);s.lineTo(x+r,y+d);s.quadraticCurveTo(x,y+d,x,y+d-r);s.lineTo(x,y+r);s.quadraticCurveTo(x,y,x+r,y);return s}
+function slab(w,d,r,h,mat,bev=0.5){const g=new THREE.ExtrudeGeometry(sq(w,d,r),{depth:h,bevelEnabled:bev>0,bevelSize:bev,bevelThickness:bev,bevelSegments:4,curveSegments:16});
+ g.rotateX(-Math.PI/2);const m=new THREE.Mesh(g,mat);m.castShadow=true;m.receiveShadow=true;return m}
+function mesh(g,m,p,par){const o=new THREE.Mesh(g,m);o.castShadow=true;if(p)o.position.set(p[0],p[1],p[2]);if(par)par.add(o);return o}
+const _a=new THREE.Vector3(),_b=new THREE.Vector3();
+function tube(a,b,r,mat,par){_a.set(a[0],a[1],a[2]||0);_b.set(b[0],b[1],b[2]||0);const d=_b.clone().sub(_a);
+ const m=mesh(new THREE.CylinderGeometry(r,r,d.length(),16),mat,null,par);m.position.copy(_a).add(_b).multiplyScalar(.5);
+ m.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),d.normalize());const j=mesh(new THREE.SphereGeometry(r*1.15,14,10),mat,null,par);j.position.copy(_b);return m}
+function face(w,h){const f=new THREE.Group();f.add(new THREE.Mesh(new THREE.ShapeGeometry(sq(w,h,h*0.42),12),black));
+ const eyes=new THREE.Group();const s=h*0.075,dg=new THREE.CircleGeometry(s*0.38,10);
+ [-w*0.22,w*0.22].forEach(cx=>{for(let i=0;i<9;i++)for(let j=0;j<9;j++){const u=(i-4)/4,v=(j-4)/4;if(u*u+v*v<=1.05){const d=new THREE.Mesh(dg,amber);d.position.set(cx+(i-4)*s,(j-4)*s-h*0.04,0.03);d.userData.v=v;eyes.add(d)}}});
+ f.add(eyes);[-w*0.22,w*0.22].forEach(cx=>{const b=new THREE.Mesh(new THREE.PlaneGeometry(w*0.17,h*0.045),amber);b.position.set(cx,h*0.36,0.03);f.add(b)});f.userData.eyes=eyes;return f}
+
+// grounds
+const grounds={};
+grounds.floor=new THREE.Group();{const f=new THREE.Mesh(new THREE.PlaneGeometry(400,400),M(0xa98a62,{roughness:.7}));f.rotation.x=-Math.PI/2;f.receiveShadow=true;grounds.floor.add(f);
+ for(let i=-40;i<=40;i++){const l=new THREE.Mesh(new THREE.PlaneGeometry(400,0.08),M(0x8c7050));l.rotation.x=-Math.PI/2;l.position.set(0,0.02,i*5);grounds.floor.add(l)}}
+grounds.grass=new THREE.Group();{const f=new THREE.Mesh(new THREE.PlaneGeometry(400,400),M(0x6f8f4e,{roughness:.95}));f.rotation.x=-Math.PI/2;f.receiveShadow=true;grounds.grass.add(f);
+ const bed=new THREE.Mesh(new THREE.PlaneGeometry(90,26),M(0x7a5c40,{roughness:1}));bed.rotation.x=-Math.PI/2;bed.position.set(0,0.03,14);bed.receiveShadow=true;grounds.grass.add(bed);
+ for(let i=0;i<26;i++){const w=mesh(new THREE.ConeGeometry(0.7,2.2,6),M(0x3f7a2a),[-40+Math.random()*80,1.1,4+Math.random()*20],grounds.grass)}}
+grounds.deck=new THREE.Group();{const f=new THREE.Mesh(new THREE.PlaneGeometry(400,400),M(0x9c7a58,{roughness:.8}));f.rotation.x=-Math.PI/2;f.receiveShadow=true;grounds.deck.add(f);
+ for(let i=-70;i<=70;i++){const l=new THREE.Mesh(new THREE.PlaneGeometry(0.25,400),M(0x5e4632));l.rotation.x=-Math.PI/2;l.position.set(i*5.5,0.02,0);grounds.deck.add(l)}
+ const wet=new THREE.Mesh(new THREE.CircleGeometry(16,40),new THREE.MeshStandardMaterial({color:0x6d5640,roughness:.15,transparent:true,opacity:.55}));wet.rotation.x=-Math.PI/2;wet.position.set(0,0.04,10);grounds.deck.add(wet)}
+Object.values(grounds).forEach(g=>{g.visible=false;scene.add(g)});
+
+// king bed (bed day only): 76 in wide side, 80 in long, 7 in under the frame
+const bedG=new THREE.Group();scene.add(bedG);bedG.visible=false;
+{const glass=new THREE.MeshStandardMaterial({color:0x9fb6d0,transparent:true,opacity:.22,roughness:.4,depthWrite:false});
+ const frame=new THREE.MeshStandardMaterial({color:0x6b4f37,transparent:true,opacity:.5});
+ const b=new THREE.Mesh(new THREE.BoxGeometry(80,18,76),glass);b.position.set(0,7+9,57);bedG.add(b);
+ [[-39,20],[39,20],[-39,94],[39,94]].forEach(([x,z])=>mesh(new THREE.BoxGeometry(2,7,2),frame,[x,3.5,z],bedG));
+ const mid=new THREE.Mesh(new THREE.PlaneGeometry(80,0.5),gold);mid.rotation.x=-Math.PI/2;mid.position.set(0,0.06,57);bedG.add(mid);bedG.rotation.y=Math.PI/6}
+
+// ---------- COMET body (never changes) ----------
+const bot=new THREE.Group();scene.add(bot);const body=new THREE.Group();bot.add(body);
+const BW=13.4,PORT_Y=1.7;  // body width; port height above the body's bottom
+const base=slab(BW,BW,4.5,3.4,white,0.5);base.position.y=0;body.add(base);
+const rings=[];[12.9,12.4,11.9].forEach((w,i)=>{const r=slab(w,w,4.2-i*0.2,1.4,white,0.4);body.add(r);rings.push(r)});
+const deck=slab(11.2,11.2,3.8,0.5,white,0.3);body.add(deck);
+const st1=slab(12.95,12.95,4.4,0.22,gold,0),st2=slab(12.95,12.95,4.4,0.08,gold,0);body.add(st1,st2);
+const lightL=mesh(new THREE.BoxGeometry(9,0.16,0.1),amber,[0,0.55,BW/2+0.52],body);
+const fc=face(6.4,2.9);fc.position.set(0,2.0,BW/2+0.52);body.add(fc);
+const plate=mesh(new THREE.BoxGeometry(3.2,0.8,0.1),gold,null,body);  // gold nameplate on his back
+const towers=new THREE.Group();body.add(towers);[-2.2,2.2].forEach(x=>{tube([x,0,-4],[x,0,3.6],0.55,white,towers);mesh(new THREE.SphereGeometry(0.7,14,10),gold,[x,0,-4.2],towers)});
+const sensor=mesh(new THREE.CylinderGeometry(1.4,1.6,0.9,32),M(0x2a2b30,{roughness:.2,metalness:.3}),null,body);
+function setRings(e){ // e: 0 tucked .. 1 up; tucked top about 6.5 in
+ let y=3.4-0.5;rings.forEach(r=>{r.position.y=y;y+=0.9+e*3.2});const top=y+0.5;deck.position.y=top;
+ st1.position.y=top-0.9;st2.position.y=top-0.5;towers.position.y=top+1.05;sensor.position.y=top+0.95;sensor.position.z=-1;plate.position.set(0,top-1.6,-(BW/2-0.2)-0.75)}
+setRings(0.12);
+// six limb sockets on the bottom ring
+const ANG=[30,90,150,210,270,330].map(d=>d*Math.PI/180);
+function rimR(th){const c=Math.abs(Math.cos(th)),s=Math.abs(Math.sin(th));return (BW/2+0.5)/Math.pow(Math.pow(c,4)+Math.pow(s,4),0.25)*0.97}
+const mounts=ANG.map(th=>{const m=new THREE.Group();const r=rimR(th);m.position.set(Math.sin(th)*r,PORT_Y,Math.cos(th)*r);m.rotation.y=th-Math.PI/2;body.add(m);
+ mesh(new THREE.BoxGeometry(0.25,2.4,2.4),gold,[0,0,0],m);return m});   // gold socket plate, 2.4 in square
+
+// ---------- modules (local frame: +x points away from the body, port face at x = 0, ground at y = -py) ----------
+function plug(g,mat=white){mesh(new THREE.BoxGeometry(0.5,2.2,2.2),mat,[0.38,0,0],g);mesh(new THREE.BoxGeometry(0.52,0.3,0.5),gold,[0.4,1.0,0],g)}
+const B={};
+B.cap=py=>{const g=new THREE.Group();mesh(new THREE.BoxGeometry(0.4,2.3,2.3),white,[0.3,0,0],g);mesh(new THREE.BoxGeometry(0.42,1.2,1.2),gold,[0.32,0,0],g);return g};
+B.leg=py=>{const g=new THREE.Group();plug(g);mesh(new THREE.BoxGeometry(1.4,1.8,1.8),white,[1.2,0,0],g);
+ tube([1.4,0.3],[5,2.2],0.6,white,g);tube([5,2.2],[8.2,-py+1.8],0.5,white,g);
+ const w=mesh(new THREE.CylinderGeometry(1.8,1.8,1.0,28),rubber,[8.2,-py+1.8,0],g);w.rotation.x=Math.PI/2;
+ const h=mesh(new THREE.CylinderGeometry(0.8,0.8,1.05,20),gold,[8.2,-py+1.8,0],g);h.rotation.x=Math.PI/2;g.userData.spin=[w];return g};
+B.wand=py=>{const g=B.leg(py);const H=[8.2,-py+1.8,0];  // 3-stage wand reaching under the bed, nozzle at the middle
+ tube(H,[24,-py+1.0,0],0.65,M(0x2b2d31,{metalness:.4}),g);tube([24,-py+1.0,0],[38,-py+0.7,0],0.5,grey,g);tube([38,-py+0.7,0],[50,-py+0.55,0],0.38,grey,g);
+ mesh(new THREE.BoxGeometry(2,0.7,8),dark,[50.5,-py+0.4,0],g);return g};
+B.wheel=py=>{const g=new THREE.Group();plug(g);mesh(new THREE.BoxGeometry(1.2,1.6,1.6),grey,[1.0,0,0],g);
+ const w=mesh(new THREE.CylinderGeometry(2.4,2.4,1.3,32),rubber,[2.4,-py+2.4,0],g);w.rotation.z=Math.PI/2;
+ const h=mesh(new THREE.CylinderGeometry(1.1,1.1,1.35,24),gold,[2.4,-py+2.4,0],g);h.rotation.z=Math.PI/2;g.userData.roll=[w];return g};
+B.caster=py=>{const g=new THREE.Group();plug(g);tube([0.9,0],[1.6,-py+0.8],0.35,grey,g);mesh(new THREE.SphereGeometry(0.7,16,12),grey,[1.6,-py+0.7,0],g);return g};
+B.track=py=>{const g=new THREE.Group();plug(g,white);const cx=3.6,TR=2.6,TL=14;
+ mesh(new THREE.BoxGeometry(1.6,py-TR+0.6,1.8),dark,[2.0,-(py-TR)/2+0.3,0],g);
+ const t=new THREE.Group();t.position.set(cx,-py,0);g.add(t);
+ [-TL/2,TL/2].forEach(z=>{const w=mesh(new THREE.CylinderGeometry(TR-0.5,TR-0.5,2.8,24),grey,[0,TR,z],t);w.rotation.z=Math.PI/2});
+ [-3.5,0,3.5].forEach(z=>{const w=mesh(new THREE.CylinderGeometry(1.4,1.4,2.6,18),rubber,[0,1.7,z],t);w.rotation.z=Math.PI/2});
+ mesh(new THREE.BoxGeometry(1.0,2.2,TL),dark,[-1.5,TR,0],t);
+ const lugs=[];for(let i=0;i<40;i++)lugs.push(mesh(new THREE.BoxGeometry(3.3,0.55,0.95),rubber,null,t));g.userData.track={lugs,TR,TL};placeLugs(g.userData.track,0);return g};
+function placeLugs(T,off){const {lugs,TR,TL}=T,P=2*TL+2*Math.PI*TR,N=lugs.length;lugs.forEach((l,i)=>{let s=((i/N)*P+off)%P;if(s<0)s+=P;let z,y,a;
+ if(s<TL){z=TL/2-s;y=0.28;a=0}else if(s<TL+Math.PI*TR){const q=(s-TL)/TR;z=-TL/2-Math.sin(q)*(TR-0.28);y=TR-Math.cos(q)*(TR-0.28);a=q}
+ else if(s<2*TL+Math.PI*TR){z=-TL/2+(s-TL-Math.PI*TR);y=2*TR-0.28;a=Math.PI}else{const q=(s-2*TL-Math.PI*TR)/TR;z=TL/2+Math.sin(q)*(TR-0.28);y=TR+Math.cos(q)*(TR-0.28);a=Math.PI+q}
+ l.position.set(0,y,z);l.rotation.x=a})}
+B.weed=py=>{const g=new THREE.Group();plug(g);mesh(new THREE.BoxGeometry(1.4,1.8,1.8),white,[1.2,0,0],g);
+ tube([1.4,0.3],[6,3.4],0.55,white,g);tube([6,3.4],[10.5,-py+3.2],0.45,white,g);mesh(new THREE.SphereGeometry(0.9,16,12),gold,[10.5,-py+3.0,0],g);
+ const f=new THREE.Group();f.position.set(10.5,-py+2.6,0);g.add(f);const fingers=[];
+ [0,2.1,4.2].forEach(a=>{const p=new THREE.Group();p.rotation.y=a;f.add(p);const k=new THREE.Group();p.add(k);tube([0,0],[0.9,-1.4],0.18,grey,k);fingers.push(k)});
+ const weed=mesh(new THREE.ConeGeometry(0.6,2.0,6),M(0x3f7a2a),[10.5,-py+1.0,0],g);g.userData.claw={fingers,weed,py};return g};
+B.trim=py=>{const g=new THREE.Group();plug(g);mesh(new THREE.BoxGeometry(1.4,1.8,1.8),white,[1.2,0,0],g);
+ tube([1.4,0.3],[6,2.4],0.5,white,g);tube([6,2.4],[11,-py+2.4],0.4,white,g);
+ mesh(new THREE.CylinderGeometry(1.1,1.3,1.4,20),dark,[11,-py+1.7,0],g);
+ const guard=mesh(new THREE.CylinderGeometry(3.4,3.4,0.15,32,1,true,0,Math.PI),M(0xc8964f,{side:THREE.DoubleSide}),[11,-py+1.3,0],g);guard.rotation.y=Math.PI/2;
+ const head=new THREE.Group();head.position.set(11,-py+0.9,0);g.add(head);mesh(new THREE.CylinderGeometry(0.9,0.9,0.4,18),grey,[0,0,0],head);
+ mesh(new THREE.BoxGeometry(6.4,0.06,0.12),M(0xf0e060),[0,0,0],head);g.userData.spinY=[head];return g};
+B.brush=py=>{const g=new THREE.Group();plug(g);mesh(new THREE.BoxGeometry(1.4,1.8,1.8),white,[1.2,0,0],g);
+ tube([1.4,0.3],[5.5,2.4],0.5,white,g);tube([5.5,2.4],[9.5,-py+2.2],0.4,white,g);
+ const head=new THREE.Group();head.position.set(9.5,-py+0.9,0);g.add(head);mesh(new THREE.CylinderGeometry(3,3,0.8,32),M(0x2f6fb5),[0,0.2,0],head);
+ for(let i=0;i<10;i++){const a=i/10*Math.PI*2;mesh(new THREE.BoxGeometry(0.35,0.5,1.4),M(0xf2d45c),[Math.cos(a)*2,-0.4,Math.sin(a)*2],head).rotation.y=-a}
+ g.userData.spinY=[head];return g};
+B.spray=py=>{const g=new THREE.Group();plug(g);mesh(new THREE.BoxGeometry(1.4,1.8,1.8),white,[1.2,0,0],g);
+ tube([1.4,0.3],[6,2.6],0.5,white,g);tube([6,2.6],[8.5,-py+3.4],0.4,white,g);
+ const nz=mesh(new THREE.CylinderGeometry(0.3,0.6,1.4,14),gold,[8.8,-py+3.0,0],g);nz.rotation.z=0.7;
+ const cone=new THREE.Mesh(new THREE.ConeGeometry(2.4,4.4,24,1,true),new THREE.MeshBasicMaterial({color:0x9fd2ff,transparent:true,opacity:.35,side:THREE.DoubleSide,depthWrite:false}));
+ cone.position.set(10.4,-py+1.4,0);cone.rotation.z=0.7;g.add(cone);g.userData.cone=cone;return g};
+
+// ---------- state + swapping ----------
+let cur=null,curPy=5,slots=new Array(6).fill(null),swap=null,ringE=0.12;
+const stat=document.getElementById('status');
+function build(i,type,py){const g=B[type](py);g.userData.type=type;mounts[i].add(g);return g}
+function showGround(s){Object.entries(grounds).forEach(([k,g])=>g.visible=k===s.ground);bedG.visible=(s===SETUPS.bed)}
+function setInfo(k){const s=SETUPS[k];document.getElementById('sTitle').textContent=s.name+' setup';document.getElementById('sJob').textContent=s.job;
+ document.getElementById('sPorts').innerHTML=s.ports.map((p,i)=>`<tr><td>${PNAME[i]}</td><td>${MOD[p]}</td></tr>`).join('');document.getElementById('sInner').textContent=s.inner+' Outer shell, face and tower arms: the same in every setup.';
+ [...document.querySelectorAll('#bar button')].forEach(b=>b.classList.toggle('on',b.dataset.k===k));if(location.hash!=='#'+k)history.replaceState(null,'','#'+k)}
+function setSetup(k,instant){const s=SETUPS[k];if(!s||k===cur)return;setInfo(k);
+ if(instant||cur===null){slots.forEach(g=>g&&g.parent.remove(g));slots=s.ports.map((p,i)=>build(i,p,s.py));curPy=s.py;bot.position.y=s.py-PORT_Y;cur=k;showGround(s);stat.textContent=s.name+' setup';return}
+ const out=[],inn=[];s.ports.forEach((p,i)=>{if(!slots[i]||slots[i].userData.type!==p||s.py!==curPy){out.push(i);inn.push(i)}});
+ swap={k,s,t:0,out,inn,from:curPy,to:s.py,built:false};cur=k}
+const ease=x=>x<0?0:x>1?1:x*x*(3-2*x);
+function poseOut(g,u){g.rotation.x=-0.52*ease(u/0.35);g.position.x=6*ease((u-0.3)/0.7)}   // unlock twist, then pull straight out
+function stepSwap(dt){const S=swap;S.t+=dt;const T=S.t;
+ if(T<1.3){stat.textContent='Unlocking ports…';S.out.forEach(i=>slots[i]&&poseOut(slots[i],T/1.3))}
+ else if(T<2.1){if(!S.cleared){S.out.forEach(i=>{if(slots[i]){slots[i].parent.remove(slots[i]);slots[i]=null}});S.cleared=true;showGround(S.s)}
+  stat.textContent='Swapping modules at the rack…';bot.position.y=lerp(S.from,S.to,ease((T-1.3)/0.8))-PORT_Y}
+ else if(T<3.4){if(!S.built){S.inn.forEach(i=>slots[i]=build(i,S.s.ports[i],S.to));S.built=true;curPy=S.to;bot.position.y=S.to-PORT_Y}
+  stat.textContent='Locking…';const u=1-(T-2.1)/1.3;S.inn.forEach(i=>poseOut(slots[i],u))}
+ else{S.inn.forEach(i=>{slots[i].rotation.x=0;slots[i].position.x=0});stat.textContent=S.s.name+' setup: locked and checked';swap=null}}
+const lerp=(a,b,u)=>a+(b-a)*u;
+
+const bar=document.getElementById('bar');ORDER.forEach(k=>{const b=document.createElement('button');b.textContent=SETUPS[k].name;b.dataset.k=k;b.onclick=()=>{if(!swap)setSetup(k)};bar.appendChild(b)});
+setSetup(SETUPS[location.hash.slice(1)]?location.hash.slice(1):'home',true);
+addEventListener('hashchange',()=>{const k=location.hash.slice(1);if(SETUPS[k]&&!swap)setSetup(k)});
+
+function resize(){const w=cv.clientWidth,h=cv.clientHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}
+addEventListener('resize',resize);resize();
+let t=0,last=performance.now(),off=0;
+function frame(now){const dt=Math.min(.05,(now-last)/1000);last=now;t+=dt;
+ if(swap)stepSwap(dt);
+ const busy=!!swap;off+=dt*(busy?0:3);
+ slots.forEach(g=>{if(!g)return;const U=g.userData;
+  if(U.track)placeLugs(U.track,off);if(U.roll&&!busy)U.roll.forEach(w=>w.rotation.x-=dt*1.2);
+  if(U.spinY)U.spinY.forEach(h=>h.rotation.y+=dt*(U.type==='trim'?40:6));
+  if(U.claw){const c=(t%3)/3,close=c<0.35?0:c<0.5?(c-0.35)/0.15:c<0.8?1:1-(c-0.8)/0.2;U.claw.fingers.forEach(k=>k.rotation.z=-0.6+close*0.7);
+   const lift=c>0.5&&c<0.85?(c-0.5)/0.35*2.2:0;U.claw.weed.position.y=-U.claw.py+1.0+lift;U.claw.weed.visible=!(c>0.85&&c<0.98);g.position.y=0}
+  if(U.cone)U.cone.material.opacity=busy?0:0.25+0.12*Math.sin(t*18)});
+ body.position.y=busy?0:Math.sin(t*2.2)*0.06;
+ const blinkOn=(t%4.3)<0.16;fc.userData.eyes.children.forEach(d=>d.visible=!blinkOn||d.userData.v>0.6);
+ ctl.update();R.render(scene,cam);requestAnimationFrame(frame)}
+requestAnimationFrame(frame);
+</script></body></html>

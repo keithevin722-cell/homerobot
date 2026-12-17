@@ -25,7 +25,7 @@ def _old(key):
 out = ["# COMET part numbers", "",
        "Every COMET part has its own number, like a UPC for the robot.", "",
        "**Format:** `C-LG101-A` = version · group + number · revision.",
-       "- **Version:** C = COMET, L = COMET Lite, T = COMET Trail, S = shared (fits all 3; see [limb port](limb-port.md))",
+       "- **Version:** C = COMET body and built-in parts, S = swappable module or shared part (see [limb port](limb-port.md))",
        "- **Group:** LP limb port, LG legs and wheels, AR arms, VT valve and segment tests, DK dock (more groups as the design grows)",
        "- **Revision:** A is the first version; the letter goes up each time the part's shape changes",
        "- **Bought parts:** C-B0001 and up, in the parts list order (never stamped)", "",

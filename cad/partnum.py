@@ -1,7 +1,7 @@
 """COMET part numbers, and stamping them into printed parts.
 
 Format: <version>-<group><number>-<revision>, e.g. C-LG101-A
-  version: C = COMET, L = COMET Lite, T = COMET Trail, S = shared (fits all 3)
+  version: C = COMET body and built-in parts, S = swappable module or shared part
   group:   LG leg, AR arm, VT valve test, DK dock (more as the design grows)
   bought parts: C-B0001 ... (parts list only, never stamped)
 The number is sunk 0.016 in (0.4 mm) into the face that sits on the bed, mirrored so it reads
