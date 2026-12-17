@@ -11,13 +11,15 @@ The names below are working names and can change.
 | Stairs | Yes | No | Steps and curbs (to be designed) |
 | Tower arms | 2 (dishes, 2 lb each) | None | To be decided |
 | Dock | Water bay: tank or plumbed | Charging only | To be decided |
-| Design status | Designed; test parts printing | Not started | Not started |
+| Design status | Designed; test parts printing | Concept model | Concept model |
 
 ## COMET (full)
 
 The design in the rest of this repo: squircle body on 4 telescoping rings, six wheel-hand legs 60° apart, two tower arms that fold into the top deck, side dish caddy, water dock. See `design.md`.
 
 ## COMET Lite (floors only)
+
+Page with concept model: https://keithevin722-cell.github.io/homerobot/lite/
 
 A smaller, simpler COMET for one floor. It keeps the look (white squircle body, dot-matrix eyes, gold pinstripe) and the floor cleaning (vacuum, wet scrub), but drops the stair legs, rings and arms.
 
@@ -28,6 +30,8 @@ Open questions:
 - Does it share printed parts with COMET (wheels, eyes, bumpers)?
 
 ## COMET Trail (outdoor, tracks)
+
+Page with concept model: https://keithevin722-cell.github.io/homerobot/trail/
 
 A heavy-duty COMET on tracks, for outside: the yard, deck, sand and mud.
 
