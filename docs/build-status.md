@@ -37,6 +37,8 @@ Test leg assembly is waiting on: `C-LG103` tibia (not printed yet), plus the ser
 
 ## 4. Bought parts
 
+Full list of what's on hand: [inventory](inventory.md).
+
 **Have (Dec 18, 2026, Micro Center):**
 - [x] Inland PETG+ white, 1 kg × 3 ($13.99 each): covers `C-B0006` (PETG filament). Prints with our PETG settings (240°C, 80°C bed).
 - [x] Inland TPU black, 1 kg × 1 ($24.99): covers `C-B0007` (TPU filament). Box says 215–230°C; our TPU G-code prints at 225°C.

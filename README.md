@@ -34,6 +34,7 @@ Everything is stored in this repo and hosted with GitHub Pages: **https://keithe
 | Part numbers | https://keithevin722-cell.github.io/homerobot/docs/part-numbers | `docs/part-numbers.md` |
 | Build status (what's done, what's concept) | https://keithevin722-cell.github.io/homerobot/docs/build-status | `docs/build-status.md` |
 | Strength (weight budget, stair loads, leg gearing, metal tubes) | https://keithevin722-cell.github.io/homerobot/docs/strength | `docs/strength.md` |
+| Inventory (what's on hand) | https://keithevin722-cell.github.io/homerobot/docs/inventory | `docs/inventory.md` |
 | Setups doc | https://keithevin722-cell.github.io/homerobot/docs/setups | `docs/setups.md` |
 | Valve + duct test | https://keithevin722-cell.github.io/homerobot/docs/valve-test | `docs/valve-test.md` |
 | Build log (photos) | https://keithevin722-cell.github.io/homerobot/docs/build-log | `docs/build-log.md` |

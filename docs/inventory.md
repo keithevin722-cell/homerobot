@@ -1,0 +1,67 @@
+# COMET inventory
+
+Everything on hand for COMET: filament, electronics, tools and printed parts. The same list is the Inventory tab of the [parts list](COMET_parts_list.xlsx). Tell Claude what you buy, print, use up or scrap, and it gets updated here.
+
+**Summary:** 2 sealed, 3 unknown, 5 on hand, 1 in use, 7 assembled, 1 printing, 1 scrap.
+
+## Filament
+
+| Item | Part # | Qty | Status | Notes | Added |
+|---|---|---|---|---|---|
+| Inland PETG+ white, 1 kg spool | `C-B0006` | 3 spools | Sealed | Micro Center, $13.99 each. Prints with our PETG settings (240°C, 80°C bed). | 2026-12-18 |
+| Inland TPU black, 1 kg spool | `C-B0007` | 1 spool | Sealed | Micro Center, $24.99. Our TPU G-code prints at 225°C. | 2026-12-18 |
+| White PETG spool on the printer | `C-B0006` | 1 spool | Unknown | In use for all prints so far. Brand and how much is left: confirm. |  |
+| Black TPU spool (tires, seals) | `C-B0007` | 1 spool | Unknown | Used for the tire and valve seals. How much is left: confirm. |  |
+
+## Electronics
+
+| Item | Part # | Qty | Status | Notes | Added |
+|---|---|---|---|---|---|
+| Adafruit DRV8833 motor driver | `C-B0004` | 1 | On hand | Micro Center, $5.99. Header pins not soldered yet. For the test leg wheel motor. | 2026-12-18 |
+
+## Tools
+
+| Item | Part # | Qty | Status | Notes | Added |
+|---|---|---|---|---|---|
+| Creality CR-6 SE 3D printer |  | 1 | In use | Bed 235 × 235 mm (9.25 in). Hotend re-secured Dec 13. |  |
+
+## Printed: test leg
+
+| Item | Part # | Qty | Status | Notes | Added |
+|---|---|---|---|---|---|
+| Wheel-hand wheel (PETG) | `C-LG104` | 1 | Assembled | Tire fitted. | 2026-12-11 |
+| Wheel-hand tire (TPU) | `C-LG105` | 1 | Assembled | On the wheel; snug and even. | 2026-12-11 |
+| Hip bracket (PETG) | `C-LG101` | 1 | On hand | Printed before part-number stamps. Belt/gearbox redesign will replace it. | 2026-12-13 |
+| Femur with knee-servo cradle (PETG) | `C-LG102` | 1 | On hand | Snap hooks printed clean. Tube-clamp femur will replace it. | 2026-12-13 |
+
+## Printed: dock
+
+| Item | Part # | Qty | Status | Notes | Added |
+|---|---|---|---|---|---|
+| Dock port test, COMET side (PETG) | `C-DK401` | 1 | On hand |  | 2026-12-13 |
+| Dock port test, dock side (PETG) | `C-DK402` | 1 | On hand |  | 2026-12-13 |
+
+## Printed: valve test
+
+| Item | Part # | Qty | Status | Notes | Added |
+|---|---|---|---|---|---|
+| Valve test TPU parts: wiper, pinch tube, duckbill, 2 seal rings | `C-VT304, 308, 309, 313, 314` | 1 set | Unknown | Was printing Dec 13; result not logged. Confirm. | 2026-12-13 |
+
+## Printed: arm test
+
+| Item | Part # | Qty | Status | Notes | Added |
+|---|---|---|---|---|---|
+| Arm test base with axle walls (PETG) | `C-AR201` | 1 | Assembled | Assembled dry Dec 18. | 2026-12-18 |
+| Worm halves, v2 (PETG) | `C-AR202 / C-AR203` | 1 set | Assembled | Pin holes too small (needed drilling). Assembled dry, not glued. | 2026-12-18 |
+| Worm halves, v2.1 quick print (PETG) | `C-AR202 / C-AR203` | 1 set | Printing | Bigger 2.2 mm pin holes. Started Dec 18; confirm it finished. | 2026-12-18 |
+| Worm wheel with lever (PETG) | `C-AR204` | 1 | Assembled | Mesh good, self-locks under a hard push. | 2026-12-18 |
+| Spacer ring (PETG) | `C-AR205` | 1 | Assembled |  | 2026-12-18 |
+| Snap pin (PETG) | `C-AR206` | 1 | Assembled |  | 2026-12-18 |
+| Arm test v1 (failed print) |  | 1 set | Scrap | Worm printed on its side; spaghetti. | 2026-12-17 |
+
+## To confirm
+
+- White PETG spool on the printer
+- Black TPU spool (tires, seals)
+- Valve test TPU parts: wiper, pinch tube, duckbill, 2 seal rings
+- Worm halves, v2.1 quick print (PETG)
