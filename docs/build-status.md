@@ -65,6 +65,7 @@ Assembly is waiting on: `C-LG103` tibia (not printed yet), plus the servos, whee
 - [ ] Weed-picking hand, string trimmer, scrub brush, spray nozzle
 - [ ] Mower deck with a full belly shroud (garden inner shell): blade, motor, brake, guard lip, drain slots
 - [ ] Mini snowblower, locks into both front ports: housing, auger, turning chute, motor; cold-weather battery and heater
+- [ ] Snow sweeper, 2 arms in both front ports holding a spinning brush: brush, hood, gearmotor
 - [ ] Self-wash: wash tray with drain, spray wand, rinsing in the parts rack, spray-proof sealing (IPX5 target)
 - [ ] Long-reach wand (30–72 in, 3 stages) and its stand
 

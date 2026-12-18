@@ -32,6 +32,7 @@ Six ports around the bottom ring, 60° apart, all 1.7 in up from the bottom of h
 | **Floors only** | Cap | Cap (keeps him low enough to go under couches) |
 | **Garden day** | Seed and fertilizer spreader (hopper + spinning disc) | Tower arm |
 | **Snow day** | Spreader loaded with ice melt | Tower arm |
+| **Light snow** | Spreader loaded with ice melt | Tower arm |
 | **Deck and driveway** | Leaf blower nozzle (clears leaves before he washes) | Cap |
 
 The blower and spreader share the vacuum fan or carry their own small motor (to be decided). A tower arm can also pick up a top tool and use it in its hand.
@@ -45,6 +46,7 @@ The blower and spreader share the vacuum fan or carry their own small motor (to 
 | **Floors only** | Caster | Wheel pod | Caster | Caster | Wheel pod | Caster | Bigger dust bin, wide mop pad | 2.4 in |
 | **Garden day** | Weed-picking hand | Track pod | Cap | String trimmer | Track pod | Cap | Mower deck + blade motor, debris bin, sealed vents, bigger battery | 5.6 in |
 | **Snow day** | Mini snowblower | Track pod | Cap | Scrub brush | Track pod | Mini snowblower (same module, second mount) | Blower motor, cold-weather battery, electronics heater, sealed vents | 5.6 in |
+| **Light snow** | Snow sweeper arm | Track pod | Cap | Scrub brush | Track pod | Snow sweeper arm (same module) | Brush motor, cold-weather battery, electronics heater, sealed vents | 5.6 in |
 | **Deck and driveway** | Scrub brush | Track pod | Cap | Cap | Track pod | Spray nozzle | Big clean-water and dirty-water tanks, sealed vents | 5.6 in |
 
 - **Home:** floors, stairs, tables and dishes. His everyday look.
@@ -74,6 +76,16 @@ The garden inner shell carries a blade motor, and a guarded deck drops out the b
 - **Cold weather:** bigger battery, since cold drains it fast; a small heater keeps the electronics warm; he goes back in to warm up and charge between passes.
 - **After:** ice melt from the spreader on top, then the wash bay to rinse the salt off so it doesn't eat his parts.
 - **Safety:** same rules as the mower: the auger stops if he's lifted or tilted, the intake hits something, or he sees a person or pet close by.
+
+## Snow sweeper (Light snow)
+
+For a dusting up to about 2 in, when the snowblower is overkill.
+
+- **Mount:** another two-port module. Two arms, one in each front port, hold a spinning brush across his front at both ends.
+- **Brush:** about 14 in wide and 5 in across, stiff bristle rings on a center core, with a white hood over the top and back. It spins so the bristles flick the snow forward and to the side.
+- **Motor:** a small gearmotor in one arm drives the brush; the other arm is just a bearing.
+- **Why use it:** quieter and lighter than the snowblower, sweeps right down to the surface, and is gentle on deck boards and painted steps. Good for clearing the porch, steps and the deck before anyone walks on them.
+- **Not for:** wet or packed snow, or more than about 2 in. That's a snowblower job.
 
 ## Washing himself
 
@@ -106,6 +118,7 @@ After garden or deck day he washes before he goes back inside. In the 3D view th
 - Mower deck with full belly shroud, blade motor and blade brake
 - Wash tray, spray wand, and spray-proof sealing (IPX5 target)
 - Mini snowblower (two-port module): auger, chute, motor; cold-weather battery and heater
+- Snow sweeper (two-port module): 2 arms, rotary brush, hood, gearmotor
 - Inner shells: shared mounting rails and connectors
 - Parts rack and the inner-shell arm on the dock
 - Limb port rev B (powered collar) CAD

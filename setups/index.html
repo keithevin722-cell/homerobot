@@ -48,7 +48,7 @@ ol,ul{padding-left:20px;margin:6px 0}li{margin:4px 0}a{color:var(--gold)}footer{
 // ---------- setups ----------
 // ports at 30,90,150,210,270,330 deg; 0 = straight ahead (his face)
 const PNAME=['Front-left (30°)','Left side (90°)','Rear-left (150°)','Rear-right (210°)','Right side (270°)','Front-right (330°)','Top-left','Top-right'];
-const MOD={snowL:'Mini snowblower (locks into both front ports)',snowR:'Mini snowblower (second mount)',arm:'Tower arm',tcap:'Blank cap (top)',blow:'Leaf blower nozzle',spread:'Seed and fertilizer spreader',leg:'Wheel-hand leg',wand:'Wheel-hand leg holding the long-reach wand',wheel:'Wheel pod',caster:'Caster',track:'Track pod',weed:'Weed-picking hand',trim:'String trimmer',brush:'Scrub brush',spray:'Spray nozzle',cap:'Blank cap'};
+const MOD={broomL:'Snow sweeper: 2 arms holding a spinning brush (both front ports)',broomR:'Snow sweeper (second arm)',snowL:'Mini snowblower (locks into both front ports)',snowR:'Mini snowblower (second mount)',arm:'Tower arm',tcap:'Blank cap (top)',blow:'Leaf blower nozzle',spread:'Seed and fertilizer spreader',leg:'Wheel-hand leg',wand:'Wheel-hand leg holding the long-reach wand',wheel:'Wheel pod',caster:'Caster',track:'Track pod',weed:'Weed-picking hand',trim:'String trimmer',brush:'Scrub brush',spray:'Spray nozzle',cap:'Blank cap'};
 const SETUPS={
  home:{name:'Home',py:5.0,ground:'floor',top:['arm','arm'],ports:['leg','leg','leg','leg','leg','leg'],
   job:'Everyday house cleaning: floors, stairs, tables and dishes. This is his normal look.',
@@ -71,7 +71,10 @@ SETUPS.wash={name:'Wash bay',py:5.6,ground:'wash',belly:true,top:['tcap','armwas
 SETUPS.snow={name:'Snow day',py:5.6,ground:'snow',front:'snow',top:['spread','arm'],ports:['snowL','track','cap','brush','track','snowR'],
   job:'Tracks for grip on snow and ice, a mini snowblower locked into both front ports, ice melt in the spreader on top, and a brush in back for steps. Good for a few inches of fresh snow on walks, steps and the deck.',
   inner:'Inner shell: blower motor, bigger cold-weather battery, a small heater for the electronics, sealed vents. Washes the salt off in the wash bay after.'};
-const ORDER=['home','bed','floors','garden','deck','snow','wash'];
+SETUPS.sweep={name:'Light snow',py:5.6,ground:'snow',front:'broom',top:['spread','arm'],ports:['broomL','track','cap','brush','track','broomR'],
+  job:'For a dusting up to about 2 in: two arms hold a spinning brush across his front that sweeps snow off walks, steps and the deck. Quieter and lighter than the snowblower, and gentle on deck boards.',
+  inner:'Inner shell: brush motor, cold-weather battery, electronics heater, sealed vents.'};
+const ORDER=['home','bed','floors','garden','deck','snow','sweep','wash'];
 
 // ---------- scene ----------
 const cv=document.getElementById('c');
@@ -224,12 +227,23 @@ const blower=new THREE.Group();body.add(blower);blower.visible=false;blower.posi
  mesh(new THREE.TorusGeometry(0.85,0.12,8,20),gold,[3.2,5.0,0.4],chute).rotation.z=Math.PI/2-0.4;
  const flakes=[];for(let k=0;k<40;k++)flakes.push(mesh(new THREE.SphereGeometry(0.28,6,5),M(0xffffff,{roughness:1}),[0,0,0],blower));
  blower.userData={aug,flakes,chute}}
-function setBelly(s){mower.visible=!!s.belly;blower.visible=s.front==='snow'}
+// snow sweeper: 14 in rotary brush, 5 in across, held at both ends by the two front-port arms
+const broom=new THREE.Group();body.add(broom);broom.visible=false;broom.position.set(0,-1.4,12.6);
+{const spin=new THREE.Group();broom.add(spin);mesh(new THREE.CylinderGeometry(0.8,0.8,13.6,16),grey,[0,0,0],spin).rotation.z=Math.PI/2;
+ const brM=M(0x26272a,{roughness:1}),tuftM=M(0x45484d,{roughness:1});for(let k=0;k<17;k++){const x=-6.4+k*0.8;mesh(new THREE.CylinderGeometry(2.25,2.25,0.5,22),brM,[x,0,0],spin).rotation.z=Math.PI/2;
+  for(let j=0;j<6;j++){const a=j*Math.PI/3+k*0.5;const b=mesh(new THREE.BoxGeometry(0.4,0.6,0.3),tuftM,[x,Math.cos(a)*2.45,Math.sin(a)*2.45],spin);b.rotation.x=-a}}
+ [-1,1].forEach(sg=>{mesh(new THREE.CylinderGeometry(1.1,1.1,0.5,18),gold,[sg*7.0,0,0],broom).rotation.z=Math.PI/2});
+ const hood=new THREE.Mesh(new THREE.CylinderGeometry(3.0,3.0,14.4,24,1,true,Math.PI*0.3,Math.PI*0.85),M(0xf4f4f1,{roughness:.25,side:THREE.DoubleSide}));hood.rotation.z=Math.PI/2;broom.add(hood);
+ const puffs=[];for(let k=0;k<36;k++)puffs.push(mesh(new THREE.SphereGeometry(0.3,6,5),M(0xdfe8f2,{roughness:1}),[0,0,0],broom));broom.userData={spin,puffs}}
+function setBelly(s){mower.visible=!!s.belly;blower.visible=s.front==='snow';broom.visible=s.front==='broom'}
 
 B.tcap=B.cap;
 function snowArm(sg){return ()=>{const g=new THREE.Group();plug(g);mesh(new THREE.BoxGeometry(1.4,1.8,1.8),white,[1.2,0,0],g);
  tube([1.4,0,0],[2.6,-0.2,sg*3.2],0.5,white,g);tube([2.6,-0.2,sg*3.2],[3.0,-0.6,sg*5.9],0.45,white,g);mesh(new THREE.BoxGeometry(1.2,1.2,1.2),gold,[3.0,-0.6,sg*5.9],g);return g}}
 B.snowL=snowArm(1);B.snowR=snowArm(-1);
+function broomArm(sg){return ()=>{const g=new THREE.Group();plug(g);mesh(new THREE.BoxGeometry(1.4,1.8,1.8),white,[1.2,0,0],g);
+ tube([1.4,0,0],[4.0,1.0,sg*0.2],0.5,white,g);tube([4.0,1.0,sg*0.2],[7.0,-3.0,sg*0.7],0.45,white,g);mesh(new THREE.SphereGeometry(0.75,14,10),gold,[7.0,-3.0,sg*0.7],g);return g}}
+B.broomL=broomArm(1);B.broomR=broomArm(-1);
 B.arm=()=>{const g=new THREE.Group();plug(g);mesh(new THREE.SphereGeometry(0.9,16,12),gold,[1.0,0,0],g);tube([1.0,0,0],[1.0,0,7.4],0.55,white,g);
  mesh(new THREE.SphereGeometry(0.62,14,10),gold,[1.0,0,7.6],g);return g};   // folded tower arm lying in its groove
 B.armwash=()=>{const g=new THREE.Group();plug(g);mesh(new THREE.SphereGeometry(0.9,16,12),gold,[1.0,0,0],g);
@@ -287,6 +301,7 @@ function frame(now){const dt=Math.min(.05,(now-last)/1000);last=now;t+=dt;
    const lift=c>0.5&&c<0.85?(c-0.5)/0.35*2.2:0;U.claw.weed.position.y=-U.claw.py+1.0+lift;U.claw.weed.visible=!(c>0.85&&c<0.98);g.position.y=0}
   if(U.cone)U.cone.material.opacity=busy?0:0.25+0.12*Math.sin(t*18)});
  if(blower.visible){const U=blower.userData;if(!swap){U.aug.rotation.x-=dt*14;U.flakes.forEach((f,k)=>{const u=((t*1.4+k/40)%1);f.visible=true;f.position.set(3.6+u*18,2.2+5.0+u*6-u*u*11,-0.8+Math.sin(k*2.3)*u*3)})}else U.flakes.forEach(f=>f.visible=false)}
+ if(broom.visible){const U=broom.userData;if(!swap){U.spin.rotation.x+=dt*12;U.puffs.forEach((f,k)=>{const u=((t*1.8+k/36)%1);f.visible=true;f.position.set(-6.5+((k*37)%13),-1.6+u*5-u*u*6,2+u*9)})}else U.puffs.forEach(f=>f.visible=false)}
  if(mower.visible&&!busy&&cur!=='wash')mower.userData.blade.rotation.y+=dt*45;
  body.position.y=busy?0:Math.sin(t*2.2)*0.06;
  const blinkOn=(t%4.3)<0.16;fc.userData.eyes.children.forEach(d=>d.visible=!blinkOn||d.userData.v>0.6);
