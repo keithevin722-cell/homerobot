@@ -57,7 +57,8 @@ Assembly is waiting on: `C-LG103` tibia (not printed yet), plus the servos, whee
 - [ ] Full leg: telescoping forearm (+6–8 in), wrist, wheel-hand fingers (grab mode)
 - [ ] Air and water channels inside the legs, selector valve in the body
 - [ ] Limb port rev B: powered lock collar and spring latch
-- [ ] Tower arms (2), full size: the arm gear test only proves the gearbox
+- [ ] Tower arms (2), full size, now pop out of 2 top ports: the arm gear test only proves the gearbox
+- [ ] Top tools: leaf blower nozzle, seed and fertilizer spreader
 
 **Setup modules**
 - [ ] Wheel pod, caster, track pod

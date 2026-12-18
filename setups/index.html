@@ -23,14 +23,14 @@ ol,ul{padding-left:20px;margin:6px 0}li{margin:4px 0}a{color:var(--gold)}footer{
 <p><a href="../">← COMET home</a> · <a href="../app/comet3d.html">Full 3D model and demos</a></p>
 <h1>COMET setups</h1>
 <p class="sub" style="font-weight:600">One robot. One body and personality. Swappable parts for every job.</p><div class="stripe"></div>
-<p class="sub">There is only one COMET. His outer shell, face, rings and tower arms never change. What changes is what's plugged into his six limb ports, and the inner shell he carries for the job. Pick a setup and watch him swap.</p>
+<p class="sub">There is only one COMET. His outer shell, face and rings never change. What changes is what's plugged into his eight ports (six limb ports around the bottom, two on top), and the inner shell he carries for the job. Pick a setup and watch him swap.</p>
 
 <div class="bar" id="bar"></div>
 <div class="view"><canvas id="c"></canvas><div class="status" id="status">Home setup</div></div>
 <p class="note">Drag to spin, pinch or scroll to zoom. Sizes in inches. Swaps are sped up here; for real he does it at his dock's parts rack, one or two modules at a time, always standing on at least 4 supports.</p>
 
 <div class="cols" style="margin-top:16px">
-  <div><h2 id="sTitle" style="margin-top:0">Home</h2><p id="sJob" class="sub" style="margin-top:0"></p><table><thead><tr><th>Limb port</th><th>Module</th></tr></thead><tbody id="sPorts"></tbody></table>
+  <div><h2 id="sTitle" style="margin-top:0">Home</h2><p id="sJob" class="sub" style="margin-top:0"></p><table><thead><tr><th>Port</th><th>Module</th></tr></thead><tbody id="sPorts"></tbody></table>
   <p class="note" id="sInner"></p></div>
   <div class="card"><h2 style="margin-top:4px">How he swaps</h2><ol>
     <li>Rolls to the parts rack on his dock and parks a limb in an empty cradle.</li>
@@ -47,22 +47,22 @@ ol,ul{padding-left:20px;margin:6px 0}li{margin:4px 0}a{color:var(--gold)}footer{
 <script>
 // ---------- setups ----------
 // ports at 30,90,150,210,270,330 deg; 0 = straight ahead (his face)
-const PNAME=['Front-left (30°)','Left side (90°)','Rear-left (150°)','Rear-right (210°)','Right side (270°)','Front-right (330°)'];
-const MOD={leg:'Wheel-hand leg',wand:'Wheel-hand leg holding the long-reach wand',wheel:'Wheel pod',caster:'Caster',track:'Track pod',weed:'Weed-picking hand',trim:'String trimmer',brush:'Scrub brush',spray:'Spray nozzle',cap:'Blank cap'};
+const PNAME=['Front-left (30°)','Left side (90°)','Rear-left (150°)','Rear-right (210°)','Right side (270°)','Front-right (330°)','Top-left','Top-right'];
+const MOD={arm:'Tower arm',tcap:'Blank cap (top)',blow:'Leaf blower nozzle',spread:'Seed and fertilizer spreader',leg:'Wheel-hand leg',wand:'Wheel-hand leg holding the long-reach wand',wheel:'Wheel pod',caster:'Caster',track:'Track pod',weed:'Weed-picking hand',trim:'String trimmer',brush:'Scrub brush',spray:'Spray nozzle',cap:'Blank cap'};
 const SETUPS={
- home:{name:'Home',py:5.0,ground:'floor',ports:['leg','leg','leg','leg','leg','leg'],
+ home:{name:'Home',py:5.0,ground:'floor',top:['arm','arm'],ports:['leg','leg','leg','leg','leg','leg'],
   job:'Everyday house cleaning: floors, stairs, tables and dishes. This is his normal look.',
   inner:'Inner shell: vacuum fan and dust bin, clean and dirty water tanks, dish caddy.'},
- bed:{name:'Bed day',py:5.0,ground:'floor',ports:['wand','leg','leg','leg','leg','leg'],
+ bed:{name:'Bed day',py:5.0,ground:'floor',top:['arm','arm'],ports:['wand','leg','leg','leg','leg','leg'],
   job:'Same as Home, plus the long-reach wand from its stand on the dock. He reaches to the middle of a king bed from the side.',
   inner:'Inner shell: same as Home. Suction runs through the hand holding the wand.'},
- floors:{name:'Floors only',py:2.4,ground:'floor',ports:['caster','wheel','caster','caster','wheel','caster'],
+ floors:{name:'Floors only',py:2.4,ground:'floor',top:['tcap','tcap'],ports:['caster','wheel','caster','caster','wheel','caster'],
   job:'Low and quick, for big open floors and under couches. Two big wheel pods drive him; four casters keep him level. No stairs in this setup.',
   inner:'Inner shell: bigger dust bin and a wide mop pad. Rings stay tucked.'},
- garden:{name:'Garden day',py:5.6,ground:'grass',ports:['weed','track','cap','trim','track','cap'],
+ garden:{name:'Garden day',py:5.6,ground:'grass',top:['spread','arm'],ports:['weed','track','cap','trim','track','cap'],
   belly:true,job:'Tracks on the sides for grass and dirt, a mower deck under his belly, a weed-picking hand in front, a string trimmer in back for the edges.',
   inner:'Inner shell: mower blade motor and deck (drops out the bottom), debris bin for weeds, sealed vents, bigger battery.'},
- deck:{name:'Deck and driveway',py:5.6,ground:'deck',ports:['brush','track','cap','cap','track','spray'],
+ deck:{name:'Deck and driveway',py:5.6,ground:'deck',top:['blow','tcap'],ports:['brush','track','cap','cap','track','spray'],
   job:'Tracks for grip on wet boards and concrete, a spray nozzle and a scrub brush in front.',
   inner:'Inner shell: big clean-water tank and a dirty-water tank, sealed vents.'}};
 const ORDER=['home','bed','floors','garden','deck'];
@@ -123,17 +123,18 @@ const st1=slab(12.95,12.95,4.4,0.22,gold,0),st2=slab(12.95,12.95,4.4,0.08,gold,0
 const lightL=mesh(new THREE.BoxGeometry(9,0.16,0.1),amber,[0,0.55,BW/2+0.52],body);
 const fc=face(6.4,2.9);fc.position.set(0,2.0,BW/2+0.52);body.add(fc);
 const plate=mesh(new THREE.BoxGeometry(3.2,0.8,0.1),gold,null,body);  // gold nameplate on his back
-const towers=new THREE.Group();body.add(towers);[-2.2,2.2].forEach(x=>{tube([x,0,-4],[x,0,3.6],0.55,white,towers);mesh(new THREE.SphereGeometry(0.7,14,10),gold,[x,0,-4.2],towers)});
+const topG=new THREE.Group();body.add(topG);  // two top ports at the back of the deck, facing up
 const sensor=mesh(new THREE.CylinderGeometry(1.4,1.6,0.9,32),M(0x2a2b30,{roughness:.2,metalness:.3}),null,body);
 function setRings(e){ // e: 0 tucked .. 1 up; tucked top about 6.5 in
  let y=3.4-0.5;rings.forEach(r=>{r.position.y=y;y+=0.9+e*3.2});const top=y+0.5;deck.position.y=top;
- st1.position.y=top-0.9;st2.position.y=top-0.5;towers.position.y=top+1.05;sensor.position.y=top+0.95;sensor.position.z=-1;plate.position.set(0,top-1.6,-(BW/2-0.2)-0.75)}
+ st1.position.y=top-0.9;st2.position.y=top-0.5;topG.position.y=top+0.55;sensor.position.y=top+0.95;sensor.position.z=-1;plate.position.set(0,top-1.6,-(BW/2-0.2)-0.75)}
 setRings(0.12);
 // six limb sockets on the bottom ring
 const ANG=[30,90,150,210,270,330].map(d=>d*Math.PI/180);
 function rimR(th){const c=Math.abs(Math.cos(th)),s=Math.abs(Math.sin(th));return (BW/2+0.5)/Math.pow(Math.pow(c,4)+Math.pow(s,4),0.25)*0.97}
 const mounts=ANG.map(th=>{const m=new THREE.Group();const r=rimR(th);m.position.set(Math.sin(th)*r,PORT_Y,Math.cos(th)*r);m.rotation.y=th-Math.PI/2;body.add(m);
  mesh(new THREE.BoxGeometry(0.25,2.4,2.4),gold,[0,0,0],m);return m});   // gold socket plate, 2.4 in square
+[2.2,-2.2].forEach(x=>{const m=new THREE.Group();m.position.set(x,0,-3.6);m.rotation.z=Math.PI/2;topG.add(m);mesh(new THREE.BoxGeometry(0.25,2.4,2.4),gold,[0,0,0],m);mounts.push(m)});
 
 // ---------- modules (local frame: +x points away from the body, port face at x = 0, ground at y = -py) ----------
 function plug(g,mat=white){mesh(new THREE.BoxGeometry(0.5,2.2,2.2),mat,[0.38,0,0],g);mesh(new THREE.BoxGeometry(0.52,0.3,0.5),gold,[0.4,1.0,0],g)}
@@ -193,17 +194,30 @@ const mower=new THREE.Group();body.add(mower);mower.visible=false;
  mesh(new THREE.CylinderGeometry(0.5,0.5,0.3,14),gold,[0,0.05,0],blade);mower.userData.blade=blade}
 function setBelly(s){mower.visible=!!s.belly}
 
+B.tcap=B.cap;
+B.arm=()=>{const g=new THREE.Group();plug(g);mesh(new THREE.SphereGeometry(0.9,16,12),gold,[1.0,0,0],g);tube([1.0,0,0],[1.0,0,7.4],0.55,white,g);
+ mesh(new THREE.SphereGeometry(0.62,14,10),gold,[1.0,0,7.6],g);return g};   // folded tower arm lying in its groove
+B.blow=()=>{const g=new THREE.Group();plug(g);tube([0.6,0,0],[4.5,0,0],0.7,white,g);tube([4.5,0,0],[2.6,0,9.5],0.55,white,g);
+ const n=mesh(new THREE.CylinderGeometry(0.55,1.0,1.6,18),gold,[2.3,0,10.6],g);n.rotation.x=Math.PI/2+0.2;
+ const cone=new THREE.Mesh(new THREE.ConeGeometry(2.4,7,24,1,true),new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:.18,side:THREE.DoubleSide,depthWrite:false}));
+ cone.position.set(1.2,0,14.6);cone.rotation.x=-Math.PI/2+0.2;g.add(cone);g.userData.cone=cone;return g};
+B.spread=()=>{const g=new THREE.Group();plug(g);tube([0.6,0,0],[1.6,0,0],0.6,grey,g);
+ const disc=new THREE.Group();disc.position.x=1.8;g.add(disc);const d=mesh(new THREE.CylinderGeometry(1.6,1.6,0.2,24),M(0xe07a2a),[0,0,0],disc);d.rotation.z=Math.PI/2;
+ [0,1,2,3].forEach(i=>{const f=mesh(new THREE.BoxGeometry(0.4,0.2,2.8),dark,[0.2,0,0],disc);f.rotation.x=i*Math.PI/4});
+ const h=mesh(new THREE.CylinderGeometry(2.6,0.9,3.6,24),M(0xe07a2a,{roughness:.4}),[4.2,0,0],g);h.rotation.z=-Math.PI/2;
+ mesh(new THREE.CylinderGeometry(2.7,2.7,0.3,24),dark,[6.1,0,0],g).rotation.z=Math.PI/2;g.userData.spinX=[disc];return g};
+
 // ---------- state + swapping ----------
-let cur=null,curPy=5,slots=new Array(6).fill(null),swap=null,ringE=0.12;
+let cur=null,curPy=5,slots=new Array(8).fill(null),swap=null,ringE=0.12;
 const stat=document.getElementById('status');
 function build(i,type,py){const g=B[type](py);g.userData.type=type;mounts[i].add(g);return g}
 function showGround(s){Object.entries(grounds).forEach(([k,g])=>g.visible=k===s.ground);bedG.visible=(s===SETUPS.bed)}
 function setInfo(k){const s=SETUPS[k];document.getElementById('sTitle').textContent=s.name+' setup';document.getElementById('sJob').textContent=s.job;
- document.getElementById('sPorts').innerHTML=s.ports.map((p,i)=>`<tr><td>${PNAME[i]}</td><td>${MOD[p]}</td></tr>`).join('');document.getElementById('sInner').textContent=s.inner+' Outer shell, face and tower arms: the same in every setup.';
+ document.getElementById('sPorts').innerHTML=s.ports.concat(s.top).map((p,i)=>`<tr><td>${PNAME[i]}</td><td>${MOD[p]}</td></tr>`).join('');document.getElementById('sInner').textContent=s.inner+' Outer shell, face and rings: the same in every setup.';
  [...document.querySelectorAll('#bar button')].forEach(b=>b.classList.toggle('on',b.dataset.k===k));if(location.hash!=='#'+k)history.replaceState(null,'','#'+k)}
 function setSetup(k,instant){const s=SETUPS[k];if(!s||k===cur)return;setInfo(k);
- if(instant||cur===null){slots.forEach(g=>g&&g.parent.remove(g));slots=s.ports.map((p,i)=>build(i,p,s.py));curPy=s.py;bot.position.y=s.py-PORT_Y;cur=k;showGround(s);setBelly(s);stat.textContent=s.name+' setup';return}
- const out=[],inn=[];s.ports.forEach((p,i)=>{if(!slots[i]||slots[i].userData.type!==p||s.py!==curPy){out.push(i);inn.push(i)}});
+ if(instant||cur===null){slots.forEach(g=>g&&g.parent.remove(g));slots=s.ports.concat(s.top).map((p,i)=>build(i,p,s.py));curPy=s.py;bot.position.y=s.py-PORT_Y;cur=k;showGround(s);setBelly(s);stat.textContent=s.name+' setup';return}
+ const out=[],inn=[];s.ports.concat(s.top).forEach((p,i)=>{if(!slots[i]||slots[i].userData.type!==p||(i<6&&s.py!==curPy)){out.push(i);inn.push(i)}});
  swap={k,s,t:0,out,inn,from:curPy,to:s.py,built:false};cur=k}
 const ease=x=>x<0?0:x>1?1:x*x*(3-2*x);
 function poseOut(g,u){g.rotation.x=-0.52*ease(u/0.35);g.position.x=6*ease((u-0.3)/0.7)}   // unlock twist, then pull straight out
@@ -211,7 +225,7 @@ function stepSwap(dt){const S=swap;S.t+=dt;const T=S.t;
  if(T<1.3){stat.textContent='Unlocking ports…';S.out.forEach(i=>slots[i]&&poseOut(slots[i],T/1.3))}
  else if(T<2.1){if(!S.cleared){S.out.forEach(i=>{if(slots[i]){slots[i].parent.remove(slots[i]);slots[i]=null}});S.cleared=true;showGround(S.s);mower.visible=false}
   stat.textContent='Swapping modules at the rack…';bot.position.y=lerp(S.from,S.to,ease((T-1.3)/0.8))-PORT_Y}
- else if(T<3.4){if(!S.built){S.inn.forEach(i=>slots[i]=build(i,S.s.ports[i],S.to));S.built=true;setBelly(S.s);curPy=S.to;bot.position.y=S.to-PORT_Y}
+ else if(T<3.4){if(!S.built){S.inn.forEach(i=>slots[i]=build(i,S.s.ports.concat(S.s.top)[i],S.to));S.built=true;setBelly(S.s);curPy=S.to;bot.position.y=S.to-PORT_Y}
   stat.textContent='Locking…';const u=1-(T-2.1)/1.3;S.inn.forEach(i=>poseOut(slots[i],u))}
  else{S.inn.forEach(i=>{slots[i].rotation.x=0;slots[i].position.x=0});stat.textContent=S.s.name+' setup: locked and checked';swap=null}}
 const lerp=(a,b,u)=>a+(b-a)*u;
@@ -228,7 +242,7 @@ function frame(now){const dt=Math.min(.05,(now-last)/1000);last=now;t+=dt;
  const busy=!!swap;off+=dt*(busy?0:3);
  slots.forEach(g=>{if(!g)return;const U=g.userData;
   if(U.track)placeLugs(U.track,off);if(U.roll&&!busy)U.roll.forEach(w=>w.rotation.x-=dt*1.2);
-  if(U.spinY)U.spinY.forEach(h=>h.rotation.y+=dt*(U.type==='trim'?40:6));
+  if(U.spinX)U.spinX.forEach(h=>h.rotation.x+=dt*12);if(U.spinY)U.spinY.forEach(h=>h.rotation.y+=dt*(U.type==='trim'?40:6));
   if(U.claw){const c=(t%3)/3,close=c<0.35?0:c<0.5?(c-0.35)/0.15:c<0.8?1:1-(c-0.8)/0.2;U.claw.fingers.forEach(k=>k.rotation.z=-0.6+close*0.7);
    const lift=c>0.5&&c<0.85?(c-0.5)/0.35*2.2:0;U.claw.weed.position.y=-U.claw.py+1.0+lift;U.claw.weed.visible=!(c>0.85&&c<0.98);g.position.y=0}
   if(U.cone)U.cone.material.opacity=busy?0:0.25+0.12*Math.sin(t*18)});

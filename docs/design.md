@@ -72,6 +72,8 @@ Comet cleans every floor in the house, not just the stairs: all rooms, hallways,
 - 3D: "Table demo" in `app/comet3d.html`.
 
 ## Swappable parts: one body, many jobs
+
+His two tower arms swap too: they plug into two top ports at the back of the top deck, so on garden or deck day one or both can come out for a top tool (spreader, leaf blower) or a cap. See [setups.md](setups.md).
 COMET keeps one body and one personality and changes his parts for the job. Every limb plugs into a **limb port** (`docs/limb-port.md`), so a leg can come off and a track pod, an arm, a hand or a yard tool can go on. On garden day he takes his legs off and puts his garden parts on, by himself.
 
 - **Same outer body every day:** white shell, face, pinstripe, six ports. Inner shells and internal modules (water tank, bigger battery, debris bin) swap too, through the top deck.

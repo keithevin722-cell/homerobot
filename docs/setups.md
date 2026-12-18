@@ -1,8 +1,8 @@
 # COMET setups
 
-There is **one COMET**. His outer shell, face, rings, tower arms and personality are the same in every setup. What changes for a job is:
+There is **one COMET**. His outer shell, face, rings and personality are the same in every setup. What changes for a job is:
 
-1. **What's plugged into his six limb ports** (legs, wheel pods, tracks, tools, caps). See [limb-port.md](limb-port.md).
+1. **What's plugged into his eight ports:** six limb ports around the bottom (legs, wheel pods, tracks, tools, caps) and two top ports (tower arms or top tools). See [limb-port.md](limb-port.md).
 2. **The inner shell** he carries (vacuum and water tanks, debris bin, bigger battery, and so on).
 
 He swaps both himself at the parts rack on his dock. COMET Lite and COMET Trail are no longer separate robots; they became the **Floors only** and **Garden / Deck** setups below.
@@ -21,6 +21,19 @@ Six ports around the bottom ring, 60° apart, all 1.7 in up from the bottom of h
 | 210° | Rear-right |
 | 270° | Right side |
 | 330° | Front-right |
+| Top-left, top-right | Two ports facing up at the back of his top deck. The tower arms fold forward from here into their grooves. |
+
+## Top ports
+
+| Setup | Top-left | Top-right |
+|---|---|---|
+| **Home** | Tower arm | Tower arm |
+| **Bed day** | Tower arm | Tower arm |
+| **Floors only** | Cap | Cap (keeps him low enough to go under couches) |
+| **Garden day** | Seed and fertilizer spreader (hopper + spinning disc) | Tower arm |
+| **Deck and driveway** | Leaf blower nozzle (clears leaves before he washes) | Cap |
+
+The blower and spreader share the vacuum fan or carry their own small motor (to be decided). A tower arm can also pick up a top tool and use it in its hand.
 
 ## The setups
 

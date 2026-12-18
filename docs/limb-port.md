@@ -1,6 +1,6 @@
 # Limb port
 
-**Rule:** there is one COMET, with one body, and he changes his parts for the job (see [setups.md](setups.md)). The center of that is the **limb port**: one standard socket that a leg, a wheel pod, a track pod or a tool plugs into. Any module fits any of his six ports.
+**Rule:** there is one COMET, with one body, and he changes his parts for the job (see [setups.md](setups.md)). The center of that is the **limb port**: one standard socket that a leg, a wheel pod, a track pod or a tool plugs into. Any module fits any of his eight ports: six around the bottom ring and two on top.
 
 | Module | Plugs into | Used in setup |
 |---|---|---|
@@ -12,11 +12,16 @@
 | String trimmer | Rear ports | Garden day |
 | Scrub brush, spray nozzle | Front ports | Deck and driveway |
 | Outrigger stub | Any port | Extra footing on slopes |
+| Tower arm | Top ports | Home, Bed day (2), Garden day (1) |
+| Leaf blower nozzle | Top ports | Deck and driveway |
+| Seed and fertilizer spreader | Top ports | Garden day |
 | Blank cap | Any unused port | All |
 
 ## Where the ports are
 
 COMET's six ports sit evenly around the bottom ring at 30°, 90°, 150°, 210°, 270° and 330° (0° = straight ahead), all at one height. The ports at **90° and 270°** point straight out the left and right sides, so a track pod there runs front to back.
+
+**Top ports:** two more of the same port face up at the back of the top deck, 4.4 in apart. The tower arms plug in there and fold forward into their grooves, so they pop out like any other module. Same lugs, pins and bolts as the bottom ports, so a top tool could go on a bottom port and the other way around.
 
 ## Port spec (rev A)
 
