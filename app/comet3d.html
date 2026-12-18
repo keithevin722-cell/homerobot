@@ -262,30 +262,43 @@ const _lp=new THREE.Vector3(),_lx=new THREE.Vector3(),_ly=new THREE.Vector3(),_l
 function updLamps(){lamps.forEach(L=>{const vis=L.hand.parent&&isShown(L.hand);L.bm.visible=vis;L.sp.visible=vis;if(!vis)return;
   L.hand.updateWorldMatrix(true,false);L.hand.getWorldPosition(_lp);L.hand.matrixWorld.extractBasis(_lx,_ly,_lz);_lx.y=0;
   if(_lx.lengthSq()<1e-4)_lx.set(Math.sin(bot.rotation.y),0,Math.cos(bot.rotation.y));_lx.normalize().multiplyScalar(Math.cos(0.4)).addScaledVector(_nd,Math.sin(0.4));
-  _lp.addScaledVector(_lx,0.04);L.sp.position.copy(_lp);L.tg.position.copy(_lp).addScaledVector(_lx,2);
+  _lp.addScaledVector(_lx,0.11);L.sp.position.copy(_lp);L.tg.position.copy(_lp).addScaledVector(_lx,2);
   L.bm.position.copy(_lp).addScaledVector(_lx,1.2);L.bm.quaternion.setFromUnitVectors(_up0,_lx.clone().negate())})}
 const _up0=new THREE.Vector3(0,1,0);function isShown(o){for(;o;o=o.parent)if(!o.visible)return false;return true}
 function makeArm(px){const TA={};{
   const root=new THREE.Group();root.position.set(px,top+0.03,-0.05);upperG.add(root);TA.root=root;
-  root.add(new THREE.Mesh(new THREE.CylinderGeometry(0.06,0.07,0.05,20),dark));
-  const sh=new THREE.Group();sh.position.y=0.04;root.add(sh);TA.sh=sh;
-  const a=rod(0.36,0.03,graph);sh.add(a);
+  root.add(new THREE.Mesh(new THREE.CylinderGeometry(0.085,0.095,0.06,28),dark));                 // swivel turret
+  {const rg=new THREE.Mesh(new THREE.TorusGeometry(0.088,0.007,8,28),pinM);rg.rotation.x=Math.PI/2;rg.position.y=0.03;root.add(rg)}
+  const sh=new THREE.Group();sh.position.y=0.055;root.add(sh);TA.sh=sh;
+  {const gb=new THREE.Mesh(new THREE.CylinderGeometry(0.062,0.062,0.11,24),graph);gb.rotation.x=Math.PI/2;sh.add(gb);   // worm gearbox at the shoulder
+   [-1,1].forEach(sg=>{const cap=new THREE.Mesh(new THREE.CylinderGeometry(0.045,0.045,0.008,24),pinM);cap.rotation.x=Math.PI/2;cap.position.z=sg*0.058;sh.add(cap)})}
+  const a=rod(0.36,0.05,graph);sh.add(a);
+  {const rib=new THREE.Mesh(new THREE.BoxGeometry(0.26,0.012,0.104),dark);rib.position.set(0.18,0.046,0);sh.add(rib)}   // stiffening spine on top
   const el=new THREE.Group();el.position.x=0.36;sh.add(el);TA.el=el;
-  el.add(new THREE.Mesh(new THREE.SphereGeometry(0.04,16,12),cu));
-  const b=rod(0.32,0.027,graph);b.position.y=0.03;el.add(b);
-  const T=tele(el,0.32,3,0.22,0.2,0.048,graph);T.st[0].position.y=0.03;TA.T=T;
+  {const eb=new THREE.Mesh(new THREE.CylinderGeometry(0.058,0.058,0.12,24),dark);eb.rotation.x=Math.PI/2;el.add(eb);
+   [-1,1].forEach(sg=>{const cap=new THREE.Mesh(new THREE.CylinderGeometry(0.04,0.04,0.008,22),pinM);cap.rotation.x=Math.PI/2;cap.position.z=sg*0.063;el.add(cap)})}
+  const b=rod(0.32,0.046,graph);b.position.y=0.03;el.add(b);
+  const T=tele(el,0.32,3,0.22,0.2,0.09,graph);T.st[0].position.y=0.03;TA.T=T;
   const hand=new THREE.Group();T.tip.add(hand);TA.hand=hand;
-  hand.add(new THREE.Mesh(new THREE.SphereGeometry(0.036,16,10),dark));
-  {const lz=new THREE.Mesh(new THREE.CircleGeometry(0.02,18),lensM);lz.rotation.y=Math.PI/2;lz.position.x=0.037;hand.add(lz);
+  {const wr=new THREE.Mesh(new THREE.CylinderGeometry(0.042,0.042,0.05,22),dark);wr.rotation.z=Math.PI/2;wr.position.x=0.01;hand.add(wr);   // wrist (load cell inside)
+   const palm=new THREE.Mesh(new THREE.BoxGeometry(0.07,0.085,0.095),graph);palm.position.x=0.07;hand.add(palm);
+   const band=new THREE.Mesh(new THREE.BoxGeometry(0.008,0.087,0.097),pinM);band.position.x=0.04;hand.add(band)}
+  {const lz=new THREE.Mesh(new THREE.CircleGeometry(0.02,18),lensM);lz.rotation.y=Math.PI/2;lz.position.x=0.106;hand.add(lz);
    const bm=new THREE.Mesh(new THREE.ConeGeometry(0.45,2.4,24,1,true),beamM);const sp=new THREE.SpotLight(0xfff1cf,0,9,0.4,0.45,1);const tg=new THREE.Object3D();
    scene.add(bm,sp,tg);sp.target=tg;lamps.push({hand,sp,tg,bm})}
   const fing=new THREE.Group();hand.add(fing);TA.fing=fing;
-  for(const[fy,fzz]of[[0.022,0.024],[0.022,-0.024],[-0.022,0.024],[-0.022,-0.024]]){const f=new THREE.Mesh(new THREE.CylinderGeometry(0.011,0.009,0.09,10),cu);f.rotation.z=-Math.PI/2;f.position.set(0.06,fy,fzz);fing.add(f)}
+  for(const[fy,fzz]of[[0.03,0.032],[0.03,-0.032],[-0.03,0.032],[-0.03,-0.032]]){   // 4 jointed fingers, curling in, with fingertip pads
+   const k1=new THREE.Group();k1.position.set(0.105,fy,fzz);k1.rotation.z=-Math.sign(fy)*0.25;fing.add(k1);
+   const p1=new THREE.Mesh(new THREE.CylinderGeometry(0.016,0.017,0.06,12),graph);p1.rotation.z=-Math.PI/2;p1.position.x=0.03;k1.add(p1);
+   const kn=new THREE.Mesh(new THREE.SphereGeometry(0.018,12,10),dark);kn.position.x=0.06;k1.add(kn);
+   const k2=new THREE.Group();k2.position.x=0.06;k2.rotation.z=-Math.sign(fy)*0.45;k1.add(k2);
+   const p2=new THREE.Mesh(new THREE.CylinderGeometry(0.014,0.016,0.05,12),graph);p2.rotation.z=-Math.PI/2;p2.position.x=0.025;k2.add(p2);
+   const tp=new THREE.Mesh(new THREE.SphereGeometry(0.016,12,10),M(0x2a2b2f,{roughness:0.9}));tp.position.x=0.052;k2.add(tp)}
   const spray=new THREE.Group();hand.add(spray);TA.spray=spray;
-  const nz=new THREE.Mesh(new THREE.CylinderGeometry(0.022,0.022,0.09,14),cu);nz.rotation.z=-Math.PI/2;nz.position.x=0.06;spray.add(nz);
-  const nt=new THREE.Mesh(new THREE.ConeGeometry(0.02,0.04,12),dark);nt.rotation.z=-Math.PI/2;nt.position.x=0.12;spray.add(nt);TA.nozTip=nt;
-  const spg=spongeG.clone(true);spg.position.set(0.05,0,0);spg.visible=true;hand.add(spg);TA.sponge=spg;TA.sp=spg.children[0];
-  const pad=new THREE.Mesh(new THREE.BoxGeometry(0.02,0.18,0.18),M(0x7fb3d5,{roughness:0.95}));pad.position.x=0.05;hand.add(pad);TA.pad=pad;
+  const nz=new THREE.Mesh(new THREE.CylinderGeometry(0.022,0.022,0.09,14),cu);nz.rotation.z=-Math.PI/2;nz.position.x=0.15;spray.add(nz);
+  const nt=new THREE.Mesh(new THREE.ConeGeometry(0.02,0.04,12),dark);nt.rotation.z=-Math.PI/2;nt.position.x=0.21;spray.add(nt);TA.nozTip=nt;
+  const spg=spongeG.clone(true);spg.position.set(0.14,0,0);spg.visible=true;hand.add(spg);TA.sponge=spg;TA.sp=spg.children[0];
+  const pad=new THREE.Mesh(new THREE.BoxGeometry(0.02,0.18,0.18),M(0x7fb3d5,{roughness:0.95}));pad.position.x=0.115;hand.add(pad);TA.pad=pad;
   shadowAll(root);
 }
 return TA}

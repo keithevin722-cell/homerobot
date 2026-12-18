@@ -252,8 +252,12 @@ function lamp(g,p){const L=mesh(new THREE.CircleGeometry(0.42,20),lensM,[p[0],p[
  const beam=new THREE.Mesh(new THREE.ConeGeometry(5.5,30,28,1,true),beamM);beam.rotation.x=-Math.PI/2;beam.position.z=15;bg.add(beam);
  const sp=new THREE.SpotLight(0xfff1cf,0,140,0.38,0.45,0.6);sp.position.set(p[0],p[1],p[2]);const tg=new THREE.Object3D();tg.position.set(p[0]-12,p[1],p[2]+27);g.add(sp,tg);sp.target=tg;
  g.userData.lamp={sp,beam}}
-B.arm=()=>{const g=new THREE.Group();plug(g);mesh(new THREE.SphereGeometry(0.9,16,12),gold,[1.0,0,0],g);tube([1.0,0,0],[1.0,0,7.4],0.55,white,g);
- mesh(new THREE.CylinderGeometry(0.62,0.62,0.9,18),white,[1.0,0,7.9],g).rotation.x=Math.PI/2;lamp(g,[1.0,0,8.36]);
+B.arm=()=>{const g=new THREE.Group();plug(g);
+ const gb=mesh(new THREE.CylinderGeometry(1.25,1.25,2.4,24),white,[1.4,0,0],g);   // shoulder worm gearbox
+ [-1,1].forEach(sg=>{mesh(new THREE.CylinderGeometry(0.9,0.9,0.12,22),gold,[1.4,sg*1.25,0],g)});
+ tube([1.4,0,0.6],[1.4,0,7.2],0.85,white,g);mesh(new THREE.BoxGeometry(0.25,1.4,5.2),M(0xdcdcd8),[2.3,0,3.9],g);   // thick arm with a top spine
+ const hb=mesh(new THREE.BoxGeometry(1.6,1.9,1.3),white,[1.4,0,7.9],g);mesh(new THREE.BoxGeometry(1.62,1.92,0.15),gold,[1.4,0,7.4],g);   // palm with gold band
+ lamp(g,[1.4,0,8.57]);
  return g};   // folded tower arm lying in its groove, headlight in its tip
 B.armwash=()=>{const g=new THREE.Group();plug(g);mesh(new THREE.SphereGeometry(0.9,16,12),gold,[1.0,0,0],g);
  const sw=new THREE.Group();g.add(sw);tube([1.0,0,0],[7.5,0.5,0],0.55,white,sw);tube([7.5,0.5,0],[6.5,8.5,0],0.5,white,sw);mesh(new THREE.SphereGeometry(0.7,14,10),gold,[6.5,8.5,0],sw);
