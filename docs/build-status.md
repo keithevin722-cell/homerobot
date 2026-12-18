@@ -1,0 +1,75 @@
+# COMET build status
+
+Where every part stands, as of Dec 17, 2026. Update this page as parts print, fit and get signed off.
+
+**What the levels mean**
+- **Final:** the design is locked; the part is printed, tested and goes on the real robot.
+- **Test part:** a real, printable design used to prove a fit or mechanism. It may change after testing.
+- **Concept:** an idea, a sketch or a 3D-view shape only. No printable CAD yet.
+
+**Final parts so far: none.** Every printed part is still a test part. The first parts that can become final are the wheel and tire, once the test leg drives.
+
+## 1. Printed and ready to assemble
+
+- [x] `C-LG104` Wheel-hand wheel (PETG), printed Dec 11
+- [x] `C-LG105` Wheel-hand tire (TPU), printed Dec 11, fits the wheel
+- [x] `C-LG101` Test leg hip bracket (PETG), printed Dec 13 (before part number stamps)
+- [x] `C-LG102` Test leg femur with snap-in knee servo cradle (PETG), printed Dec 13
+- [x] `C-DK401` Dock port test, COMET side (PETG), printed Dec 13
+- [x] `C-DK402` Dock port test, dock side (PETG), printed Dec 13
+
+Assembly is waiting on: `C-LG103` tibia (not printed yet), plus the servos, wheel motor and servo driver (bought parts, see section 4).
+
+## 2. Printing now
+
+- [ ] Arm gear test v2 (`SK_ARM_WORM_TEST`): `C-AR201` base, `C-AR202` / `C-AR203` worm halves, `C-AR204` wheel, `C-AR205` spacer, `C-AR206` pin. After printing: glue the worm halves on 3 filament pins, then assemble ([arm-test.md](arm-test.md))
+
+## 3. Designed, G-code ready, not printed (or not confirmed)
+
+- [ ] `C-LG103` Test leg tibia (`SK_TIBIA`, 1.7 h)
+- [ ] `C-LG106` Wheel pad cap, TPU (`SK_PAD_CAP_TPU`)
+- [ ] Limb port test rev A (`SK_LIMB_PORT_TEST`, 6.3 h): `S-LP101` socket, `S-LP102` plug, `S-LP103` cap, `S-LP104` lock pin. **Next print after the arm test**
+- [ ] Valve test, TPU seals (`SK_VALVE_TEST_TPU`): was printing Dec 13, result not logged yet
+- [ ] Valve test, PETG parts (`SK_VALVE_TEST_PETG`, 8.0 h): `C-VT301`–`C-VT312`
+- [ ] `C-DK403` Dock nozzle face ring, TPU (`SK_DOCK_PORT_TPU`)
+
+## 4. Bought parts
+
+- [ ] 61 parts on the [parts list](../app/parts.html) (`C-B0001`–`C-B0061`). None logged as bought yet. "Buy now" set for the test leg: $188.31. Tell Claude what has arrived and it gets checked off here.
+
+## 5. Tests to pass before a part can go final
+
+- [ ] Test leg: hip, knee and wheel move on the servo bus; the wheel drives
+- [ ] Arm gear test: the worm drives the wheel smoothly and holds the lever up with the power off
+- [ ] Limb port rev A: twists in and locks, holds weight, pogo pins touch only when locked
+- [ ] Valve test: the pinch valve seals and the selector switches air between ducts
+- [ ] Segment joint test: air and water seals hold
+- [ ] Dock port test: COMET side and dock side line up and seal
+
+## 6. Concept only (no printable CAD yet)
+
+**Body**
+- [ ] Squircle outer shell, 4 telescoping rings and winch
+- [ ] Face screen and eye module, light lines, gold pinstripe and nameplate
+- [ ] Inner shells (Home, Floors only, Garden, Deck) and their mounting rails
+
+**Limbs**
+- [ ] Full leg: telescoping forearm (+6–8 in), wrist, wheel-hand fingers (grab mode)
+- [ ] Air and water channels inside the legs, selector valve in the body
+- [ ] Limb port rev B: powered lock collar and spring latch
+- [ ] Tower arms (2), full size: the arm gear test only proves the gearbox
+
+**Setup modules**
+- [ ] Wheel pod, caster, track pod
+- [ ] Weed-picking hand, string trimmer, scrub brush, spray nozzle
+- [ ] Long-reach wand (30–72 in, 3 stages) and its stand
+
+**Dock**
+- [ ] Full dock: charging, bin emptying, water bay (tank and plumbed modules)
+- [ ] Parts rack for self-swapping modules, inner-shell swap arm
+
+**Electronics and software**
+- [ ] Wiring, battery pack, power board
+- [ ] Firmware for the test leg (the `firmware/` folder is empty)
+- [ ] Brain software: mapping, navigation, stairs, voice (the `ros2/` folder is empty)
+- [x] Web control app and 3D model pages (working mockups, not connected to a robot yet)

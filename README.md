@@ -32,6 +32,7 @@ Everything is stored in this repo and hosted with GitHub Pages: **https://keithe
 | Setups (one COMET, swappable parts) | https://keithevin722-cell.github.io/homerobot/setups/ | `setups/index.html` |
 | Limb port (shared parts) | https://keithevin722-cell.github.io/homerobot/docs/limb-port | `docs/limb-port.md` |
 | Part numbers | https://keithevin722-cell.github.io/homerobot/docs/part-numbers | `docs/part-numbers.md` |
+| Build status (what's done, what's concept) | https://keithevin722-cell.github.io/homerobot/docs/build-status | `docs/build-status.md` |
 | Setups doc | https://keithevin722-cell.github.io/homerobot/docs/setups | `docs/setups.md` |
 | Valve + duct test | https://keithevin722-cell.github.io/homerobot/docs/valve-test | `docs/valve-test.md` |
 | Build log (photos) | https://keithevin722-cell.github.io/homerobot/docs/build-log | `docs/build-log.md` |
