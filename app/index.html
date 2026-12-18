@@ -60,6 +60,9 @@ main .wrap{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:
 input[type=range]{width:100%;accent-color:var(--cu);height:32px}
 .pill{font-size:12px;padding:2px 10px;border-radius:10px;background:var(--line);white-space:nowrap}
 .sample{font-size:13px;color:var(--mute);text-align:center;padding:0 0 28px}
+.ports{width:100%;max-width:340px;height:auto;display:block;margin:4px auto 0}
+.setgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px}
+.setgrid button{min-height:52px;border-radius:12px;font-size:14px;line-height:1.2;padding:6px 10px}
 @media(max-width:820px){.hero .wrap,main .wrap{grid-template-columns:minmax(0,1fr)}.eyebox{max-height:200px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
@@ -75,11 +78,13 @@ input[type=range]{width:100%;accent-color:var(--cu);height:32px}
       <div class="stat"><b id="sState">Docked</b><span>Status</span></div>
       <div class="stat"><b id="sWhere">Hallway</b><span>Location</span></div>
       <div class="stat"><b id="sArea">0 ft²</b><span>Cleaned today</span></div>
+      <div class="stat"><b id="sSetup">Home</b><span>Setup</span></div>
     </div>
     <div class="btns">
       <button class="go" id="bStart">Clean whole home</button>
       <button id="bPause">Pause</button>
       <button id="bDock">Send to dock</button>
+      <button id="bLights">Headlights: Auto</button>
     </div>
   </div>
   <div class="eyebox" aria-label="Comet's face: eye color shows status, eye shape shows mood">
@@ -99,6 +104,13 @@ input[type=range]{width:100%;accent-color:var(--cu);height:32px}
 <main><div class="wrap">
   <div style="display:grid;gap:20px;align-content:start">
     <section class="card">
+      <div class="row" style="justify-content:space-between;margin-bottom:8px"><h2 style="margin:0">Setup</h2><span class="pill" id="setPill">Home · locked</span></div>
+      <div class="setgrid" id="setups"></div>
+      <svg class="ports" id="ports" viewBox="0 10 340 280" role="img" aria-label="COMET's ports, seen from above"></svg>
+      <p class="note" id="setNote"></p>
+      <p class="note">One COMET, swappable parts. Pick a setup and he drives to the parts rack on his dock, twists out the old parts and locks in the new ones. <a href="../setups/" style="color:var(--cu2)">See them in 3D</a>.</p>
+    </section>
+    <section class="card">
       <div class="row" style="justify-content:space-between;margin-bottom:8px"><h2 style="margin:0">Home map</h2><span class="pill" id="selPill">Tap a room to clean it</span></div>
       <div class="seg" id="floors"></div>
       <svg class="map" id="map" viewBox="0 0 600 360" role="img" aria-label="Floor plan"></svg>
@@ -106,7 +118,7 @@ input[type=range]{width:100%;accent-color:var(--cu);height:32px}
         <button id="bRoom" disabled>Clean selected room</button>
         <button id="bNoGo">Mark as no-go</button>
       </div>
-      <p class="note">Gold path = today's route. Hatched = no-go zone. The stairs link the two floors.</p>
+      <p class="note">Gold path = today's route. Hatched = no-go zone. The stairs link the two floors. The Yard map is for the outdoor setups.</p>
     </section>
 
     <section class="card">
@@ -138,7 +150,7 @@ input[type=range]{width:100%;accent-color:var(--cu);height:32px}
     </section>
   </div>
 </div></main>
-<p class="sample">Sample data and a simulated robot — Comet isn't built yet. This is the app it'll talk to.</p>
+<p class="sample">Sample data and a simulated robot. Comet isn't built yet; this is the app he'll talk to.</p>
 
 <script>
 {
@@ -158,13 +170,32 @@ const floors={
     {n:"Stairs",x:470,y:20,w:110,h:210,s:"Carpet",st:1},
     {n:"Office",x:20,y:220,w:260,h:120,s:"Hardwood"},
     {n:"Guest room",x:290,y:240,w:290,h:100,s:"Carpet"}]};
-const surfC={Carpet:"#d9c6b0",Tile:"#c9d8de",Hardwood:"#d8b48a"};
+floors["Yard"]=[
+    {n:"Front walk",x:20,y:20,w:170,h:90,s:"Concrete"},
+    {n:"Front steps",x:20,y:120,w:170,h:60,s:"Concrete",st:1},
+    {n:"Driveway",x:200,y:20,w:150,h:160,s:"Concrete"},
+    {n:"Deck",x:360,y:20,w:220,h:160,s:"Wood deck"},
+    {n:"Back lawn",x:20,y:190,w:400,h:150,s:"Grass"},
+    {n:"Garden bed",x:430,y:190,w:150,h:150,s:"Soil"}];
+const surfC={Carpet:"#d9c6b0",Tile:"#c9d8de",Hardwood:"#d8b48a",Concrete:"#c7c7c2","Wood deck":"#b08a62",Grass:"#9cc27a",Soil:"#a7845f"};
+// setups: same COMET, different parts. ports: front-left, left, rear-left, rear-right, right, front-right; top: left, right
+const PN=["Front-left","Left side","Rear-left","Rear-right","Right side","Front-right","Top-left","Top-right"];
+const SETUPS={
+ home:{n:"Home",ports:["Leg","Leg","Leg","Leg","Leg","Leg"],top:["Tower arm","Tower arm"],job:"Clean whole home",out:0,note:"Floors, stairs, tables and dishes. Inner shell: vacuum, water tanks, dish caddy."},
+ bed:{n:"Bed day",ports:["Leg + long wand","Leg","Leg","Leg","Leg","Leg"],top:["Tower arm","Tower arm"],job:"Vacuum under the beds",out:0,rooms:[["Upstairs","Bedroom"],["Upstairs","Guest room"]],note:"Picks up the long-reach wand (30–72 in) from its stand on the dock."},
+ floors:{n:"Floors only",ports:["Caster","Wheel pod","Caster","Caster","Wheel pod","Caster"],top:["Cap","Cap"],job:"Clean open floors",out:0,note:"Low and quick; slides under couches. No stairs in this setup."},
+ garden:{n:"Garden day",ports:["Weed hand","Track","Cap","Trimmer","Track","Cap"],top:["Spreader","Tower arm"],belly:"Mower deck",job:"Mow and weed",out:1,hop:"Seed",rooms:[["Yard","Back lawn"],["Yard","Garden bed"]],note:"Mower deck with a belly shroud underneath. Blade stops if he's lifted, tilted, or sees a person or pet."},
+ deck:{n:"Deck and driveway",ports:["Scrub brush","Track","Cap","Cap","Track","Spray nozzle"],top:["Leaf blower","Cap"],job:"Wash the deck",out:1,rooms:[["Yard","Deck"],["Yard","Driveway"]],note:"Blows the leaves off, sprays, then scrubs."},
+ snow:{n:"Snow day",ports:["Snowblower","Track","Cap","Scrub brush","Track","Snowblower"],top:["Spreader","Tower arm"],job:"Clear the snow",out:1,hop:"Ice melt",rooms:[["Yard","Front steps"],["Yard","Front walk"],["Yard","Deck"]],note:"Mini snowblower across both front ports. A few inches of fresh snow; not heavy wet snow."},
+ sweep:{n:"Light snow",ports:["Snow sweeper","Track","Cap","Scrub brush","Track","Snow sweeper"],top:["Spreader","Tower arm"],job:"Sweep the snow",out:1,hop:"Ice melt",rooms:[["Yard","Front steps"],["Yard","Front walk"],["Yard","Deck"]],note:"Two arms hold a spinning brush. Up to about 2 in of light snow."},
+ wash:{n:"Wash bay",ports:["Weed hand","Track","Cap","Trimmer","Track","Cap"],top:["Cap","Tower arm + spray wand"],belly:"Mower deck",job:"Wash myself",out:1,rooms:[],note:"After yard work: rinses his shell, tools and shroud on the wash tray, then dries with his fan."}};
+const SETORDER=["home","bed","floors","garden","deck","snow","sweep","wash"];
 const tools=[["Floor head","#8a8f96"],["Turbo (pet hair)","#c8794a"],["Crevice","#5dcaa5"],["Dust brush","#b4b2a9"],["Edge spinner","#ffb347"],["Scrub brush","#4fb3d9"],["Microfiber pad","#9fd3e6"],["Carpet spot","#7f77dd"],["Riser sponge","#e8c36a"],["Spot steamer","#e8e8e4"]];
 const modes=["Vacuum","Vacuum + wash","Scrub","Spot clean"];
-let st={floor:"Ground floor",sel:null,nogo:new Set(["Ground floor|Mudroom"]),mode:0,tool:0,run:false,paused:false,bat:100,area:0,bin:22,clean:80,dirty:10,
-  sched:[["Mon–Fri 09:30","Whole home, vacuum"],["Sat 11:00","Kitchen + bathroom, scrub"],["Daily 19:00","Stairs, vacuum"]],log:[]};
-try{const s=JSON.parse(localStorage.getItem("comet")||"null");if(s){st.mode=s.mode??0;st.sched=s.sched||st.sched;}}catch(e){}
-const save=()=>{try{localStorage.setItem("comet",JSON.stringify({mode:st.mode,sched:st.sched}))}catch(e){}};
+let st={setup:"home",lights:0,hop:70,floor:"Ground floor",sel:null,nogo:new Set(["Ground floor|Mudroom"]),mode:0,tool:0,run:false,paused:false,bat:100,area:0,bin:22,clean:80,dirty:10,
+  sched:[["Mon–Fri 09:30","Whole home, vacuum"],["Sat 11:00","Kitchen + bathroom, scrub"],["Daily 19:00","Stairs, vacuum"],["Sat 09:00","Garden day: mow and weed (Apr–Oct)"],["Snow 1+ in 06:00","Snow day: clear the steps and walk"]],log:[]};
+try{const s=JSON.parse(localStorage.getItem("comet")||"null");if(s){st.mode=s.mode??0;st.sched=s.sched||st.sched;if(SETUPS[s.setup])st.setup=s.setup;st.lights=s.lights??0}}catch(e){}
+const save=()=>{try{localStorage.setItem("comet",JSON.stringify({mode:st.mode,sched:st.sched,setup:st.setup,lights:st.lights}))}catch(e){}};
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const now=()=>{const d=new Date();return d.getHours().toString().padStart(2,"0")+":"+d.getMinutes().toString().padStart(2,"0")};
 function log(t){st.log.unshift([now(),t]);st.log=st.log.slice(0,30);$("log").innerHTML=st.log.map(l=>`<li><time>${l[0]}</time><span>${esc(l[1])}</span></li>`).join("")}
@@ -204,7 +235,7 @@ function drawMap(){
       ${steps}${ng?`<rect x="${r.x}" y="${r.y}" width="${r.w}" height="${r.h}" rx="10" fill="url(#hat)"/>`:""}
       <text x="${r.x+12}" y="${r.y+24}" font-family="Sora,sans-serif" font-size="15" font-weight="700" fill="#2a2520">${esc(r.n)}</text>
       <text x="${r.x+12}" y="${r.y+42}" font-family="Inter,sans-serif" font-size="13" fill="#4a443c">${r.s}${ng?" · no-go":""}</text></g>`}).join("");
-  const p=st.floor==="Ground floor"?"M60 150 H240 V90 H60 V60 H240 M300 100 H440 M300 195 H440 M500 210 V40":"M60 150 H250 V90 H60 V60 H250 M310 80 H440 M310 190 H440 M500 210 V40";
+  const p=st.floor==="Yard"?"M40 60 H170 M40 150 H170 M270 40 V160 M380 60 H560 M380 140 H560 M40 220 H400 M40 260 H400 M40 300 H400 M460 230 V320":st.floor==="Ground floor"?"M60 150 H240 V90 H60 V60 H240 M300 100 H440 M300 195 H440 M500 210 V40":"M60 150 H250 V90 H60 V60 H250 M310 80 H440 M310 190 H440 M500 210 V40";
   h+=`<path d="${p}" fill="none" stroke="#c8964f" stroke-width="3" stroke-dasharray="6 6" stroke-linecap="round" pointer-events="none"/>`;
   const here=rooms.find(r=>r.n===$("sWhere").textContent)||rooms[2];
   h+=`<g pointer-events="none"><circle cx="${here.x+here.w-28}" cy="${here.y+here.h-24}" r="13" fill="#f7f7f5" stroke="#c8964f" stroke-width="3"/><rect x="${here.x+here.w-36}" y="${here.y+here.h-28}" width="16" height="7" rx="3.5" fill="#ffb347"/></g>`;
@@ -217,7 +248,8 @@ function drawModes(){$("modes").innerHTML=modes.map((m,i)=>`<button class="${i==
   $("modes").querySelectorAll("button").forEach(b=>b.onclick=()=>{st.mode=+b.dataset.i;save();drawModes();log("Mode set to "+modes[st.mode]);say(st.mode===0?"Vacuum mode. Crumbs, beware.":"Wet mode on. Filling the scrubber.","happy")})}
 function drawTools(){$("tools").innerHTML=tools.map((t,i)=>`<button class="tool ${i===st.tool?"on":""}" data-i="${i}"><i style="background:${t[1]}"></i>${t[0]}</button>`).join("");
   $("tools").querySelectorAll(".tool").forEach(b=>b.onclick=()=>{st.tool=+b.dataset.i;drawTools();log("Swapped to "+tools[st.tool][0]);say("Click, twist, locked. "+tools[st.tool][0]+" on.","focus")})}
-function drawMeters(){const m=[["Battery",st.bat,st.bat<25?"#e24b4a":"var(--ok)"],["Dust bin",st.bin,st.bin>80?"#e24b4a":"var(--cu)"],["Clean water",st.clean,"var(--water)"],["Dirty water",st.dirty,st.dirty>80?"#e24b4a":"#7b6a58"]];
+function drawMeters(){const S=SETUPS[st.setup];const m=[["Battery",st.bat,st.bat<25?"#e24b4a":"var(--ok)"],[S.n==="Garden day"?"Debris bin":"Dust bin",st.bin,st.bin>80?"#e24b4a":"var(--cu)"],["Clean water",st.clean,"var(--water)"],["Dirty water",st.dirty,st.dirty>80?"#e24b4a":"#7b6a58"]];
+  if(S.hop)m.push(["Spreader hopper ("+S.hop.toLowerCase()+")",st.hop,st.hop<15?"#e24b4a":"#e07a2a"]);
   $("meters").innerHTML=m.map(x=>`<div class="meter"><div class="lab"><span>${x[0]}</span><span>${Math.round(x[1])}%</span></div><div class="bar"><i style="width:${x[1]}%;background:${x[2]}"></i></div></div>`).join("");
   $("sBat").textContent=Math.round(st.bat)+"%";$("sArea").textContent=Math.round(st.area*10.764)+" ft²";status()}
 function drawSched(){$("sched").innerHTML=st.sched.map((s,i)=>`<li><time>${esc(s[0].split(" ").pop())}</time><span>${esc(s[0].split(" ").slice(0,-1).join(" "))} · ${esc(s[1])} <button style="min-height:32px;padding:0 10px;font-size:13px;margin-left:6px" data-i="${i}" aria-label="Remove">Remove</button></span></li>`).join("")||"<li><time>—</time><span>No schedules yet</span></li>";
@@ -232,15 +264,21 @@ function tick(){
   st.bat=Math.max(5,st.bat-1.2);st.area+=2.5;st.bin=Math.min(100,st.bin+1.5);
   if(st.mode>0){st.clean=Math.max(0,st.clean-2);st.dirty=Math.min(100,st.dirty+2)}
   const r=Math.random();
-  if(room==="Stairs")say("Top step first, working down. Sponge on the risers. I love stairs.","focus");
+  const S=SETUPS[st.setup];if(S.hop)st.hop=Math.max(0,st.hop-4);
+  if(st.setup==="garden")say(room==="Garden bed"?"Pulling weeds, roots and all. Into the bin.":"Mowing stripes on the "+room.toLowerCase()+". Trimmer on the edges.","focus");
+  else if(st.setup==="snow")say("Snowblower on. Throwing it off the side of the "+room.toLowerCase()+", away from the door.","focus");
+  else if(st.setup==="sweep")say("Sweeping the "+room.toLowerCase()+". Then a little ice melt.","happy");
+  else if(st.setup==="deck")say("Leaves off, spray, scrub. The "+room.toLowerCase()+" is looking new.","happy");
+  else if(st.setup==="bed")say("Wand out, zigzagging to the middle of the bed. Dust bunnies, gone.","squint");
+  else if(room==="Stairs")say("Top step first, working down. Sponge on the risers. I love stairs.","focus");
   else if(r<.25)say("Found a dust bunny in the "+room.toLowerCase()+". Gotcha.","squint");
   else if(r<.35)say("Dog spotted. Waiting politely.","surprised");
-  else say("Cleaning the "+room.toLowerCase()+" in tidy lanes.","happy");
-  log((room==="Stairs"?"Climbed ":"Cleaned ")+room+" ("+fl+")");
+  else say("Cleaning the "+room.toLowerCase()+" in neat lanes.","happy");
+  log((st.setup==="garden"?"Mowed and weeded ":st.setup==="snow"||st.setup==="sweep"?"Cleared snow: ":room==="Stairs"?"Climbed ":"Cleaned ")+room+" ("+fl+")");
   queue.shift();drawMap();drawMeters();
-  if(!queue.length){finish("All done. Doing my victory shuffle on the top step.")}
+  if(!queue.length){finish(SETUPS[st.setup].out?"All done out here. Heading to the wash bay before I come inside.":"All done. Doing my victory shuffle on the top step.")}
 }
-function finish(t){clearInterval(timer);timer=null;st.run=false;$("sState").textContent="Done";say(t,"happy");$("bStart").textContent="Clean whole home"}
+function finish(t){clearInterval(timer);timer=null;st.run=false;$("sState").textContent="Done";say(t,"happy");$("bStart").textContent=SETUPS[st.setup].job}
 function start(list,label){
   queue=list.filter(([f,r])=>!st.nogo.has(f+"|"+r));
   if(!queue.length){say("That room is a no-go zone. I'll stay out.","sleepy");return}
@@ -248,16 +286,54 @@ function start(list,label){
   say("On it! Picking tools for each surface.","happy");$("sState").textContent="Starting";
   clearInterval(timer);timer=setInterval(tick,1600);
 }
-$("bStart").onclick=()=>start([...route["Ground floor"].map(r=>["Ground floor",r]),...route["Upstairs"].map(r=>["Upstairs",r])],"whole home");
+$("bStart").onclick=()=>{const S=SETUPS[st.setup];if(swapping)return;
+  if(st.setup==="wash"){washSelf();return}
+  if(S.rooms){start(S.rooms,S.job.toLowerCase());return}
+  start([...route["Ground floor"].map(r=>["Ground floor",r]),...route["Upstairs"].map(r=>["Upstairs",r])],"whole home")};
 $("bRoom").onclick=()=>st.sel&&start([[st.floor,st.sel]],st.sel);
 $("bPause").onclick=()=>{if(!st.run)return;st.paused=!st.paused;$("bPause").textContent=st.paused?"Resume":"Pause";$("sState").textContent=st.paused?"Paused":"Cleaning";say(st.paused?"Paused. Just say the word.":"Back to work.",st.paused?"sleepy":"focus");log(st.paused?"Paused":"Resumed")};
 $("bDock").onclick=()=>{clearInterval(timer);timer=null;queue=[];st.run=false;st.floor="Ground floor";$("sWhere").textContent="Hallway";$("sState").textContent="Docked";st.bat=100;st.bin=0;st.clean=100;st.dirty=0;drawFloors();drawMap();drawMeters();say("Home. Bin emptied, tanks swapped, charging.","sleepy");log("Returned to dock")};
 $("bNoGo").onclick=()=>{if(!st.sel){$("selPill").textContent="Select a room first";return}const k=st.floor+"|"+st.sel;st.nogo.has(k)?st.nogo.delete(k):st.nogo.add(k);log((st.nogo.has(k)?"No-go set: ":"No-go removed: ")+st.sel);drawMap()};
+$("bAddS").insertAdjacentHTML("afterend",'<button id="bAddSnow">Add snow-day auto start</button>');
+$("bAddSnow").onclick=()=>{st.sched.push(["Snow 1+ in 06:00","Snow day: clear the steps and walk"]);save();drawSched();log("Snow-day auto start added: swaps to Snow day when 1+ in falls")};
 $("bAddS").onclick=()=>{st.sched.push(["Mon–Fri 10:00","Whole home, "+modes[st.mode].toLowerCase()]);save();drawSched();log("Schedule added")};
 const sv=["Eco","Auto","Strong","Max"],fv=["Low","Medium","High"];
 $("suct").oninput=e=>$("suctV").textContent=sv[e.target.value];
 $("flow").oninput=e=>$("flowV").textContent=fv[e.target.value];
-drawFloors();drawMap();drawModes();drawTools();drawMeters();drawSched();
+let swapping=false;
+function portSvg(){const S=SETUPS[st.setup],cx=170,cy=150;let h=`<rect x="${cx-62}" y="${cy-62}" width="124" height="124" rx="40" fill="#f7f7f5" stroke="#c8964f" stroke-width="3"/>
+  <rect x="${cx-40}" y="${cy+40}" width="80" height="16" rx="8" fill="#17181b"/><text x="${cx}" y="${cy+34}" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" fill="#6b6c6f">face</text>`;
+  if(S.belly)h+=`<rect x="${cx-70}" y="${cy-70}" width="140" height="140" rx="46" fill="none" stroke="#3a3c40" stroke-width="3" stroke-dasharray="5 4"/>`;
+  [30,90,150,210,270,330].forEach((d,i)=>{const a=d*Math.PI/180,px=cx+Math.sin(a)*70,py=cy+Math.cos(a)*70,lx=cx+Math.sin(a)*112,ly=cy+Math.cos(a)*108+4;const m=S.ports[i],cap=m==="Cap";
+    h+=`<rect x="${px-9}" y="${py-9}" width="18" height="18" rx="3" fill="${cap?"#f7f7f5":"#c8964f"}" stroke="#c8964f" stroke-width="2"/>
+    <text x="${lx}" y="${ly}" text-anchor="middle" font-family="Inter,sans-serif" font-size="12" font-weight="600" fill="currentColor">${esc(m)}</text>`});
+  [-1,1].forEach((sg,i)=>{const px=cx+sg*22,py=cy-26,m=S.top[i];h+=`<rect x="${px-8}" y="${py-8}" width="16" height="16" rx="3" fill="${m==="Cap"?"#f7f7f5":"#c8964f"}" stroke="#c8964f" stroke-width="2"/>
+    `});
+  h+=`<text x="${cx}" y="276" text-anchor="middle" font-family="Inter,sans-serif" font-size="12" fill="currentColor">Top ports: left ${esc(S.top[0])} · right ${esc(S.top[1])}</text>`;
+  if(S.belly)h+=`<text x="${cx}" y="${cy+6}" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" fill="#3a3c40">${esc(S.belly)} below</text>`;
+  $("ports").innerHTML=h}
+function drawSetups(){const S=SETUPS[st.setup];$("setups").innerHTML=SETORDER.map(k=>`<button class="${k===st.setup?"on":""}" data-k="${k}">${SETUPS[k].n}</button>`).join("");
+  $("setups").querySelectorAll("button").forEach(b=>b.onclick=()=>swapTo(b.dataset.k));
+  $("sSetup").textContent=S.n;$("setNote").textContent=S.note;if(!st.run)$("bStart").textContent=S.job;portSvg();drawMeters()}
+function swapTo(k){if(k===st.setup||swapping)return;if(st.run){say("Let me finish this job first, then I'll change.","focus");return}
+  const A=SETUPS[st.setup],B=SETUPS[k],ch=[];
+  A.ports.concat(A.top).forEach((m,i)=>{const n=B.ports.concat(B.top)[i];if(m!==n)ch.push([PN[i],m,n])});
+  swapping=true;$("setPill").textContent="Swapping at the parts rack…";$("sState").textContent="Swapping";say("To the parts rack! "+ch.length+" parts to change.","focus");
+  log("Setup change: "+A.n+" → "+B.n);let i=0;
+  const step=()=>{if(i<ch.length){const[p,a,b]=ch[i];log(p+": "+a+" out, "+b+" in, locked and checked");say("Click, twist… "+b+" on the "+p.toLowerCase()+" port.","focus");i++;setTimeout(step,650)}
+    else{if((A.belly||"")!==(B.belly||""))log(B.belly?"Inner shell: "+B.belly+" in":"Inner shell: back to the house shell");
+      st.setup=k;save();swapping=false;$("setPill").textContent=B.n+" · locked";$("sState").textContent="Ready";
+      say(B.out?B.n+" setup, ready to head outside.":B.n+" setup, ready.","happy");
+      if(B.out&&st.floor!=="Yard"){st.floor="Yard";drawFloors();drawMap()}else if(!B.out&&st.floor==="Yard"){st.floor="Ground floor";drawFloors();drawMap()}
+      drawSetups();lightsLabel()}};
+  setTimeout(step,500)}
+function washSelf(){st.run=true;$("sState").textContent="Washing";log("Wash bay: rinsing shell, tools and shroud");say("Rinse, scrub, blow-dry. Spa day.","happy");
+  setTimeout(()=>{st.clean=Math.max(0,st.clean-25);log("Washed and dried");finish("Squeaky clean. Ready to come inside.");drawMeters()},2500)}
+const LM=["Auto","On","Off"];
+function lightsLabel(){const S=SETUPS[st.setup],arms=S.top.filter(t=>t.startsWith("Tower arm")).length;$("bLights").textContent="Headlights: "+LM[st.lights]+(arms?"":" (no arms on top)");$("bLights").classList.toggle("on",st.lights===1)}
+$("bLights").onclick=()=>{st.lights=(st.lights+1)%3;save();lightsLabel();const S=SETUPS[st.setup],arms=S.top.filter(t=>t.startsWith("Tower arm")).length;
+  log("Headlights: "+LM[st.lights]);say(st.lights===1?(arms?"Lights on. I can see under everything now.":"No tower arms on top, so I'll use my light line."):st.lights===0?"Auto lights: on when it's dark or before sunrise.":"Lights off.","happy")};
+drawFloors();drawMap();drawModes();drawTools();drawMeters();drawSched();drawSetups();lightsLabel();$("setPill").textContent=SETUPS[st.setup].n+" · locked";
 log("Docked and charged");mood("idle");
 }
 </script>
