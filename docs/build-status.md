@@ -35,7 +35,7 @@ Assembly is waiting on: `C-LG103` tibia (not printed yet), plus the servos, whee
 
 ## 4. Bought parts
 
-- [ ] 61 parts on the [parts list](../app/parts.html) (`C-B0001`–`C-B0061`). None logged as bought yet. "Buy now" set for the test leg: $188.31. Tell Claude what has arrived and it gets checked off here.
+- [ ] 61 core parts on the [parts list](../app/parts.html) (`C-B0001`–`C-B0061`), plus 33 attachment parts (`C-B0062`–`C-B0094`, about $1,248 for every setup). None logged as bought yet. "Buy now" set for the test leg: $188.31. Tell Claude what has arrived and it gets checked off here.
 
 ## 5. Tests to pass before a part can go final
 

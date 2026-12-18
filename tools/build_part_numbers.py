@@ -41,5 +41,10 @@ out += ["## Bought parts", "", "Same numbers as the Part # column in the [parts 
 for r in range(5, ws.max_row + 1):
     if ws.cell(r, 9).value:
         out.append(f"| `{ws.cell(r, 9).value}` | {ws.cell(r, 1).value} |")
+wa = load_workbook("docs/COMET_parts_list.xlsx")["Attachments"]
+out += ["", "## Bought parts for attachments", "", "Same numbers as the Attachments tab of the parts list.", "", "| Part # | Setup / group | Part |", "|---|---|---|"]
+for r in range(4, wa.max_row + 1):
+    if wa.cell(r, 8).value:
+        out.append(f"| `{wa.cell(r, 8).value}` | {wa.cell(r, 1).value} | {wa.cell(r, 2).value} |")
 open("docs/part-numbers.md", "w").write("\n".join(out) + "\n")
 print("docs/part-numbers.md written")

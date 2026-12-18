@@ -135,3 +135,43 @@ Same numbers as the Part # column in the [parts list](../app/parts.html).
 | `C-B0059` | Tower arms: GT2 20T/60T pulley + belt kit (3:1) |
 | `C-B0060` | Tower arms: carbon-fiber tube set (upper arm + 3 telescoping stages) |
 | `C-B0061` | Tower arms: DSSERVO DS3218MG 20 kg·cm servo |
+
+## Bought parts for attachments
+
+Same numbers as the Attachments tab of the parts list.
+
+| Part # | Setup / group | Part |
+|---|---|---|
+| `C-B0062` | Swap system (any setup change) | Adafruit MG90D metal-gear micro servo (#1143): limb port rev B lock collar |
+| `C-B0063` | Swap system (any setup change) | Adafruit 5-pin pogo connector, straight (#5413): port power + servo bus |
+| `C-B0064` | Swap system (any setup change) | Parts rack: aluminum extrusion, brackets, screws |
+| `C-B0065` | Swap system (any setup change) | PETG filament, 1 kg (modules, cradles, inner shells) |
+| `C-B0066` | Headlights (in the tower arm tips) | SparkFun 3W LED, aluminum PCB, cool white, 5 pack (COM-13105) |
+| `C-B0067` | Headlights (in the tower arm tips) | SparkFun FemtoBuck constant-current LED driver (COM-13716) |
+| `C-B0068` | Floors only: wheel pods + casters | Pololu 50:1 37D gearmotor 12V (#4743): wheel pod drive |
+| `C-B0069` | Floors only: wheel pods + casters | Pololu DRV8874 motor driver carrier (#4035) |
+| `C-B0070` | Floors only: wheel pods + casters | Pololu ball caster, 1 in plastic ball with ball bearings (#2692) |
+| `C-B0071` | Track pods (Garden, Deck, Snow, Light snow, Wash bay) | Pololu 50:1 37D gearmotor 12V, 64 CPR encoder (#4753): track drive |
+| `C-B0072` | Track pods (Garden, Deck, Snow, Light snow, Wash bay) | Pololu DRV8874 motor driver carrier (#4035) |
+| `C-B0073` | Track pods (Garden, Deck, Snow, Light snow, Wash bay) | TPU 95A filament, 1 kg (printed track belts and lugs) |
+| `C-B0074` | Garden day: mower, trimmer, weed hand, spreader | 775 DC motor, 12-36V, ball bearing (mower blade) |
+| `C-B0075` | Garden day: mower, trimmer, weed hand, spreader | BTS7960 43A motor driver (mower blade, with brake) |
+| `C-B0076` | Garden day: mower, trimmer, weed hand, spreader | Robot mower pivot blades, 9 pack (fits Worx Landroid) |
+| `C-B0077` | Garden day: mower, trimmer, weed hand, spreader | 775 DC motor, 12-36V, ball bearing (string trimmer) |
+| `C-B0078` | Garden day: mower, trimmer, weed hand, spreader | Trimmer line, 0.065 in, small spool |
+| `C-B0079` | Garden day: mower, trimmer, weed hand, spreader | Feetech STS3215 servo (weed hand: wrist, claw, twist) |
+| `C-B0080` | Garden day: mower, trimmer, weed hand, spreader | Pololu 100:1 micro metal gearmotor HPCB 12V (#3041): spreader disc |
+| `C-B0081` | Deck and driveway: scrub brush, sprayer, leaf blower | 775 geared motor, 12V, 416 RPM (scrub brush; also the rear brush on snow days) |
+| `C-B0082` | Deck and driveway: scrub brush, sprayer, leaf blower | Pololu DRV8874 motor driver carrier (#4035) |
+| `C-B0083` | Deck and driveway: scrub brush, sprayer, leaf blower | Brass spray nozzle + 1/4 in fittings |
+| `C-B0084` | Deck and driveway: scrub brush, sprayer, leaf blower | Sunon 9733 blower, 12V (leaf blower nozzle) |
+| `C-B0085` | Snow day + Light snow: snowblower, sweeper | 775 geared motor, 12V, 416 RPM (snowblower auger) |
+| `C-B0086` | Snow day + Light snow: snowblower, sweeper | BTS7960 43A motor driver (auger, with brake) |
+| `C-B0087` | Snow day + Light snow: snowblower, sweeper | Feetech STS3215 servo (turns the snow chute) |
+| `C-B0088` | Snow day + Light snow: snowblower, sweeper | Pololu 50:1 37D gearmotor 12V (#4743): sweeper brush |
+| `C-B0089` | Snow day + Light snow: snowblower, sweeper | Pololu DRV8874 motor driver carrier (#4035) |
+| `C-B0090` | Snow day + Light snow: snowblower, sweeper | Nylon brush strip or bristle tufts for the sweeper |
+| `C-B0091` | Cold weather + washing | Adafruit electric heating pad, 10 x 5 cm (#1481) |
+| `C-B0092` | Cold weather + washing | Lumenier 4S 10000 mAh LiPo, XT60 (cold-weather battery) |
+| `C-B0093` | Cold weather + washing | Wash tray, about 34 in square, with drain |
+| `C-B0094` | Bed day: long-reach wand | Telescoping carbon-fiber pole, 30-72 in |
