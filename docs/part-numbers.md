@@ -140,13 +140,14 @@ Same numbers as the Part # column in the [parts list](../app/parts.html).
 | `C-B0097` | SparkFun load cell, 5 kg straight bar (TAL220B, SEN-14729): tower arm wrist |
 | `C-B0098` | SparkFun HX711 load cell amplifier (SEN-13879) |
 | `C-B0099` | 6061-T6 aluminum tube, 1/2 in OD × 0.049 in wall, 24 in |
-| `C-B0100` | Knee belt drive: GT2 20T/60T pulley + belt kit (3:1) |
-| `C-B0101` | Hip belt drive: Phidgets GT2 pulley, 16 teeth, 5 mm bore |
-| `C-B0102` | Hip belt drive: Phidgets GT2 pulley, 80 teeth, 8 mm bore |
-| `C-B0103` | Hip belt drive: Phidgets GT2 closed belt, 6 mm |
-| `C-B0104` | Uxcell 608ZZ ball bearings, 8 × 22 × 7 mm, 10 pack |
-| `C-B0105` | AndyMark F608ZZ flanged bearing, 8 mm bore (am-4457) |
-| `C-B0106` | 8 mm steel axles / dowel pins, assorted |
+| `C-B0100` | Phidgets GT2 pulley, 16 teeth, 5 mm bore (TRM4100) |
+| `C-B0101` | Phidgets GT2 pulley, 80 teeth, 8 mm bore |
+| `C-B0102` | Phidgets GT2 pulley, 22 teeth, 8 mm bore (TRM4102) |
+| `C-B0103` | Phidgets GT2 pulley, 44 teeth, 8 mm bore (TRM4104) |
+| `C-B0104` | Phidgets GT2 closed belt, 6 mm |
+| `C-B0105` | Uxcell 608ZZ ball bearings, 8 × 22 × 7 mm, 10 pack |
+| `C-B0106` | AndyMark F608ZZ flanged bearing, 8 mm bore (am-4457) |
+| `C-B0107` | 8 mm steel axles / dowel pins, assorted |
 
 ## Bought parts for attachments
 

@@ -42,7 +42,7 @@ Test leg assembly is waiting on: `C-LG103` tibia (not printed yet), plus the ser
 ## 5. Tests to pass before a part can go final
 
 - [ ] Test leg: hip, knee and wheel move on the servo bus; the wheel drives
-- [ ] Test leg rev B: holds 11 lb at the foot in the stair pose for 5 min (16 lb for 30 s), servo load under 60%
+- [ ] Test leg rev B: lifts 22 lb at the foot in the stair pose (5 lifts), holds 11 lb for 5 min, 30 lb for 10 s
 - [x] Arm gear test (dry fit): the worm drives the wheel smoothly and self-locks under a hard push (Dec 18). Still to do: glued worm and hanging-weight test
 - [ ] Limb port rev A: twists in and locks, holds weight, pogo pins touch only when locked
 - [ ] Valve test: the pinch valve seals and the selector switches air between ducts
@@ -58,7 +58,7 @@ Test leg assembly is waiting on: `C-LG103` tibia (not printed yet), plus the ser
 
 **Limbs**
 - [ ] Full leg: telescoping forearm (+6–8 in), wrist, wheel-hand fingers (grab mode)
-- [ ] Strong legs for stairs fully loaded (~22 lb): 5:1 hip and 3:1 knee belt drives, 608 bearings, 1/2 in aluminum tube in each femur and tibia ([strength.md](strength.md)). Test leg rev B proves it: hold 11 lb in the stair pose
+- [ ] Strong legs for stairs fully loaded (~22 lb): 10:1 hip and 5:1 knee belt drives, so one leg can lift all 22 lb, 608 bearings, 1/2 in aluminum tube in each femur and tibia ([strength.md](strength.md)). Test leg rev B proves it: lift 22 lb on one leg
 - [ ] Air and water channels inside the legs, selector valve in the body
 - [ ] Limb port rev B: powered lock collar and spring latch
 - [ ] Tower arms (2), full size, now pop out of 2 top ports: the arm gear test only proves the gearbox

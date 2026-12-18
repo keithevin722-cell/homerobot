@@ -16,15 +16,13 @@ print(f"| **Total, fully loaded** | **{tot/LB:.1f} lb** |")
 Wlb=tot/LB
 STS=30*0.8681  # 30 kg-cm in lb-in
 print("\nweight lb",round(Wlb,1),"STS3215 stall lb-in",round(STS,1))
-for feet,share in ((4,0.35),(3,0.5)):
+for feet,share in ((4,0.35),(3,0.5),(1,1.0)):
     F=Wlb*share;knee=F*3;hip=F*6
-    print(f"{feet} feet: one leg {F:.1f} lb, knee {knee:.0f} lb-in (need {2*knee:.0f}), hip {hip:.0f} lb-in (need {2*hip:.0f})")
-eff=0.95
-print("knee 3:1",round(3*STS*eff),"hip 5:1",round(5*STS*eff))
-# tubes
+    print(f"{feet} feet: one leg {F:.1f} lb, knee {knee:.0f} lb-in, hip {hip:.0f} lb-in")
+knee_t=5*STS*0.95;hip_t=10*STS*0.9   # knee 5:1 one belt; hip 10:1 two belts (5:1 then 2:1)
+print("knee 5:1",round(knee_t),"x single leg",round(knee_t/(Wlb*3),2),"| hip 10:1",round(hip_t),"x single leg",round(hip_t/(Wlb*6),2))
 def Z(D,t):d=D-2*t;return math.pi*(D**4-d**4)/(32*D)
-z=Z(0.5,0.049);F3=Wlb*0.5
-print("tube Z",round(z,5),"femur stress psi",round(F3*4/z),"SF",round(35000/(F3*4/z),1),"arm stress",round(62/z),"SF",round(35000/(62/z),1))
-# worm thrust: 2 lb at 22 in + arm own ~18 lb-in => 62 lb-in at wheel; wheel pitch radius 15 mm
+z=Z(0.5,0.049)
+print("tube: single leg stress psi",round(Wlb*4/z),"SF",round(35000/(Wlb*4/z),1),"| arm stress",round(62/z),"SF",round(35000/(62/z),1))
 print("worm thrust lb",round(62/(15/25.4)))
-print("speed: servo ~45 rpm -> knee",45/3,"rpm hip",45/5,"rpm =",45/5*6,"deg/s")
+print("speed: servo ~45 rpm -> knee",45/5,"rpm, hip",45/10,"rpm =",45/10*6,"deg/s")

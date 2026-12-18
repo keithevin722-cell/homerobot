@@ -2,7 +2,9 @@
 
 COMET has to carry his own full weight on stairs, tanks full, with only some feet down. This page works out how heavy he is, the worst load on one leg, and what each joint and tube has to handle. The numbers come from `tools/strength.py`.
 
-**Bottom line:** direct-drive servos can't hold him on stairs. The hips get a 5:1 belt drive, the knees get 3:1, the leg and arm bones get an aluminum tube inside, he keeps at least 4 feet down going downstairs, and his belly shroud can take his weight. All of this is still a design to be proven on the test leg.
+**Requirement: any one leg can lift his full weight (22 lb) by itself**, so he can catch himself, recover from a slip or push up from one leg on an odd step.
+
+**Bottom line:** direct-drive servos can't do that. The hips get a 10:1 belt drive (two stages), the knees get 5:1, the leg and arm bones get an aluminum tube inside, he keeps at least 4 feet down going downstairs, and his belly shroud can take his weight. All of this is still a design to be proven on the test leg.
 
 ## How heavy he is
 
@@ -36,26 +38,29 @@ Stepping down tips his weight toward the lower legs.
 |---|---|---|---|
 | 4 (the new rule) | 7.9 lb (35%) | 24 lb·in | 47 lb·in |
 | 3 (the old rule) | 11.2 lb (50%) | 34 lb·in | 67 lb·in |
+| **1 (one leg lifts him alone)** | **22.4 lb (100%)** | **67 lb·in** | **135 lb·in** |
 
-The knee lever is about 3 in (knee to foot, sideways) and the hip lever is about 6 in. A servo should only work at half its stall torque, so each joint needs **2× the load**:
+The knee lever is about 3 in (knee to foot, sideways) and the hip lever is about 6 in. Each joint is sized so **one leg can lift all 22 lb with margin to spare**:
 
-| Joint | Needs (4 feet) | Needs (3 feet) | One STS3215, direct | With gearing |
-|---|---|---|---|---|
-| Knee | 47 lb·in | 67 lb·in | 26 lb·in ✗ | **3:1 belt: 74 lb·in** ✓ |
-| Hip pitch | 94 lb·in | 135 lb·in | 26 lb·in ✗ | **5:1 belt: 124 lb·in** ✓ (1.8× even with only 3 feet) |
-| Hip yaw | swings the leg, carries no weight | | 26 lb·in ✓ | direct |
-| Wrist | the wheel sits under it, little lever | | 26 lb·in ✓ | direct |
+| Joint | Full weight on one leg | One STS3215, direct | With gearing | Margin, one leg | Margin, 4 feet down |
+|---|---|---|---|---|---|
+| Knee | 67 lb·in | 26 lb·in ✗ | **5:1 belt: 124 lb·in** | 1.84× | 5.3× |
+| Hip pitch | 135 lb·in | 26 lb·in ✗ | **10:1, two belts: 234 lb·in** | 1.74× | 5.0× |
+| Hip yaw | swings the leg, carries no weight | 26 lb·in ✓ | direct | | |
+| Wrist | the wheel sits under it, little lever | 26 lb·in ✓ | direct | | |
 
-(STS3215 stall: 30 kg·cm, or 26 lb·in. Belt losses taken as 5%.)
+Lifting on one leg is a short move (a few seconds). In normal walking with 4 feet down, every joint runs at a fifth of what it can do, so the servos stay cool.
 
-**Speed:** the servo turns about 45 rpm, so the knee turns 15 rpm and the hip 9 rpm (about 54° a second). That's plenty for a step every 30–60 s.
+(STS3215 stall: 30 kg·cm, or 26 lb·in. Belt losses taken as 5% per stage.)
+
+**Speed:** the servo turns about 45 rpm, so the knee turns 9 rpm and the hip 4.5 rpm (about 27° a second). A step takes a few seconds of leg motion, well inside the 30–60 s per stair.
 
 ## Belt drives (hip and knee)
 
-- **Knee, 3:1:** a GT2 20-tooth pulley on the knee servo drives a 60-tooth pulley on the knee axle. It's the same kit as the tower arm swivel.
-- **Hip pitch, 5:1:** a 16-tooth pulley on the servo drives an 80-tooth pulley (about 2 in across) on the hip axle, inside the body next to the limb port.
+- **Knee, 5:1:** a GT2 16-tooth pulley on the knee servo drives an 80-tooth pulley (about 2 in across) on the knee axle.
+- **Hip pitch, 10:1 in two stages:** 16 → 80 teeth (5:1) onto a middle shaft, then 22 → 44 teeth (2:1) onto the hip axle. Both stages sit inside the body next to the limb port.
 - Joints turn on 608 ball bearings on 8 mm steel axles, so the printed parts never carry the load on a plastic pin.
-- The servo still reads its own load, so touch and weight sensing still work, just through the 3:1 or 5:1 ratio.
+- The servo still reads its own load, so touch and weight sensing still work, just through the 5:1 or 10:1 ratio.
 
 ## Metal tubes
 
@@ -63,7 +68,7 @@ Each leg bone (femur and tibia) and the tower arm's upper arm gets a **1/2 in al
 
 | Part | Load | Stress in the tube | Safety factor (yield 35,000 psi) |
 |---|---|---|---|
-| Femur, one leg carrying 11 lb | 45 lb·in | 6,300 psi | 5.6× |
+| Femur, one leg carrying all 22 lb | 90 lb·in | 12,600 psi | 2.8× |
 | Tower arm, 2 lb at 22 in plus its own weight | 62 lb·in | 8,700 psi | 4.0× |
 
 The tubes are hollow, so the leg's air channel or water line can run inside them.
@@ -83,7 +88,8 @@ A 2 lb load at full reach puts about 62 lb·in on the worm wheel. The wheel's te
 
 ## Proving it on the test leg
 
-1. Build the test leg with the 5:1 hip and 3:1 knee belts and the tube femur and tibia.
-2. Hang **11 lb** at the foot in the stair pose (knee about 3 in, hip about 6 in out) and hold for 5 minutes. Watch the servo load and temperature.
-3. Pass: it holds, servo load stays under 60%, nothing bends or slips, and the servos stay cool enough to touch.
-4. Then hang 16 lb (1.5×) for 30 seconds as a margin check.
+1. Build the test leg with the 10:1 hip and 5:1 knee belts and the tube femur and tibia.
+2. **Full-weight lift:** hang **22 lb** at the foot in the stair pose (knee about 3 in, hip about 6 in out) and have the leg lift it 2 in and lower it, 5 times. Watch the servo load and temperature.
+3. **Hold:** 11 lb (the 3-feet case) held for 5 minutes.
+4. Pass: it lifts and holds, servo load stays under 60% on the hold, nothing bends, slips or skips a belt tooth, and the servos stay cool enough to touch.
+5. **Margin check:** 30 lb for 10 seconds, with the leg already in position (no lift).
