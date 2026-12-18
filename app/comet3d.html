@@ -30,7 +30,7 @@ header p{margin:6px 0 0;color:#6b6b66}
 button{font:600 15px Inter,sans-serif;min-height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
 button:focus-visible{outline:3px solid #ffb347;outline-offset:2px}
 #play{background:#2f343a;color:#fff;border-color:#2f343a}
-button.mode.on,button.st.on{background:var(--cu);border-color:var(--cu);color:#fff}
+button.mode.on,button.st.on,#lights.on{background:var(--cu);border-color:var(--cu);color:#fff}
 button.st{min-height:38px;font-size:14px;padding:0 12px}
 .cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;padding:0 max(4vw,16px) 28px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
@@ -55,7 +55,7 @@ ul{margin:0;padding-left:18px}li{margin:4px 0}
 </div>
 <div class="bar">
   <button id="play">Pause</button>
-  <button id="modeR" class="mode">Routine</button><button id="modeS" class="mode">Stairs demo</button><button id="modeT" class="mode">Steam demo</button><button id="modeC" class="mode">Table demo</button><button id="modeK" class="mode">Dishes demo</button><button id="modeD" class="mode">Dock demo</button><button id="modeB" class="mode">Bed demo</button><span id="dockBtns" style="display:none"><button id="dkT" class="mode on">Tank module</button><button id="dkP" class="mode">Plumbed module</button></span>
+  <button id="modeR" class="mode">Routine</button><button id="modeS" class="mode">Stairs demo</button><button id="modeT" class="mode">Steam demo</button><button id="modeC" class="mode">Table demo</button><button id="modeK" class="mode">Dishes demo</button><button id="modeD" class="mode">Dock demo</button><button id="modeB" class="mode">Bed demo</button><button id="modeW" class="mode">Setups demo</button><span id="dockBtns" style="display:none"><button id="dkT" class="mode on">Tank module</button><button id="dkP" class="mode">Plumbed module</button></span>
   <span id="routineBtns" style="display:contents">
   <button data-t="0">Shell</button><button data-t="2">Peek</button><button data-t="4.4">Unfold</button>
   <button data-t="5.6">Hello</button><button data-t="7.2">Scuttle</button><button data-t="12.3">Reach test</button>
@@ -63,6 +63,7 @@ ul{margin:0;padding-left:18px}li{margin:4px 0}
 </div>
 <div class="bar" id="statusBar" style="padding-top:0"><span style="color:var(--mute);font-size:14px;margin-right:4px">Eye status:</span>
   <button class="st on" data-s="auto">Auto</button><button class="st" data-s="happy">Happy</button><button class="st" data-s="charging">Charging</button><button class="st" data-s="batlow">Battery low</button><button class="st" data-s="batcrit">Battery critical</button><button class="st" data-s="water">Clean water low</button><button class="st" data-s="dirty">Dirty water full</button><button class="st" data-s="bin">Dust bin full</button><button class="st" data-s="music">Music</button><button class="st" data-s="toy">Found a toy</button><button class="st" data-s="startled">Startled</button>
+  <button id="lights" style="margin-left:10px">Headlights: off</button>
 </div>
 <div class="cols">
   <section class="card"><h2>Round layout</h2>
@@ -73,7 +74,7 @@ ul{margin:0;padding-left:18px}li{margin:4px 0}
       <tr><td>High reach</td><td>Tower arm, body up</td><td class="n">≈ 40 in with the tower arm</td></tr>
       <tr><td>Side reach</td><td>Any limb out along the floor</td><td class="n">≈ 20 in from his rim</td></tr>
     </tbody></table>
-    <p style="color:var(--mute);font-size:14px;margin:10px 0 0"><b>Dishes demo:</b> at the table he plants all six legs, slides his dish caddy out of his side, and uses both geared tower arms at once to load a plate (suction cup + rim pinch) and a glass (wrapped, kept level), then a fork (fingernails under the handle). He folds up, backs away, carries the caddy low and slow to the sink, stops just short of the cabinet with his front legs tucked (the cabinet goes to the floor) and his side and rear legs spread wide, rises to counter height and sets each piece in the sink. <b>Bed demo:</b> on bed day he picks up his long-reach wand from its stand (30 in collapsed, up to 72 in extended), rolls up to the side of a king bed (shown see-through), and zigzags the flat nozzle under it to the middle (the gold line) and back while driving the whole length of the side. Then he puts the wand back and does the other side. <b>Dock demo:</b> he backs onto his dock; guide rails and magnets line him up over three sealed floor ports. The dock empties his dust bin, draws out his dirty water, rinses and refills his clean water, dries his pads, and charges him. Switch between the <b>tank module</b> (two slide-out jugs) and the <b>plumbed module</b> (water line + drain). <b>Table demo:</b> all six legs swing out as outriggers, 4 rings up, then a tower arm unfolds from his top (he has a matched pair; the second stays folded here) to move the mug aside, mist, scrub, dry, and put the mug back. Counters work the same way from a taller stance. All six walking limbs mount evenly around the bottom ring, 60° apart at the same height, each on a standard limb port, so he can swap legs for wheel pods, track pods or yard tools (see <a href="../setups/">his setups</a>). <b>Steam demo:</b> he finds a stuck-on spot on sealed tile, checks for pets, steams it in short bursts, swaps to the sponge and scrubs it clean. <b>Stairs demo:</b> he cleans top-down, vacuuming each step with one front hand while a spinning sponge in the other lightly scrubs the riser, standing on the steps below the one he's cleaning (10&quot; deep, 7.75&quot; tall steps, to scale). The face sits between the two front limbs. In shell mode his screen goes dark, so his face disappears into the smooth white shell. Concept numbers only.</p>
+    <p style="color:var(--mute);font-size:14px;margin:10px 0 0"><b>Setups demo:</b> one COMET, many jobs. At his parts rack he twists out his modules and locks in new ones: Home (six legs, two tower arms), Garden day (tracks, mower deck with belly shroud, weed hand, trimmer, spreader in a top port), Snow day (a mini snowblower across both front ports), Light snow (two arms holding a spinning sweeper brush) and Floors only (wheel pods and casters). His tower arms pop out of two top ports too. <b>Headlights:</b> each tower arm hides a headlight in its tip behind a white cover; switch them on to see the scene at night. More setups: <a href="../setups/">setups page</a>. <b>Dishes demo:</b> at the table he plants all six legs, slides his dish caddy out of his side, and uses both geared tower arms at once to load a plate (suction cup + rim pinch) and a glass (wrapped, kept level), then a fork (fingernails under the handle). He folds up, backs away, carries the caddy low and slow to the sink, stops just short of the cabinet with his front legs tucked (the cabinet goes to the floor) and his side and rear legs spread wide, rises to counter height and sets each piece in the sink. <b>Bed demo:</b> on bed day he picks up his long-reach wand from its stand (30 in collapsed, up to 72 in extended), rolls up to the side of a king bed (shown see-through), and zigzags the flat nozzle under it to the middle (the gold line) and back while driving the whole length of the side. Then he puts the wand back and does the other side. <b>Dock demo:</b> he backs onto his dock; guide rails and magnets line him up over three sealed floor ports. The dock empties his dust bin, draws out his dirty water, rinses and refills his clean water, dries his pads, and charges him. Switch between the <b>tank module</b> (two slide-out jugs) and the <b>plumbed module</b> (water line + drain). <b>Table demo:</b> all six legs swing out as outriggers, 4 rings up, then a tower arm unfolds from his top (he has a matched pair; the second stays folded here) to move the mug aside, mist, scrub, dry, and put the mug back. Counters work the same way from a taller stance. All six walking limbs mount evenly around the bottom ring, 60° apart at the same height, each on a standard limb port, so he can swap legs for wheel pods, track pods or yard tools (see <a href="../setups/">his setups</a>). <b>Steam demo:</b> he finds a stuck-on spot on sealed tile, checks for pets, steams it in short bursts, swaps to the sponge and scrubs it clean. <b>Stairs demo:</b> he cleans top-down, vacuuming each step with one front hand while a spinning sponge in the other lightly scrubs the riser, standing on the steps below the one he's cleaning (10&quot; deep, 7.75&quot; tall steps, to scale). The face sits between the two front limbs. In shell mode his screen goes dark, so his face disappears into the smooth white shell. Concept numbers only.</p>
   </section>
   <section class="card"><h2>Why round?</h2>
     <ul>
@@ -99,7 +100,7 @@ const cam=new THREE.PerspectiveCamera(38,1,0.05,50);cam.position.set(2.6,1.9,3.1
 const ctl=THREE.OrbitControls?new THREE.OrbitControls(cam,R.domElement):null;
 if(ctl){ctl.target.set(0,0.5,0);ctl.enableDamping=true;ctl.minDistance=1.6;ctl.maxDistance=8;ctl.maxPolarAngle=1.5;ctl.autoRotate=true;ctl.autoRotateSpeed=0.5;}
 else cam.lookAt(0,0.5,0);
-scene.add(new THREE.HemisphereLight(0xfff4e6,0x5a4a3c,0.75));
+const hemi=new THREE.HemisphereLight(0xfff4e6,0x5a4a3c,0.75);scene.add(hemi);
 const sun=new THREE.DirectionalLight(0xffffff,0.95);sun.position.set(2.5,4.5,3);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);
 Object.assign(sun.shadow.camera,{left:-3,right:3,top:3,bottom:-3});scene.add(sun);
 const fill=new THREE.DirectionalLight(0xffd9b8,0.35);fill.position.set(-3,2,-2);scene.add(fill);
@@ -253,6 +254,17 @@ const spillM=new THREE.MeshStandardMaterial({color:0x8a2f1d,roughness:0.3,transp
 const spill=new THREE.Mesh(new THREE.CircleGeometry(0.14,32),spillM);spill.rotation.x=-Math.PI/2;spill.scale.set(1.4,1,1);spill.position.set(0.25,TH+0.002,1.45);table.add(spill);
 const crumbs=[];const crM=M(0x6b4a2a);for(let i=0;i<16;i++){const c=new THREE.Mesh(new THREE.BoxGeometry(0.025,0.02,0.025),crM);c.position.set(0.25+(Math.random()-0.5)*0.5,TH+0.01,1.45+(Math.random()-0.5)*0.35);c.rotation.y=Math.random()*3;table.add(c);crumbs.push(c)}
 const mistM=new THREE.MeshBasicMaterial({color:0xbfe3f2,transparent:true,opacity:0.8,depthWrite:false});const mist=[];for(let i=0;i<14;i++){const m=new THREE.Mesh(new THREE.SphereGeometry(0.012,6,5),mistM);m.visible=false;scene.add(m);mist.push({m,ph:i/14,dx:(Math.random()-.5)*0.2,dz:(Math.random()-.5)*0.2})}
+const lensM=new THREE.MeshStandardMaterial({color:0xf7f7f5,roughness:.15,emissive:0xfff1cf,emissiveIntensity:0});   // hidden headlight: white cover, glows when on
+const beamM=new THREE.MeshBasicMaterial({color:0xfff1cf,transparent:true,opacity:0,side:THREE.DoubleSide,depthWrite:false,blending:THREE.AdditiveBlending});
+const lamps=[];
+// headlights are aimed in world space: the way the hand points, flattened, then about 23 deg down
+const _lp=new THREE.Vector3(),_lx=new THREE.Vector3(),_ly=new THREE.Vector3(),_lz=new THREE.Vector3(),_nd=new THREE.Vector3(0,-1,0);
+function updLamps(){lamps.forEach(L=>{const vis=L.hand.parent&&isShown(L.hand);L.bm.visible=vis;L.sp.visible=vis;if(!vis)return;
+  L.hand.updateWorldMatrix(true,false);L.hand.getWorldPosition(_lp);L.hand.matrixWorld.extractBasis(_lx,_ly,_lz);_lx.y=0;
+  if(_lx.lengthSq()<1e-4)_lx.set(Math.sin(bot.rotation.y),0,Math.cos(bot.rotation.y));_lx.normalize().multiplyScalar(Math.cos(0.4)).addScaledVector(_nd,Math.sin(0.4));
+  _lp.addScaledVector(_lx,0.04);L.sp.position.copy(_lp);L.tg.position.copy(_lp).addScaledVector(_lx,2);
+  L.bm.position.copy(_lp).addScaledVector(_lx,1.2);L.bm.quaternion.setFromUnitVectors(_up0,_lx.clone().negate())})}
+const _up0=new THREE.Vector3(0,1,0);function isShown(o){for(;o;o=o.parent)if(!o.visible)return false;return true}
 function makeArm(px){const TA={};{
   const root=new THREE.Group();root.position.set(px,top+0.03,-0.05);upperG.add(root);TA.root=root;
   root.add(new THREE.Mesh(new THREE.CylinderGeometry(0.06,0.07,0.05,20),dark));
@@ -264,6 +276,9 @@ function makeArm(px){const TA={};{
   const T=tele(el,0.32,3,0.22,0.2,0.048,graph);T.st[0].position.y=0.03;TA.T=T;
   const hand=new THREE.Group();T.tip.add(hand);TA.hand=hand;
   hand.add(new THREE.Mesh(new THREE.SphereGeometry(0.036,16,10),dark));
+  {const lz=new THREE.Mesh(new THREE.CircleGeometry(0.02,18),lensM);lz.rotation.y=Math.PI/2;lz.position.x=0.037;hand.add(lz);
+   const bm=new THREE.Mesh(new THREE.ConeGeometry(0.45,2.4,24,1,true),beamM);const sp=new THREE.SpotLight(0xfff1cf,0,9,0.4,0.45,1);const tg=new THREE.Object3D();
+   scene.add(bm,sp,tg);sp.target=tg;lamps.push({hand,sp,tg,bm})}
   const fing=new THREE.Group();hand.add(fing);TA.fing=fing;
   for(const[fy,fzz]of[[0.022,0.024],[0.022,-0.024],[-0.022,0.024],[-0.022,-0.024]]){const f=new THREE.Mesh(new THREE.CylinderGeometry(0.011,0.009,0.09,10),cu);f.rotation.z=-Math.PI/2;f.position.set(0.06,fy,fzz);fing.add(f)}
   const spray=new THREE.Group();hand.add(spray);TA.spray=spray;
@@ -391,13 +406,14 @@ function place(el,obj,op){obj.getWorldPosition(v);v.project(cam);el.style.left=(
 let mode='routine',ts=0,tsm=0,tcm=0,t=0,playing=true,last=performance.now(),wheelRot=0,prevX=0,prevZ=0,shown='';
 const phaseEl=document.getElementById('phase'),sayEl=document.getElementById('say');
 function frame(now){
-  const dt=Math.min(0.05,(now-last)/1000);last=now;if(playing){if(mode==='stairs')ts=(ts+dt)%SLOOP;else if(mode==='steam')tsm=(tsm+dt)%TSL;else if(mode==='counter')tcm=(tcm+dt)%TCT;else if(mode==='dock')tdk=(tdk+dt)%DKL;else if(mode==='dishes')tds=(tds+dt)%DSL;else if(mode==='bed')tbd=(tbd+dt)%BL;else t=(t+dt)%LOOP}
+  const dt=Math.min(0.05,(now-last)/1000);last=now;if(playing){if(mode==='stairs')ts=(ts+dt)%SLOOP;else if(mode==='steam')tsm=(tsm+dt)%TSL;else if(mode==='counter')tcm=(tcm+dt)%TCT;else if(mode==='dock')tdk=(tdk+dt)%DKL;else if(mode==='dishes')tds=(tds+dt)%DSL;else if(mode==='bed')tbd=(tbd+dt)%BL;else if(mode==='swap')tsw=(tsw+dt)%SWL;else t=(t+dt)%LOOP}
   if(mode==='stairs'){stairsFrame(now,dt);return}
   if(mode==='steam'){steamFrame(now,dt);return}
   if(mode==='counter'){tableFrame(now,dt);return}
   if(mode==='dock'){dockFrame(now,dt);return}
   if(mode==='dishes'){dishesFrame(now,dt);return}
   if(mode==='bed'){bedFrame(now,dt);return}
+  if(mode==='swap'){swapFrame(now,dt);return}
   const p=poseAt(t);
   let bounce=0,sway=0;
   if(t>17.6&&t<22.3){bounce=Math.sin(t*Math.PI*4)*0.035*p.arms;sway=Math.sin(t*Math.PI*2)*0.08*p.arms}
@@ -734,18 +750,121 @@ function bedFrame(now,dt){
   for(const k2 in tags)tags[k2].style.opacity='0';
   requestAnimationFrame(frame);
 }
-function setMode(m){mode=m;document.getElementById('modeR').classList.toggle('on',m==='routine');document.getElementById('modeS').classList.toggle('on',m==='stairs');document.getElementById('modeT').classList.toggle('on',m==='steam');document.getElementById('modeC').classList.toggle('on',m==='counter');document.getElementById('modeD').classList.toggle('on',m==='dock');table.visible=m==='counter'||m==='dishes';mug.visible=spill.visible=m==='counter';crumbs.forEach(c=>c.visible=m==='counter');kitchen.visible=m==='dishes';caddy.visible=false;[dPlate,dGlass,dFork].forEach(o=>o.visible=false);document.getElementById('modeK').classList.toggle('on',m==='dishes');document.getElementById('modeB').classList.toggle('on',m==='bed');bedG.visible=m==='bed';dock.visible=m==='dock';document.getElementById('dockBtns').style.display=m==='dock'?'contents':'none';dockStatus=null;mist.forEach(P=>P.m.visible=false);foldTA();tile.visible=stain.visible=m==='steam';steamer.visible=false;puffs.forEach(P=>P.b.visible=false);
+// ---------- setups demo: one COMET, parts swapped at the dock's parts rack ----------
+// modules are built in inches (same shapes as setups/index.html) inside groups scaled to this scene (1 in = 0.0847)
+const SI=0.0847;
+const Mi=(c,o={})=>new THREE.MeshStandardMaterial(Object.assign({color:c,roughness:.45,metalness:.05},o));
+const wI=Mi(0xf7f7f5,{roughness:.22}),gI=Mi(0xc8964f,{metalness:.6,roughness:.3}),rI=Mi(0x26272a,{roughness:.9}),grI=Mi(0x8a8d92,{metalness:.5,roughness:.4}),dI=Mi(0x3a3c40);
+function mI(g,m,p,par){const o=new THREE.Mesh(g,m);o.castShadow=true;if(p)o.position.set(p[0],p[1],p[2]);if(par)par.add(o);return o}
+function tI(a,b,r,mat,par){_a.set(a[0],a[1],a[2]||0);_b.set(b[0],b[1],b[2]||0);const d=_b.clone().sub(_a);const m=mI(new THREE.CylinderGeometry(r,r,d.length(),14),mat,null,par);
+ m.position.copy(_a).add(_b).multiplyScalar(.5);m.quaternion.setFromUnitVectors(_up,d.normalize());mI(new THREE.SphereGeometry(r*1.15,12,8),mat,null,par).position.copy(_b);return m}
+function plugI(g){mI(new THREE.BoxGeometry(0.5,2.2,2.2),wI,[0.38,0,0],g);mI(new THREE.BoxGeometry(0.52,0.3,0.5),gI,[0.4,1.0,0],g)}
+function lugsI(T,off){const{lugs,TR,TL}=T,P=2*TL+2*Math.PI*TR,N=lugs.length;lugs.forEach((l,i)=>{let s=((i/N)*P+off)%P;if(s<0)s+=P;let z,y,a;
+ if(s<TL){z=TL/2-s;y=0.28;a=0}else if(s<TL+Math.PI*TR){const q=(s-TL)/TR;z=-TL/2-Math.sin(q)*(TR-0.28);y=TR-Math.cos(q)*(TR-0.28);a=q}
+ else if(s<2*TL+Math.PI*TR){z=-TL/2+(s-TL-Math.PI*TR);y=2*TR-0.28;a=Math.PI}else{const q=(s-2*TL-Math.PI*TR)/TR;z=TL/2+Math.sin(q)*(TR-0.28);y=TR+Math.cos(q)*(TR-0.28);a=Math.PI+q}
+ l.position.set(0,y,z);l.rotation.x=a})}
+const BI={
+ cap:()=>{const g=new THREE.Group();mI(new THREE.BoxGeometry(0.4,2.3,2.3),wI,[0.3,0,0],g);mI(new THREE.BoxGeometry(0.42,1.2,1.2),gI,[0.32,0,0],g);return g},
+ wheel:py=>{const g=new THREE.Group();plugI(g);mI(new THREE.BoxGeometry(1.2,1.6,1.6),grI,[1.0,0,0],g);const w=mI(new THREE.CylinderGeometry(2.4,2.4,1.3,28),rI,[2.4,-py+2.4,0],g);w.rotation.z=Math.PI/2;
+  mI(new THREE.CylinderGeometry(1.1,1.1,1.35,20),gI,[2.4,-py+2.4,0],g).rotation.z=Math.PI/2;g.userData.roll=[w];return g},
+ caster:py=>{const g=new THREE.Group();plugI(g);tI([0.9,0],[1.6,-py+0.8],0.35,grI,g);mI(new THREE.SphereGeometry(0.7,14,10),grI,[1.6,-py+0.7,0],g);return g},
+ track:py=>{const g=new THREE.Group();plugI(g);const cx=3.6,TR=2.6,TL=14;mI(new THREE.BoxGeometry(1.6,py-TR+0.6,1.8),dI,[2.0,-(py-TR)/2+0.3,0],g);
+  const t=new THREE.Group();t.position.set(cx,-py,0);g.add(t);[-TL/2,TL/2].forEach(z=>mI(new THREE.CylinderGeometry(TR-0.5,TR-0.5,2.8,20),grI,[0,TR,z],t).rotation.z=Math.PI/2);
+  [-3.5,0,3.5].forEach(z=>mI(new THREE.CylinderGeometry(1.4,1.4,2.6,16),rI,[0,1.7,z],t).rotation.z=Math.PI/2);mI(new THREE.BoxGeometry(1.0,2.2,TL),dI,[-1.5,TR,0],t);
+  const lugs=[];for(let i=0;i<40;i++)lugs.push(mI(new THREE.BoxGeometry(3.3,0.55,0.95),rI,null,t));g.userData.track={lugs,TR,TL};lugsI(g.userData.track,0);return g},
+ weed:py=>{const g=new THREE.Group();plugI(g);mI(new THREE.BoxGeometry(1.4,1.8,1.8),wI,[1.2,0,0],g);tI([1.4,0.3],[6,3.4],0.55,wI,g);tI([6,3.4],[10.5,-py+3.2],0.45,wI,g);
+  mI(new THREE.SphereGeometry(0.9,14,10),gI,[10.5,-py+3.0,0],g);const f=new THREE.Group();f.position.set(10.5,-py+2.6,0);g.add(f);const fingers=[];
+  [0,2.1,4.2].forEach(a=>{const p=new THREE.Group();p.rotation.y=a;f.add(p);const k=new THREE.Group();p.add(k);tI([0,0],[0.9,-1.4],0.18,grI,k);fingers.push(k)});
+  const weed=mI(new THREE.ConeGeometry(0.6,2.0,6),Mi(0x3f7a2a),[10.5,-py+1.0,0],g);g.userData.claw={fingers,weed,py};return g},
+ trim:py=>{const g=new THREE.Group();plugI(g);mI(new THREE.BoxGeometry(1.4,1.8,1.8),wI,[1.2,0,0],g);tI([1.4,0.3],[6,2.4],0.5,wI,g);tI([6,2.4],[11,-py+2.4],0.4,wI,g);
+  mI(new THREE.CylinderGeometry(1.1,1.3,1.4,18),dI,[11,-py+1.7,0],g);const head=new THREE.Group();head.position.set(11,-py+0.9,0);g.add(head);
+  mI(new THREE.CylinderGeometry(0.9,0.9,0.4,16),grI,[0,0,0],head);mI(new THREE.BoxGeometry(6.4,0.06,0.12),Mi(0xf0e060),[0,0,0],head);g.userData.spinY=[head];return g},
+ brush:py=>{const g=new THREE.Group();plugI(g);mI(new THREE.BoxGeometry(1.4,1.8,1.8),wI,[1.2,0,0],g);tI([1.4,0.3],[5.5,2.4],0.5,wI,g);tI([5.5,2.4],[9.5,-py+2.2],0.4,wI,g);
+  const head=new THREE.Group();head.position.set(9.5,-py+0.9,0);g.add(head);mI(new THREE.CylinderGeometry(3,3,0.8,28),Mi(0x2f6fb5),[0,0.2,0],head);g.userData.spinY=[head];return g},
+ snowL:()=>snowArmI(1),snowR:()=>snowArmI(-1),broomL:()=>broomArmI(1),broomR:()=>broomArmI(-1),
+ spread:()=>{const g=new THREE.Group();plugI(g);tI([0.6,0,0],[1.6,0,0],0.6,grI,g);const disc=new THREE.Group();disc.position.x=1.8;g.add(disc);
+  mI(new THREE.CylinderGeometry(1.6,1.6,0.2,22),Mi(0xe07a2a),[0,0,0],disc).rotation.z=Math.PI/2;[0,1,2,3].forEach(i=>{mI(new THREE.BoxGeometry(0.4,0.2,2.8),dI,[0.2,0,0],disc).rotation.x=i*Math.PI/4});
+  mI(new THREE.CylinderGeometry(2.6,0.9,3.6,22),Mi(0xe07a2a,{roughness:.4}),[4.2,0,0],g).rotation.z=-Math.PI/2;mI(new THREE.CylinderGeometry(2.7,2.7,0.3,22),dI,[6.1,0,0],g).rotation.z=Math.PI/2;g.userData.spinX=[disc];return g}};
+function snowArmI(sg){const g=new THREE.Group();plugI(g);mI(new THREE.BoxGeometry(1.4,1.8,1.8),wI,[1.2,0,0],g);tI([1.4,0,0],[2.6,-0.2,sg*3.2],0.5,wI,g);tI([2.6,-0.2,sg*3.2],[3.0,-0.6,sg*5.9],0.45,wI,g);mI(new THREE.BoxGeometry(1.2,1.2,1.2),gI,[3.0,-0.6,sg*5.9],g);return g}
+function broomArmI(sg){const g=new THREE.Group();plugI(g);mI(new THREE.BoxGeometry(1.4,1.8,1.8),wI,[1.2,0,0],g);tI([1.4,0,0],[4.0,1.0,sg*0.2],0.5,wI,g);tI([4.0,1.0,sg*0.2],[7.0,-3.0,sg*0.7],0.45,wI,g);mI(new THREE.SphereGeometry(0.75,12,8),gI,[7.0,-3.0,sg*0.7],g);return g}
+// body-mounted parts (origin = bottom of his shell, inches): mower deck + belly shroud, snowblower housing, sweeper brush
+const bellyG=new THREE.Group();bellyG.position.y=-0.225;bellyG.scale.set(SI*0.86,SI,SI*0.86);lowerG.add(bellyG);bellyG.visible=false;
+{const sh=new THREE.Mesh(new THREE.CylinderGeometry(7.2,7.3,2.1,4,1,true,Math.PI/4),Mi(0x2f3134,{side:THREE.DoubleSide}));sh.position.y=-1.35;bellyG.add(sh);
+ const sk=sqShape(7.6/0.86*0.86,64);const sg=new THREE.ExtrudeGeometry(sk,{depth:2.1,bevelEnabled:false});sg.rotateX(-Math.PI/2);sh.geometry.dispose();sh.geometry=sg;sh.position.y=-2.4;
+ const lip=new THREE.Mesh(new THREE.TorusGeometry(7.5,0.2,6,48),gI);lip.rotation.x=Math.PI/2;lip.position.y=-2.4;lip.scale.set(1.05,1.05,1);bellyG.add(lip);
+ const bl=new THREE.Group();bl.position.y=-1.9;bellyG.add(bl);mI(new THREE.BoxGeometry(11,0.12,1.2),Mi(0xd8d8d8,{metalness:.8,roughness:.25}),[0,0,0],bl);bellyG.userData.blade=bl}
+const frontG=new THREE.Group();frontG.position.y=-0.225;frontG.scale.setScalar(SI);lowerG.add(frontG);
+const blowerI=new THREE.Group();frontG.add(blowerI);blowerI.visible=false;blowerI.position.set(0,1.7+0.1,12.2);
+{const R=2.6,hw=11,shellM=Mi(0xf7f7f5,{roughness:.25,side:THREE.DoubleSide});const back=new THREE.Mesh(new THREE.CylinderGeometry(R,R,hw,24,1,true,Math.PI,Math.PI),shellM);back.rotation.z=Math.PI/2;back.castShadow=true;blowerI.add(back);
+ [-1,1].forEach(s=>{const sd=new THREE.Mesh(new THREE.CircleGeometry(R,20,Math.PI/2,Math.PI),shellM);sd.rotation.y=Math.PI/2;sd.position.x=s*hw/2;blowerI.add(sd)});
+ mI(new THREE.BoxGeometry(hw+0.6,0.25,1.4),gI,[0,-R+0.12,0.4],blowerI);const aug=new THREE.Group();aug.position.set(0,-0.3,0.1);blowerI.add(aug);mI(new THREE.CylinderGeometry(0.35,0.35,hw-0.4,10),grI,[0,0,0],aug).rotation.z=Math.PI/2;
+ for(let k=0;k<22;k++){const a=k*0.8,x=-hw/2+0.6+k*(hw-1.2)/21;mI(new THREE.BoxGeometry(0.25,1.9,0.6),Mi(0x2b2d31),[x,Math.cos(a)*1.0,Math.sin(a)*1.0],aug).rotation.x=a}
+ const ch=new THREE.Group();ch.position.set(0,R-0.4,-1.2);blowerI.add(ch);tI([0,0,0],[0,3.6,0],0.9,wI,ch);tI([0,3.6,0],[3.2,5.0,0.4],0.8,wI,ch);
+ const fl=[];for(let k=0;k<30;k++)fl.push(mI(new THREE.SphereGeometry(0.3,6,5),Mi(0xffffff,{roughness:1}),[0,0,0],blowerI));blowerI.userData={aug,fl}}
+const broomI=new THREE.Group();frontG.add(broomI);broomI.visible=false;broomI.position.set(0,1.7-3.1,11.8);
+{const spin=new THREE.Group();broomI.add(spin);mI(new THREE.CylinderGeometry(0.8,0.8,13.6,14),grI,[0,0,0],spin).rotation.z=Math.PI/2;
+ for(let k=0;k<17;k++){const x=-6.4+k*0.8;mI(new THREE.CylinderGeometry(2.25,2.25,0.5,20),rI,[x,0,0],spin).rotation.z=Math.PI/2;for(let j=0;j<6;j++){const a=j*Math.PI/3+k*0.5;mI(new THREE.BoxGeometry(0.4,0.6,0.3),Mi(0x45484d),[x,Math.cos(a)*2.45,Math.sin(a)*2.45],spin).rotation.x=-a}}
+ const hood=new THREE.Mesh(new THREE.CylinderGeometry(3.0,3.0,14.4,22,1,true,Math.PI*0.3,Math.PI*0.85),Mi(0xf7f7f5,{roughness:.25,side:THREE.DoubleSide}));hood.rotation.z=Math.PI/2;broomI.add(hood);broomI.userData={spin}}
+// top ports: gold socket plates under both tower arms (arms pop out like any module)
+const topMounts=[0.2,-0.2].map(px=>{const pl=new THREE.Mesh(new THREE.BoxGeometry(0.2,0.012,0.2),gI);pl.position.set(px,top+0.008,-0.05);upperG.add(pl);
+ const m=new THREE.Group();m.position.set(px,top+0.012,-0.05);m.rotation.z=Math.PI/2;m.scale.setScalar(SI);upperG.add(m);return m});
+const SW={home:{n:'Home',ly:0.6,ports:['leg','leg','leg','leg','leg','leg'],top:['arm','arm'],floor:0xb9824f,say:'Home setup: six wheel-hand legs, two tower arms'},
+ garden:{n:'Garden day',ly:0.534,ports:['weed','track','cap','trim','track','cap'],top:['spread','arm'],belly:1,floor:0x6f8f4e,say:'Garden day: tracks, mower deck and belly shroud, weed hand, trimmer, spreader on top'},
+ snow:{n:'Snow day',ly:0.534,ports:['snowL','track','cap','brush','track','snowR'],top:['spread','arm'],front:'blower',floor:0xf1f4f8,say:'Snow day: mini snowblower across both front ports, ice melt in the spreader'},
+ sweep:{n:'Light snow',ly:0.534,ports:['broomL','track','cap','brush','track','broomR'],top:['spread','arm'],front:'broom',floor:0xf1f4f8,say:'Light snow: two arms hold a spinning sweeper brush'},
+ floors:{n:'Floors only',ly:0.263,ports:['caster','wheel','caster','caster','wheel','caster'],top:['cap','cap'],floor:0xb9824f,say:'Floors only: two wheel pods and four casters, low enough for under the couch'}};
+const SWSEQ=['home','garden','snow','sweep','floors'],SWSEG=8,SWL=SWSEG*SWSEQ.length;let tsw=0,swCur=null,swMods=[],swTop=[],swOff=0;
+function swClear(){swMods.forEach(g=>g&&g.parent&&g.parent.remove(g));swTop.forEach(g=>g&&g.parent&&g.parent.remove(g));swMods=[];swTop=[]}
+function swBuild(k){swClear();const S=SW[k];const py=(S.ly-0.06)/SI;
+ S.ports.forEach((p,i)=>{const L=limbs[i];if(p==='leg'){swMods[i]=null;return}const g=BI[p](py);g.scale.setScalar(SI);g.position.x=-0.064;L.root.add(g);swMods[i]=g});
+ S.top.forEach((p,i)=>{if(p==='arm'){swTop[i]=null;return}const g=BI[p](0);topMounts[i].add(g);swTop[i]=g});
+ limbs.forEach((L,i)=>L.sh.visible=S.ports[i]==='leg');TA.root.visible=S.top[0]==='arm';TB.root.visible=S.top[1]==='arm';
+ bellyG.visible=!!S.belly;blowerI.visible=S.front==='blower';broomI.visible=S.front==='broom';floor.material.color.setHex(S.floor);swCur=k}
+function swPose(u){ // u: 1 = locked in place, 0 = pulled out 6 in with a 30 deg twist
+ const tw=-0.52*(1-Math.min(1,u*2.8)),out=6*SI*(1-ss(clamp((u-0)/0.65,0,1)));return[tw,out]}
+function swapFrame(now,dt){
+ const seg=Math.floor(tsw/SWSEG),u=tsw-seg*SWSEG,k=SWSEQ[seg],prev=SWSEQ[(seg+SWSEQ.length-1)%SWSEQ.length];
+ if(swCur===null)swBuild(prev);
+ const S=SW[k],P=SW[prev];let ly=S.ly,pullOut=0,pullIn=1,say=S.say,ph='Setups demo: '+S.n;
+ if(u<1.2){if(swCur!==prev)swBuild(prev);ly=P.ly;pullOut=u/1.2;ph='At the parts rack: unlocking ports';say='*click-click*  (Twist 30°, pull out.)'}
+ else if(u<2.0){if(swCur!==prev)swBuild(prev);pullOut=1;ly=lerp(P.ly,S.ly,ss((u-1.2)/0.8));ph='Into the cradles, onto the new parts';say='*whirr*'}
+ else{if(swCur!==k)swBuild(k);if(u<3.2){pullIn=(u-2.0)/1.2;ph='Locking and checking each part';say='*click*  (Locked. Checked.)'}}
+ bot.position.set(0,0,0);bot.rotation.y=0;lowerG.position.y=ly;lowerG.rotation.z=0;setLift(0);foldTA();upperG.rotation.z=0;
+ face({tuck:0,shut:0,look:0,happy:u>3.2?0.8:0.3,curious:u<3.2?0.6:0.2,wink:0},now,0);
+ const busy=u<3.2,f=u<2.0?(1-pullOut):pullIn,[tw,out]=swPose(f);
+ const cur=u<2.0?P:S;
+ limbs.forEach((L,i)=>{const hipY=ly+L.my,dy=-(hipY-WR),[a1,a2]=ik(0.3,dy);const changed=P.ports[i]!==S.ports[i]||P.ly!==S.ly;
+  L.root.position.set(L.hr*Math.sin(L.th),L.my,L.hr*Math.cos(L.th));L.sh.rotation.z=a1;L.kn.rotation.z=a2;L.wr.rotation.z=-(a1+a2);setTele(L.T,0);
+  L.hd=0;L.wheelG.position.set(0,0,0);L.wheelG.rotation.y=-L.phi;L.fingers.scale.setScalar(0.001);L.spin.rotation.x=wheelRot;
+  const o=changed&&busy?out:0,w=changed&&busy?tw:0;L.sh.position.x=o;L.sh.rotation.x=w;const g=swMods[i];if(g){g.position.x=-0.064+o;g.rotation.x=w}});
+ [TA,TB].forEach((A,i)=>{const changed=P.top[i]!==S.top[i];A.root.position.y=top+0.03+(changed&&busy?out:0)});
+ swTop.forEach((g,i)=>{if(g){const changed=P.top[i]!==S.top[i];g.position.x=changed&&busy?out/SI:0}});
+ if(!busy){swOff+=dt*3;wheelRot+=dt*0.3/WR}
+ swMods.concat(swTop).forEach(g=>{if(!g)return;const U=g.userData;if(U.track)lugsI(U.track,swOff);if(U.roll&&!busy)U.roll.forEach(w=>w.rotation.x-=dt*1.2);
+  if(U.spinY&&!busy)U.spinY.forEach(h=>h.rotation.y+=dt*(U.claw?0:20));if(U.spinX&&!busy)U.spinX.forEach(h=>h.rotation.x+=dt*12);
+  if(U.claw){const c=(now/1000%3)/3,close=c<0.35?0:c<0.5?(c-0.35)/0.15:c<0.8?1:1-(c-0.8)/0.2;U.claw.fingers.forEach(q=>q.rotation.z=-0.6+close*0.7);U.claw.weed.position.y=-U.claw.py+1.0+(c>0.5&&c<0.85?(c-0.5)/0.35*2.2:0)}});
+ if(bellyG.visible&&!busy)bellyG.userData.blade.rotation.y+=dt*45;
+ if(blowerI.visible){const U=blowerI.userData;U.fl.forEach((q,j)=>{q.visible=!busy;const v=((now/1000*1.4+j/30)%1);q.position.set(3.6+v*18,7.2+v*6-v*v*11,-0.8+Math.sin(j*2.3)*v*3)});if(!busy)U.aug.rotation.x-=dt*14}
+ if(broomI.visible&&!busy)broomI.userData.spin.rotation.x+=dt*12;
+ if(ph!==shown){phaseEl.textContent=ph;sayEl.textContent='\u201c'+say+'\u201d';shown=ph}
+ if(ctl)ctl.update();R.render(scene,cam);for(const k2 in tags)tags[k2].style.opacity='0';requestAnimationFrame(frame)}
+window.cometSetupsTime=v=>{tsw=v};   // for testing: jump the setups demo clock
+function swReset(){swClear();limbs.forEach(L=>{L.sh.visible=true;L.sh.position.x=0;L.sh.rotation.x=0});TA.root.visible=TB.root.visible=true;TA.root.position.y=TB.root.position.y=top+0.03;
+ bellyG.visible=blowerI.visible=broomI.visible=false;floor.material.color.setHex(0xb9824f);swCur=null}
+
+function setMode(m){mode=m;document.getElementById('modeR').classList.toggle('on',m==='routine');document.getElementById('modeS').classList.toggle('on',m==='stairs');document.getElementById('modeT').classList.toggle('on',m==='steam');document.getElementById('modeC').classList.toggle('on',m==='counter');document.getElementById('modeD').classList.toggle('on',m==='dock');table.visible=m==='counter'||m==='dishes';mug.visible=spill.visible=m==='counter';crumbs.forEach(c=>c.visible=m==='counter');kitchen.visible=m==='dishes';caddy.visible=false;[dPlate,dGlass,dFork].forEach(o=>o.visible=false);document.getElementById('modeK').classList.toggle('on',m==='dishes');document.getElementById('modeB').classList.toggle('on',m==='bed');document.getElementById('modeW').classList.toggle('on',m==='swap');swReset();bedG.visible=m==='bed';dock.visible=m==='dock';document.getElementById('dockBtns').style.display=m==='dock'?'contents':'none';dockStatus=null;mist.forEach(P=>P.m.visible=false);foldTA();tile.visible=stain.visible=m==='steam';steamer.visible=false;puffs.forEach(P=>P.b.visible=false);
   document.getElementById('routineBtns').style.display=m==='routine'?'contents':'none';
   stairs.visible=bigFloor.visible=m==='stairs';floor.visible=m!=='stairs'&&m!=='bed';shown='';
   limbs.forEach(L=>{L.fh=undefined;L.hd=0});spongeG.visible=false;suds.forEach(q=>q.b.visible=false);
   if(m==='stairs'){ts=0;if(ctl){ctl.target.set(0,3.6,-3.9);ctl.autoRotate=false}cam.position.set(-3.3,4.3,-1.4)}
   else if(m==='counter'){tcm=0;bot.rotation.y=0;cam.position.set(3.3,3.9,-1.1);if(ctl){ctl.target.set(0.3,2.3,1.0);ctl.autoRotate=false}}
   else if(m==='dishes'){tds=0;bot.rotation.y=0;cam.position.set(2.2,5.0,-3.6);if(ctl){ctl.target.set(-2.0,2.2,1.2);ctl.autoRotate=false}}
+  else if(m==='swap'){tsw=0;bot.rotation.y=0;cam.position.set(2.4,1.7,2.6);if(ctl){ctl.target.set(0,0.35,0.3);ctl.autoRotate=playing}}
   else if(m==='bed'){tbd=0;bot.rotation.y=0;cam.position.set(-3.2,4.2,-3.4);if(ctl){ctl.target.set(0.4,0.3,1.8);ctl.autoRotate=false}}
   else if(m==='dock'){tdk=0;bot.rotation.y=0;cam.position.set(2.3,2.5,1.0);if(ctl){ctl.target.set(0,0.25,-1.15);ctl.autoRotate=false}}
   else if(m==='steam'){tsm=0;bot.position.set(0,0,0);bot.rotation.y=0;cam.position.set(2.5,1.5,2.6);if(ctl){ctl.target.set(0.35,0.35,0.6);ctl.autoRotate=false}}
   else{t=0;bot.position.set(0,0,0);bot.rotation.y=0;cam.position.set(2.6,1.9,3.1);if(ctl){ctl.target.set(0,0.5,0);ctl.autoRotate=playing}}}
-document.getElementById('modeR').onclick=()=>setMode('routine');document.getElementById('modeT').onclick=()=>setMode('steam');document.getElementById('modeC').onclick=()=>setMode('counter');document.getElementById('modeS').onclick=()=>setMode('stairs');document.getElementById('modeD').onclick=()=>setMode('dock');document.getElementById('modeK').onclick=()=>setMode('dishes');document.getElementById('modeB').onclick=()=>setMode('bed');
+document.getElementById('modeR').onclick=()=>setMode('routine');document.getElementById('modeT').onclick=()=>setMode('steam');document.getElementById('modeC').onclick=()=>setMode('counter');document.getElementById('modeS').onclick=()=>setMode('stairs');document.getElementById('modeD').onclick=()=>setMode('dock');document.getElementById('modeK').onclick=()=>setMode('dishes');document.getElementById('modeB').onclick=()=>setMode('bed');document.getElementById('modeW').onclick=()=>setMode('swap');
 function setDock(k){dockKind=k;tankMod.visible=k==='tanks';plumbMod.visible=k==='plumbed';document.getElementById('dkT').classList.toggle('on',k==='tanks');document.getElementById('dkP').classList.toggle('on',k==='plumbed');tdk=0;shown=''}
 document.getElementById('dkT').onclick=()=>setDock('tanks');document.getElementById('dkP').onclick=()=>setDock('plumbed');
 document.getElementById('modeR').classList.add('on');
@@ -755,6 +874,11 @@ new ResizeObserver(fit).observe(stage);fit();
 const playBtn=document.getElementById('play');
 playBtn.onclick=()=>{playing=!playing;playBtn.textContent=playing?'Pause':'Play';if(ctl)ctl.autoRotate=playing&&mode==='routine'};
 document.querySelectorAll('button[data-t]').forEach(b=>b.onclick=()=>{t=+b.dataset.t;prevX=prevZ=0;if(!playing){playing=true;playBtn.textContent='Pause';if(ctl)ctl.autoRotate=true}});
+const _render=R.render.bind(R);R.render=(sc,c)=>{if(lightsOn)updLamps();_render(sc,c)};
+let lightsOn=false;const lb=document.getElementById('lights');
+lb.onclick=()=>{lightsOn=!lightsOn;lb.textContent='Headlights: '+(lightsOn?'on':'off');lb.classList.toggle('on',lightsOn);
+  hemi.intensity=lightsOn?0.1:0.75;sun.intensity=lightsOn?0.08:0.95;fill.intensity=lightsOn?0.03:0.35;stage.style.background=lightsOn?'#11151c':'';
+  lensM.emissiveIntensity=lightsOn?2.2:0;beamM.opacity=lightsOn?0.06:0;lamps.forEach(l=>l.sp.intensity=lightsOn?2.5:0)};
 requestAnimationFrame(frame);
 }
 }
