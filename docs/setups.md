@@ -54,13 +54,30 @@ The blower and spreader share the vacuum fan or carry their own small motor (to 
 
 The garden inner shell carries a blade motor, and a guarded deck drops out the bottom of his body. No limb port needed.
 
-- **Deck:** about 12 in across, a closed skirt all the way around with a gold guard ring at the bottom edge. The blade sits about 0.5 in up inside the skirt.
+- **Deck and belly shroud:** one piece that covers his whole underside, the same rounded-square shape as his shell (about 14 in across). A belly pan seals the bottom of his body, and a skirt wall runs down to about 0.9 in above the grass, with a gold guard lip on the bottom edge. It keeps grass, dirt and water off his underside and gets the dirt off the tracks before it reaches him. The blade (about 11 in) sits inside, about 0.5 in up from the lip.
+- **Cleaning out:** drain slots in the front and back of the skirt, and the whole shroud comes off with his inner shell, so it can be hosed out (see Washing himself).
 - **Cut height:** about 2.5 in at the 5.6 in port height. He sets it by raising or lowering his body on the track pods (about 1.5–3.5 in).
 - **Mowing:** the tracks drive him in stripes; the trimmer on his rear port does the edges he can't reach.
 - **Safety, all required before it spins:** the blade stops in under 3 seconds (motor brake) if he's lifted, tilted past 20°, the deck touches something, or his camera sees a person, pet or toy within about 6 ft. It never runs during a swap, on the dock, or indoors. A rain sensor parks him.
 - **Blade:** bought steel mower blade or printed plastic swing blades (safer, they fold back on a hit). To be decided.
 
 - **Deck and driveway:** tracks for grip on wet boards and concrete; sprays, then scrubs.
+
+## Washing himself
+
+After garden or deck day he washes before he goes back inside. In the 3D view this is the **Wash bay** button.
+
+1. He parks on the **wash tray**, a shallow tray about 34 in square with a drain grate. It's part of the outdoor dock or it sits by the back door. It drains outside, or into a bucket.
+2. One tower arm takes the **spray wand** and rinses his shell, the tools on his ports, and inside the belly shroud through its drain slots, while he runs his tracks in place to shake the mud off.
+3. The scrub brush module or his wheel-hand pads scrub what the rinse doesn't get.
+4. At the parts rack, the dirty modules get rinsed in their cradles before they're put away.
+5. He dries with his vacuum fan blowing out, then wipes his face screen and camera with a pad.
+
+**Water:** from his own clean-water tank, or a garden hose on the wash tray. About 1 gallon per wash (to be tested).
+
+**Sealing:** every port is sealed when locked, and an empty port gets a cap. The pogo pins are only live when a module is locked in. The shell, face and vents need to be rated for spray (IPX5 target). Electronics stay in sealed boxes inside the inner shell.
+
+**Indoors:** he never sprays indoors. Inside, he wipes himself with a damp pad held in a hand.
 
 ## How he swaps
 
@@ -74,7 +91,8 @@ The garden inner shell carries a blade motor, and a guarded deck drops out the b
 ## Still to design
 
 - Wheel pod, caster, track pod, weed hand, trimmer, brush and sprayer modules (CAD, motors, part numbers)
-- Mower deck, blade motor and blade brake
+- Mower deck with full belly shroud, blade motor and blade brake
+- Wash tray, spray wand, and spray-proof sealing (IPX5 target)
 - Inner shells: shared mounting rails and connectors
 - Parts rack and the inner-shell arm on the dock
 - Limb port rev B (powered collar) CAD

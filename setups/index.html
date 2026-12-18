@@ -60,12 +60,15 @@ const SETUPS={
   job:'Low and quick, for big open floors and under couches. Two big wheel pods drive him; four casters keep him level. No stairs in this setup.',
   inner:'Inner shell: bigger dust bin and a wide mop pad. Rings stay tucked.'},
  garden:{name:'Garden day',py:5.6,ground:'grass',top:['spread','arm'],ports:['weed','track','cap','trim','track','cap'],
-  belly:true,job:'Tracks on the sides for grass and dirt, a mower deck under his belly, a weed-picking hand in front, a string trimmer in back for the edges.',
-  inner:'Inner shell: mower blade motor and deck (drops out the bottom), debris bin for weeds, sealed vents, bigger battery.'},
+  belly:true,job:'Tracks on the sides for grass and dirt, a mower deck with a shroud that covers his whole belly, a weed-picking hand in front, a string trimmer in back for the edges.',
+  inner:'Inner shell: mower blade motor, and the deck and belly shroud that drop out the bottom, debris bin for weeds, sealed vents, bigger battery.'},
  deck:{name:'Deck and driveway',py:5.6,ground:'deck',top:['blow','tcap'],ports:['brush','track','cap','cap','track','spray'],
   job:'Tracks for grip on wet boards and concrete, a spray nozzle and a scrub brush in front.',
   inner:'Inner shell: big clean-water tank and a dirty-water tank, sealed vents.'}};
-const ORDER=['home','bed','floors','garden','deck'];
+SETUPS.wash={name:'Wash bay',py:5.6,ground:'wash',belly:true,top:['tcap','armwash'],ports:['weed','track','cap','trim','track','cap'],
+  job:'After garden or deck day he washes himself before going inside. He parks on the wash tray, a tower arm takes the spray wand and rinses his shell, tracks, tools and the inside of the shroud while he turns the tracks in place. Then he air-dries with his fan.',
+  inner:'Uses his own clean-water tank; the tray drains the dirty water outside. All ports are sealed when locked, and empty ports get caps.'};
+const ORDER=['home','bed','floors','garden','deck','wash'];
 
 // ---------- scene ----------
 const cv=document.getElementById('c');
@@ -103,6 +106,10 @@ grounds.grass=new THREE.Group();{const f=new THREE.Mesh(new THREE.PlaneGeometry(
 grounds.deck=new THREE.Group();{const f=new THREE.Mesh(new THREE.PlaneGeometry(400,400),M(0x9c7a58,{roughness:.8}));f.rotation.x=-Math.PI/2;f.receiveShadow=true;grounds.deck.add(f);
  for(let i=-70;i<=70;i++){const l=new THREE.Mesh(new THREE.PlaneGeometry(0.25,400),M(0x5e4632));l.rotation.x=-Math.PI/2;l.position.set(i*5.5,0.02,0);grounds.deck.add(l)}
  const wet=new THREE.Mesh(new THREE.CircleGeometry(16,40),new THREE.MeshStandardMaterial({color:0x6d5640,roughness:.15,transparent:true,opacity:.55}));wet.rotation.x=-Math.PI/2;wet.position.set(0,0.04,10);grounds.deck.add(wet)}
+grounds.wash=new THREE.Group();{const f=new THREE.Mesh(new THREE.PlaneGeometry(400,400),M(0x9da3a6,{roughness:.9}));f.rotation.x=-Math.PI/2;f.receiveShadow=true;grounds.wash.add(f);
+ const tray=slab(34,34,6,0.6,M(0x5b6166,{roughness:.5}),0.3);tray.position.y=0;grounds.wash.add(tray);
+ const water=new THREE.Mesh(new THREE.ShapeGeometry(sq(32,32,5.5),16),new THREE.MeshStandardMaterial({color:0x8fb8d6,roughness:.1,transparent:true,opacity:.5}));water.rotation.x=-Math.PI/2;water.position.y=0.95;grounds.wash.add(water);
+ for(let k=0;k<7;k++)mesh(new THREE.BoxGeometry(0.4,0.2,6),M(0x2a2d30),[-15+k*0.9,0.98,-13],grounds.wash)}  // drain grate
 Object.values(grounds).forEach(g=>{g.visible=false;scene.add(g)});
 
 // king bed (bed day only): 76 in wide side, 80 in long, 7 in under the frame
@@ -184,19 +191,28 @@ B.spray=py=>{const g=new THREE.Group();plug(g);mesh(new THREE.BoxGeometry(1.4,1.
  const cone=new THREE.Mesh(new THREE.ConeGeometry(2.4,4.4,24,1,true),new THREE.MeshBasicMaterial({color:0x9fd2ff,transparent:true,opacity:.35,side:THREE.DoubleSide,depthWrite:false}));
  cone.position.set(10.4,-py+1.4,0);cone.rotation.z=0.7;g.add(cone);g.userData.cone=cone;return g};
 
-// mower deck (garden inner shell): 12 in guarded deck under his belly, blade cuts at about 2.5 in
+// mower deck + belly shroud (garden inner shell): covers his whole underside to keep dirt off; blade cuts at about 2.5 in
 const mower=new THREE.Group();body.add(mower);mower.visible=false;
-{const skirt=mesh(new THREE.CylinderGeometry(6.2,6.4,1.9,40,1,true),M(0x2f3134,{side:THREE.DoubleSide}),[0,-1.45,0],mower);
- mesh(new THREE.CylinderGeometry(6.2,6.2,0.3,40),M(0x2f3134),[0,-0.5,0],mower);
- mesh(new THREE.TorusGeometry(6.3,0.18,8,40),gold,[0,-2.4,0],mower).rotation.x=Math.PI/2;
+{const ring=sq(14.0,14.0,4.8);ring.holes.push((()=>{const h=sq(13.2,13.2,4.4);return new THREE.Path(h.getPoints(24).reverse())})());
+ const sg=new THREE.ExtrudeGeometry(ring,{depth:2.1,bevelEnabled:false,curveSegments:20});sg.rotateX(-Math.PI/2);
+ const skirt=new THREE.Mesh(sg,M(0x2f3134,{roughness:.6}));skirt.position.y=-2.4;skirt.castShadow=true;mower.add(skirt);   // shroud wall, from his shell down to 0.9 in off the grass
+ const pan=slab(13.4,13.4,4.5,0.25,M(0x2f3134),0);pan.position.y=-0.55;mower.add(pan);                                    // belly pan
+ const lip=new THREE.ExtrudeGeometry((()=>{const r=sq(14.2,14.2,4.9);r.holes.push(new THREE.Path(sq(13.9,13.9,4.7).getPoints(24).reverse()));return r})(),{depth:0.3,bevelEnabled:false,curveSegments:20});
+ lip.rotateX(-Math.PI/2);const L=new THREE.Mesh(lip,gold);L.position.y=-2.45;mower.add(L);                                // gold guard lip
+ for(let k=0;k<4;k++){const d=mesh(new THREE.BoxGeometry(1.6,0.3,0.5),M(0x15161a),[(k-1.5)*2.4,-2.3,7.05],mower)}            // drain slots for washing out
  mesh(new THREE.CylinderGeometry(1.2,1.2,0.8,20),grey,[0,-0.9,0],mower);
- const blade=new THREE.Group();blade.position.y=-2.0;mower.add(blade);mesh(new THREE.BoxGeometry(11,0.12,1.2),M(0xd8d8d8,{metalness:.8,roughness:.25}),[0,0,0],blade);
+ const blade=new THREE.Group();blade.position.y=-1.9;mower.add(blade);mesh(new THREE.BoxGeometry(11,0.12,1.2),M(0xd8d8d8,{metalness:.8,roughness:.25}),[0,0,0],blade);
  mesh(new THREE.CylinderGeometry(0.5,0.5,0.3,14),gold,[0,0.05,0],blade);mower.userData.blade=blade}
 function setBelly(s){mower.visible=!!s.belly}
 
 B.tcap=B.cap;
 B.arm=()=>{const g=new THREE.Group();plug(g);mesh(new THREE.SphereGeometry(0.9,16,12),gold,[1.0,0,0],g);tube([1.0,0,0],[1.0,0,7.4],0.55,white,g);
  mesh(new THREE.SphereGeometry(0.62,14,10),gold,[1.0,0,7.6],g);return g};   // folded tower arm lying in its groove
+B.armwash=()=>{const g=new THREE.Group();plug(g);mesh(new THREE.SphereGeometry(0.9,16,12),gold,[1.0,0,0],g);
+ const sw=new THREE.Group();g.add(sw);tube([1.0,0,0],[7.5,0.5,0],0.55,white,sw);tube([7.5,0.5,0],[6.5,8.5,0],0.5,white,sw);mesh(new THREE.SphereGeometry(0.7,14,10),gold,[6.5,8.5,0],sw);
+ tube([6.5,8.5,0],[3.5,10.5,0],0.3,grey,sw);const nz=mesh(new THREE.CylinderGeometry(0.25,0.5,1.2,14),gold,[3.1,10.8,0],sw);nz.rotation.z=0.6;
+ const cone=new THREE.Mesh(new THREE.ConeGeometry(2.6,7.5,24,1,true),new THREE.MeshBasicMaterial({color:0x9fd2ff,transparent:true,opacity:.35,side:THREE.DoubleSide,depthWrite:false}));
+ cone.position.set(-0.3,8.6,0);cone.rotation.z=-0.9;sw.add(cone);g.userData.cone=cone;g.userData.sweep=sw;return g};
 B.blow=()=>{const g=new THREE.Group();plug(g);tube([0.6,0,0],[4.5,0,0],0.7,white,g);tube([4.5,0,0],[2.6,0,9.5],0.55,white,g);
  const n=mesh(new THREE.CylinderGeometry(0.55,1.0,1.6,18),gold,[2.3,0,10.6],g);n.rotation.x=Math.PI/2+0.2;
  const cone=new THREE.Mesh(new THREE.ConeGeometry(2.4,7,24,1,true),new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:.18,side:THREE.DoubleSide,depthWrite:false}));
@@ -242,11 +258,11 @@ function frame(now){const dt=Math.min(.05,(now-last)/1000);last=now;t+=dt;
  const busy=!!swap;off+=dt*(busy?0:3);
  slots.forEach(g=>{if(!g)return;const U=g.userData;
   if(U.track)placeLugs(U.track,off);if(U.roll&&!busy)U.roll.forEach(w=>w.rotation.x-=dt*1.2);
-  if(U.spinX)U.spinX.forEach(h=>h.rotation.x+=dt*12);if(U.spinY)U.spinY.forEach(h=>h.rotation.y+=dt*(U.type==='trim'?40:6));
+  if(U.sweep&&!busy)U.sweep.rotation.x=Math.sin(t*0.8)*0.9;if(U.spinX)U.spinX.forEach(h=>h.rotation.x+=dt*12);if(U.spinY)U.spinY.forEach(h=>h.rotation.y+=dt*(U.type==='trim'?40:6));
   if(U.claw){const c=(t%3)/3,close=c<0.35?0:c<0.5?(c-0.35)/0.15:c<0.8?1:1-(c-0.8)/0.2;U.claw.fingers.forEach(k=>k.rotation.z=-0.6+close*0.7);
    const lift=c>0.5&&c<0.85?(c-0.5)/0.35*2.2:0;U.claw.weed.position.y=-U.claw.py+1.0+lift;U.claw.weed.visible=!(c>0.85&&c<0.98);g.position.y=0}
   if(U.cone)U.cone.material.opacity=busy?0:0.25+0.12*Math.sin(t*18)});
- if(mower.visible&&!busy)mower.userData.blade.rotation.y+=dt*45;
+ if(mower.visible&&!busy&&cur!=='wash')mower.userData.blade.rotation.y+=dt*45;
  body.position.y=busy?0:Math.sin(t*2.2)*0.06;
  const blinkOn=(t%4.3)<0.16;fc.userData.eyes.children.forEach(d=>d.visible=!blinkOn||d.userData.v>0.6);
  ctl.update();R.render(scene,cam);requestAnimationFrame(frame)}
