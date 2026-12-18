@@ -56,13 +56,14 @@ def worm():
     return m.rotate((0, 90, 0))                                         # axis along x, thread centered at 0
 
 PIN_X = (-(THREAD_L / 2 + 7), 0.0, THREAD_L / 2 + 6.5)                  # alignment pins: journal, thread core, journal
+PIN_HOLE = 1.75 + HOLE + 0.25   # 2.2 mm: v2's 1.95 mm holes printed too tight for filament and had to be drilled out
 def worm_halves():
     """The worm split along its axis into two halves that print flat-face down with no supports
     (the first test printed the whole worm on its side and the threads underneath had nothing to sit on).
     Glue the halves with CA, lined up by three 1.75 mm filament pins, each 0.43 in (11 mm) long."""
     w = worm()
     for x in PIN_X:
-        w -= Manifold.cylinder(12, (1.75 + HOLE) / 2).translate((x, 0, -6))
+        w -= Manifold.cylinder(12, PIN_HOLE / 2).translate((x, 0, -6))
     top = w.trim_by_plane((0, 0, 1), 0)                                 # z >= 0, cut face at z = 0
     bot = w.trim_by_plane((0, 0, -1), 0).rotate((180, 0, 0))            # flipped so its cut face is down too
     return top, bot
@@ -146,9 +147,12 @@ for k, m in parts.items():
     export(stamp(("leg/" if k.endswith("TPU") else "arm/") + k, m), f"stl/test3_{k}.stl", "TPU" if k.endswith("TPU") else "PETG")
     b = np.array(m.bounding_box()); print(k, "vol cm3 %.1f" % (m.volume() / 1000), "size", np.round(b[3:] - b[:3], 1))
 petg = (stamp("arm/arm_base", parts["arm_base"]).translate((0, 45, 0)) + stamp("arm/arm_wheel", parts["arm_wheel"]).translate((-62, -28, 0))
-        + stamp("arm/arm_worm_top", parts["arm_worm_top"]).translate((-20, -68, 0)) + stamp("arm/arm_worm_bottom", parts["arm_worm_bottom"]).translate((-20, -90, 0))
+        + stamp("arm/arm_worm_top", parts["arm_worm_top"]).translate((-20, -60, 0)) + stamp("arm/arm_worm_bottom", parts["arm_worm_bottom"]).translate((-20, -100, 0))   # 40 mm apart: the 1.2 in flanges no longer touch
         + stamp("arm/arm_pin", parts["arm_pin"]).translate((62, -60, 0)) + stamp("arm/arm_spacer", parts["arm_spacer"]).translate((62, -85, 0)))
+_b = petg.bounding_box(); petg = petg.translate((-(_b[0] + _b[3]) / 2, -(_b[1] + _b[4]) / 2, 0))   # center the plate on the bed
 export(petg, "stl/test3_arm_PETG.stl", "PETG", center=False)
 export(stamp("leg/pad_cap_TPU", parts["pad_cap_TPU"]), "stl/test3_pad_cap_TPU.stl", "TPU")
 print("stamped:", STAMPED)
 print("plate", np.round(np.array(petg.bounding_box()), 1))
+quick = parts["arm_worm_top"].translate((0, 20, 0)) + parts["arm_worm_bottom"].translate((0, -20, 0))   # just the worm halves, unstamped, for a fast reprint
+export(quick, "stl/test3_arm_worm_halves_quick.stl", "PETG")

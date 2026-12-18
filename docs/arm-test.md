@@ -2,6 +2,8 @@
 
 ## Worm drive test (`gcode/SK_ARM_WORM_TEST.gcode`, PETG, about 7.4 h)
 
+**v2.1 (Dec 18, 2026):** v2 printed well, but the pin holes came out too small for filament and had to be drilled, and the two worm halves printed with their flanges touching. Now the pin holes are 0.087 in (2.2 mm) so filament slides in, and the halves sit 1.6 in apart on the plate. `SK_ARM_WORM_HALVES_QUICK` reprints just the two halves in about 53 min.
+
 **v2 (Dec 17, 2026):** the first try failed because the worm printed on its side (see the build log). Now every part prints flat with no supports.
 The shoulder of each tower arm lifts through a 20:1 worm drive. This test proves the printed gears mesh, turn smoothly and **self-lock**, so a plate can't drop if power cuts.
 
@@ -13,7 +15,7 @@ The shoulder of each tower arm lifts through a 20:1 worm drive. This test proves
 - **Snap pin:** the wheel's axle, so no bolt is needed.
 
 **Assemble:**
-1. **Glue the worm:** cut 3 pieces of 1.75 mm filament, each 0.43 in (11 mm) long. Push them into the holes in one half, put a thin line of CA (super) glue on the cut face, press the other half on so the threads line up, and hold for a minute. Let it cure 10 minutes. Sand off any glue squeeze-out on the threads.
+1. **Glue the worm:** if the pin holes are too tight (v2 prints), drill them out by hand with a 5/64 in bit, about 1/4 in deep into each half (tape on the bit as a depth stop). Then cut 3 pieces of 1.75 mm filament, each 0.43 in (11 mm) long. Push them into the holes in one half, put a thin line of CA (super) glue on the cut face, press the other half on so the threads line up, and hold for a minute. Let it cure 10 minutes. Sand off any glue squeeze-out on the threads.
 2. Press the worm's two shafts straight down into the bearing blocks until they snap in.
 3. Set the wheel between the two walls so its teeth rest in the worm's thread, with the spacer ring on its flat side.
 4. Push the snap pin through the walls, wheel and spacer until its tip clicks out the far side.
