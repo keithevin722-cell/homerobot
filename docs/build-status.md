@@ -18,17 +18,19 @@ Where every part stands, as of Dec 17, 2026. Update this page as parts print, fi
 - [x] `C-DK401` Dock port test, COMET side (PETG), printed Dec 13
 - [x] `C-DK402` Dock port test, dock side (PETG), printed Dec 13
 
-Assembly is waiting on: `C-LG103` tibia (not printed yet), plus the servos, wheel motor and servo driver (bought parts, see section 4).
+- [x] Arm gear test v2 (`SK_ARM_WORM_TEST`): `C-AR201` base, `C-AR202` / `C-AR203` worm halves, `C-AR204` wheel, `C-AR205` spacer, `C-AR206` pin, printed Dec 18. Next: glue the worm halves and assemble ([arm-test.md](arm-test.md))
+
+Test leg assembly is waiting on: `C-LG103` tibia (not printed yet), plus the servos, wheel motor and servo driver (bought parts, see section 4).
 
 ## 2. Printing now
 
-- [ ] Arm gear test v2 (`SK_ARM_WORM_TEST`): `C-AR201` base, `C-AR202` / `C-AR203` worm halves, `C-AR204` wheel, `C-AR205` spacer, `C-AR206` pin. After printing: glue the worm halves on 3 filament pins, then assemble ([arm-test.md](arm-test.md))
+- Nothing printing. Next print: limb port test rev A.
 
 ## 3. Designed, G-code ready, not printed (or not confirmed)
 
 - [ ] `C-LG103` Test leg tibia (`SK_TIBIA`, 1.7 h)
 - [ ] `C-LG106` Wheel pad cap, TPU (`SK_PAD_CAP_TPU`)
-- [ ] Limb port test rev A (`SK_LIMB_PORT_TEST`, 6.3 h): `S-LP101` socket, `S-LP102` plug, `S-LP103` cap, `S-LP104` lock pin. **Next print after the arm test**
+- [ ] Limb port test rev A (`SK_LIMB_PORT_TEST`, 6.3 h): `S-LP101` socket, `S-LP102` plug, `S-LP103` cap, `S-LP104` lock pin. **Next print**
 - [ ] Valve test, TPU seals (`SK_VALVE_TEST_TPU`): was printing Dec 13, result not logged yet
 - [ ] Valve test, PETG parts (`SK_VALVE_TEST_PETG`, 8.0 h): `C-VT301`–`C-VT312`
 - [ ] `C-DK403` Dock nozzle face ring, TPU (`SK_DOCK_PORT_TPU`)

@@ -20,3 +20,9 @@ Next on the printer: the TPU seals for the valve test (`SK_VALVE_TEST_TPU`).
 The base, bearing blocks and snap pin printed fine. The worm was laid on its side, so the threads underneath had nothing to print on and turned to spaghetti; the nozzle then dragged the mess into the other parts. The wheel's hub also stuck out below the teeth, which left the teeth and lever starting in mid-air.
 
 Fixed in v2 (`SK_ARM_WORM_TEST`, reprint): the worm now prints as two halves, cut face down, glued and lined up with 3 filament pins; the wheel's hub is on one side only so it prints flat (a loose spacer ring makes up the rest); the axle walls are thicker (0.24 in) with gussets. Everything prints flat with no supports.
+
+## Dec 18, 2026: arm gear test v2 printed
+![Arm gear test v2 on the bed: two worm halves, the 20-tooth wheel with its lever, the base with its axle walls, the spacer ring and the snap pin](photos/2026-12-18-arm-test-v2.jpg)
+
+The v2 fixes worked. The worm halves printed cut face down with clean threads and pin holes, the wheel's teeth came out sharp because the hub is only on one side, and the thicker axle walls with gussets printed standing up with no sagging. Light stringing only. The two worm halves printed with their crank flanges touching, so they may need a knife to separate. Next: glue the worm halves on filament pins and assemble ([arm-test.md](arm-test.md)).
+
