@@ -2,7 +2,7 @@
 
 Everything on hand for COMET: filament, electronics, tools and printed parts. The same list is the Inventory tab of the [parts list](COMET_parts_list.xlsx). Tell Claude what you buy, print, use up or scrap, and it gets updated here.
 
-**Summary:** 2 sealed, 3 unknown, 5 on hand, 1 in use, 7 assembled, 1 printing, 1 scrap.
+**Summary:** 2 sealed, 2 in use, 2 unknown, 5 on hand, 7 assembled, 1 printing, 1 scrap.
 
 ## Filament
 
@@ -10,7 +10,7 @@ Everything on hand for COMET: filament, electronics, tools and printed parts. Th
 |---|---|---|---|---|---|
 | Inland PETG+ white, 1 kg spool | `C-B0006` | 3 spools | Sealed | Micro Center, $13.99 each. Prints with our PETG settings (240°C, 80°C bed). | 2026-12-18 |
 | Inland TPU black, 1 kg spool | `C-B0007` | 1 spool | Sealed | Micro Center, $24.99. Our TPU G-code prints at 225°C. | 2026-12-18 |
-| White PETG spool on the printer | `C-B0006` | 1 spool | Unknown | In use for all prints so far. Brand and how much is left: confirm. |  |
+| Creality CR-PETG white, 1 kg spool (on the printer) | `C-B0006` | 1 spool | In use | Box says 230–250°C. About a third to half left judging by the spool window (roughly 300–500 g); weigh it for an exact number. |  |
 | Black TPU spool (tires, seals) | `C-B0007` | 1 spool | Unknown | Used for the tire and valve seals. How much is left: confirm. |  |
 
 ## Electronics
@@ -61,7 +61,6 @@ Everything on hand for COMET: filament, electronics, tools and printed parts. Th
 
 ## To confirm
 
-- White PETG spool on the printer
 - Black TPU spool (tires, seals)
 - Valve test TPU parts: wiper, pinch tube, duckbill, 2 seal rings
 - Worm halves, v2.1 quick print (PETG)

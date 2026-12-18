@@ -4,7 +4,7 @@ INVENTORY = [
  # (category, item, part #, qty, unit, status, notes, date)
  ("Filament", "Inland PETG+ white, 1 kg spool", "C-B0006", 3, "spool", "Sealed", "Micro Center, $13.99 each. Prints with our PETG settings (240°C, 80°C bed).", "2026-12-18"),
  ("Filament", "Inland TPU black, 1 kg spool", "C-B0007", 1, "spool", "Sealed", "Micro Center, $24.99. Our TPU G-code prints at 225°C.", "2026-12-18"),
- ("Filament", "White PETG spool on the printer", "C-B0006", 1, "spool", "Unknown", "In use for all prints so far. Brand and how much is left: confirm.", ""),
+ ("Filament", "Creality CR-PETG white, 1 kg spool (on the printer)", "C-B0006", 1, "spool", "In use", "Box says 230–250°C. About a third to half left judging by the spool window (roughly 300–500 g); weigh it for an exact number.", ""),
  ("Filament", "Black TPU spool (tires, seals)", "C-B0007", 1, "spool", "Unknown", "Used for the tire and valve seals. How much is left: confirm.", ""),
  ("Electronics", "Adafruit DRV8833 motor driver", "C-B0004", 1, "each", "On hand", "Micro Center, $5.99. Header pins not soldered yet. For the test leg wheel motor.", "2026-12-18"),
  ("Tools", "Creality CR-6 SE 3D printer", "", 1, "each", "In use", "Bed 235 × 235 mm (9.25 in). Hotend re-secured Dec 13.", ""),
