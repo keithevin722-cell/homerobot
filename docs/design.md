@@ -32,8 +32,9 @@ Comet cleans every floor in the house, not just the stairs: all rooms, hallways,
 
 ## Limb layout v6 + tower arm (current)
 - **Six identical limbs, all on the base:** mounted evenly around the bottom ring, 60° apart, all at the same height. Each folds flat into its own fitted pocket in the ring and tucks under in shell mode. No limbs ride on the rings, so nothing has to route through moving parts.
-- **Any limb can be a leg or an arm.** The controller assigns roles: drive on wheels, walk, brace, or hold a tool. He can scuttle in any direction without turning, and on stairs he always keeps at least three feet planted.
+- **Any limb can be a leg or an arm.** The controller assigns roles: drive on wheels, walk, brace, or hold a tool. He can scuttle in any direction without turning, and on stairs he always keeps at least four feet planted going down (three going up), rests his belly shroud on the step while he moves a leg, and settles onto his belly if the power cuts ([strength.md](strength.md)).
 - Each limb: hip yaw + pitch, knee, wrist, telescoping forearm, and a wheel-hand (below).
+  - **Strong enough for stairs, fully loaded (about 22 lb):** the hip pitch runs through a **5:1 GT2 belt** (124 lb·in) and the knee through a **3:1 belt** (74 lb·in), both on 608 ball bearings and 8 mm steel axles. Hip yaw and wrist stay direct. Each femur and tibia has a **1/2 in aluminum tube** inside, and the printed parts clamp onto it. The tube can carry the leg's air channel inside. The full math is in [strength.md](strength.md).
 - **Tower arms (counters, tables, dishes): a matched pair.** Two identical articulated arms fold flat into grooves on the left and right of the top deck (like desk lamps folding down), with the sensor dome and control panel between them, and rise with the rings.
   - **Why two:** one hand holds a plate or glass while the other wipes, sprays or scrubs it; one holds the dishwasher rack or door while the other loads; both hands together lift about 4 lb (a stack of plates, a pot, a full tray); each hand carries its own item, so a table takes about half the trips. When only one hand is needed, the other stays folded.
   - **No collisions:** the arms share one workspace map, and the planner keeps their links apart and hands over items hand to hand when needed.
@@ -51,13 +52,13 @@ Comet cleans every floor in the house, not just the stairs: all rooms, hallways,
 
     | Joint | Drive | Holds (continuous, about) |
     |---|---|---|
-    | Shoulder lift | STS3215 through a 20:1 worm drive (steel worm, printed wheel) | ~1,100 oz·in; the worm is self-locking, so a plate can't drop if power cuts |
+    | Shoulder lift | STS3215 through a 20:1 worm drive (steel worm, printed wheel) | ~1,100 oz·in; the worm is self-locking, so a plate can't drop if power cuts. A flanged ball bearing (F608ZZ) at each end of the worm takes the ~105 lb sideways push, so the servo only turns it |
     | Shoulder swivel | STS3215 through a 3:1 belt | ~400 oz·in |
     | Elbow | STS3215 through a 4:1 belt | ~550 oz·in (needs ~530) |
     | Wrist tilt | STS3215, direct | ~140 oz·in (needs ~100) |
     | Wrist twist | STS3215, direct | keeps glasses level |
     | Fingers | standard-size 20 kg·cm (280 oz·in) digital servo in the wrist housing, pulling the tendons | firm grip on a glass |
-  - **Stiffer arm:** the upper arm and the telescoping forearm stages use carbon-fiber tubes with printed PETG joints, so the arm doesn't sag under a plate. The forearm stays retracted when lifting anything over 1 lb.
+  - **Stiffer arm:** the upper arm is a 1/2 in aluminum tube and the telescoping forearm stages are carbon-fiber tubes, with printed PETG joints, so the arm doesn't sag under a plate. The forearm stays retracted when lifting anything over 1 lb.
   - **How he grips:**
     - **Plates:** the palm suction cup lifts a plate from its flat top, then the fingers pinch the rim.
     - **Glasses and mugs:** the fingers wrap around the body. The wrist twist keeps it level so drips don't spill.
@@ -167,7 +168,7 @@ Design envelope (covers US code stairs plus older and steeper homes):
 Per step: measure rise/run/nosing → plan foot placement → step → verify with the IMU → clean the tread → next.
 For an unknown or out-of-range step, he stops, alerts the app, and does not attempt it.
 
-Footprint: the body never needs to sit on a single tread. Comet stands on his legs (body about 4.3 in above the steps) with his feet spread across the two steps below the one he's cleaning, so the ~13.4 in (34 cm) shell is fine.
+Footprint: the body never needs to sit on a single tread. Comet stands on his legs (body about 2 in above the steps on stairs, so any drop is short) with his feet spread across the two steps below the one he's cleaning, so the ~13.4 in (34 cm) shell is fine.
 
 ### Stair cleaning method: work from the step below
 1. Climb to the top without cleaning (or start at the top landing).
@@ -271,7 +272,7 @@ Comet tucks into one smooth, closed box: limbs fold under, the tower arm lies fl
 - Full design: `docs/dock.md`. 3D: "Dock demo" in `app/comet3d.html`.
 
 ## Targets
-- Total mass about 3.5–4 kg with a full water tank (to be re-checked for six limbs + tower arm)
+- Total mass about 22 lb (10 kg) fully loaded, from the weight budget in [strength.md](strength.md) (the old 3.5–4 kg target was set before six limbs and two tower arms). Weigh the real parts as they arrive.
 - Step time 30–60 s; floor speed ~1 ft/s
 
 ## Design history (superseded)
