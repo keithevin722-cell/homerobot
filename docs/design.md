@@ -2,7 +2,7 @@
 
 Build rules: every part is sized for after it cools, snaps together wherever possible, and carries its air and water channels inside the structure, with TPU seal rings between segments (`docs/fits.md`).
 
-Current design at a glance: a glossy white soft-square body on 4 telescoping rings, six identical wheel-hand limbs around the base, a tower arm that folds into the top deck, a black screen face with two LED dot eyes, and a smoked-glass lidar dome. 3D model: `app/comet3d.html`. Looks and personality: `docs/character.md`.
+Current design at a glance: a glossy white soft-square body on 4 telescoping rings, six identical wheel-hand limbs around the base, two tower arms that fold into the top deck (and pop out of two top ports), a black screen face with two LED dot eyes, and a smoked-glass lidar dome. 3D model: `app/comet3d.html`. Looks and personality: `docs/character.md`.
 
 ## Scope: whole home
 Comet cleans every floor in the house, not just the stairs: all rooms, hallways, under furniture, and the stairs between floors. He also wipes counters and tables, picks up papers, and puts pet toys away.
@@ -85,7 +85,7 @@ COMET keeps one body and one personality and changes his parts for the job. Ever
   3. He turns to the cradle with the new module, pushes the port onto it, and the collar locks.
   4. The servo bus reads the new module's ID, and he checks it moves before he drives off.
   He swaps one port at a time and never lifts a leg he needs for balance. For a full change (legs off, tracks on) he works in an order that always leaves him standing on at least 4 supports, or he sits on the rack's support pad while the side ports change.
-- **Garden setup (example):** track pods in the two side ports, a weed-picking hand in front, a string trimmer or leaf rake in back, debris bin inside. Yard tools have guards and stop if anything comes close.
+- **Setups (full list in [setups.md](setups.md), 3D at `setups/index.html`):** Home, Bed day, Floors only, Garden day (tracks, mower deck with full belly shroud, weed hand, trimmer, spreader on top), Deck and driveway (tracks, spray nozzle, scrub brush, leaf blower on top), Snow day (mini snowblower across both front ports), Light snow (two arms holding a spinning sweeper brush), and Wash bay (he rinses himself off after yard work). Yard and snow tools have guards and stop if anything comes close.
 
 ## Long-reach wand (under beds, ceiling corners)
 - **Why:** a king bed is 76 in deep, so its middle is 38 in in from the side; a queen's is 30 in. His leg reaches only about 10 in past his body. An 8 ft ceiling is 96 in; he reaches about 40 in high.

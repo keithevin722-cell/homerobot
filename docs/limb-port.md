@@ -7,19 +7,24 @@
 | Wheel-hand leg | Any port | Home, Bed day (6) |
 | Wheel pod (big wheel on a short stub) | Side ports, 90° and 270° | Floors only (2) |
 | Caster | Any port | Floors only (4) |
-| Track pod (own bigger motor) | Side ports, 90° and 270° | Garden day, Deck and driveway (2) |
+| Track pod (own bigger motor) | Side ports, 90° and 270° | Garden day, Deck and driveway, Snow day, Light snow, Wash bay (2) |
 | Weed-picking hand | Front ports | Garden day |
 | String trimmer | Rear ports | Garden day |
 | Scrub brush, spray nozzle | Front ports | Deck and driveway |
 | Outrigger stub | Any port | Extra footing on slopes |
-| Tower arm | Top ports | Home, Bed day (2), Garden day (1) |
+| Tower arm | Top ports | Home, Bed day (2); Garden day, Snow day, Light snow, Wash bay (1) |
 | Leaf blower nozzle | Top ports | Deck and driveway |
-| Seed and fertilizer spreader | Top ports | Garden day |
+| Seed and fertilizer spreader | Top ports | Garden day; Snow day and Light snow (loaded with ice melt) |
+| Mini snowblower (two-port module) | Both front ports, 30° and 330° | Snow day |
+| Snow sweeper, 2 arms + spinning brush (two-port module) | Both front ports, 30° and 330° | Light snow |
+| Scrub brush (rear) | Rear ports | Snow day, Light snow |
 | Blank cap | Any unused port | All |
 
 ## Where the ports are
 
 COMET's six ports sit evenly around the bottom ring at 30°, 90°, 150°, 210°, 270° and 330° (0° = straight ahead), all at one height. The ports at **90° and 270°** point straight out the left and right sides, so a track pod there runs front to back.
+
+**Two-port modules:** the snowblower and the snow sweeper lock into both front ports at once, so wide tools sit centered in front of him and both ports share the load and power.
 
 **Top ports:** two more of the same port face up at the back of the top deck, 4.4 in apart. The tower arms plug in there and fold forward into their grooves, so they pop out like any other module. Same lugs, pins and bolts as the bottom ports, so a top tool could go on a bottom port and the other way around.
 

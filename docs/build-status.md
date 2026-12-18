@@ -51,7 +51,7 @@ Assembly is waiting on: `C-LG103` tibia (not printed yet), plus the servos, whee
 **Body**
 - [ ] Squircle outer shell, 4 telescoping rings and winch
 - [ ] Face screen and eye module, light lines, gold pinstripe and nameplate
-- [ ] Inner shells (Home, Floors only, Garden, Deck) and their mounting rails
+- [ ] Inner shells (Home, Floors only, Garden with mower deck, Deck, Snow) and their mounting rails
 
 **Limbs**
 - [ ] Full leg: telescoping forearm (+6–8 in), wrist, wheel-hand fingers (grab mode)
