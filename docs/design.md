@@ -122,6 +122,22 @@ Each limb ends in a **wheel-hand**: a motorized wheel that flips up and tucks be
 - The stages retract fully before walking, stepping or shell mode (firmware interlock).
 - **First test:** print a pinch-valve + duct test coupon and check that it holds vacuum before printing whole limbs.
 
+## Sense of touch and weight (wheel-hands and tower arm hands)
+
+COMET can feel how hard he's gripping and how heavy something is, in all 8 hands (6 wheel-hands + 2 tower arm hands).
+
+- **Fingertip touch:** a thin force-sensitive pad (FSR, 1/2 in round) under the soft TPU pad of every fingertip: 4 per hand, 32 in all. He feels contact the moment a finger touches, and how hard each finger is pressing.
+- **Hand sensor board:** a tiny board (Seeed XIAO RP2040) in each hand reads its 4 fingertips and talks on the servo bus like one more servo, so it needs no extra wires through the limb port. It sends him the 4 finger forces many times a second.
+- **Weight in the tower arms:** a small load cell (5 kg / 11 lb) in each tower arm wrist weighs whatever the hand holds. This matters because the arm's worm gear holds weight on its own, so the motor feels almost nothing while the arm is still. The load cell weighs it anyway: lifting, holding or carrying.
+- **Weight in the legs:** the STS3215 servos report their load. When a wheel-hand lifts something, he compares the joint loads before and after to estimate its weight. His tilt sensor and the other legs' loads confirm it.
+
+What he does with it:
+- **Gentle grip:** he squeezes just enough. Fragile things (an egg, a glass, a toy) get a light grip; a pot gets a firm one. He learns how hard to grip each object he recognizes.
+- **Slip catch:** if a finger's force suddenly drops, the object is slipping, so he tightens a little or sets it down. He never tries to catch a falling object.
+- **Too heavy:** he test-lifts first. If it's over his limit (about 2 lb at full tower arm reach, more held close to his body), he sets it down and asks for help.
+- **Weighing:** he can tell you what something weighs (within a few percent in the tower arms), and he notices if a cup still has liquid in it.
+- **Safety:** if a hand meets unexpected force (bumps a person or a pet), it stops and backs off.
+
 ## Printed-in air & water channels and valves
 - **Internal ducts and water lines:** suction and water channels are printed inside every limb segment, ring and body section (no loose hoses). Where segments snap together, a TPU seal ring in a groove around each channel is squeezed shut; the wrist and hip yaw use printed rotary seals.
 - **Pinch valves (palm suction):** a short TPU tube section is printed into the palm, and a cam presses it shut. The cam rides on the finger servo: the first ~20° of travel opens suction and the rest closes the fingers (suction stays on). No extra valve motor.

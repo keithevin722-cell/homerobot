@@ -135,6 +135,10 @@ Same numbers as the Part # column in the [parts list](../app/parts.html).
 | `C-B0059` | Tower arms: GT2 20T/60T pulley + belt kit (3:1) |
 | `C-B0060` | Tower arms: carbon-fiber tube set (upper arm + 3 telescoping stages) |
 | `C-B0061` | Tower arms: DSSERVO DS3218MG 20 kg·cm servo |
+| `C-B0095` | Adafruit round force-sensitive resistor, 1/2 in (#166): fingertip touch |
+| `C-B0096` | Seeed XIAO RP2040 (hand sensor board) |
+| `C-B0097` | SparkFun load cell, 5 kg straight bar (TAL220B, SEN-14729): tower arm wrist |
+| `C-B0098` | SparkFun HX711 load cell amplifier (SEN-13879) |
 
 ## Bought parts for attachments
 

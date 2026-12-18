@@ -37,7 +37,7 @@ Test leg assembly is waiting on: `C-LG103` tibia (not printed yet), plus the ser
 
 ## 4. Bought parts
 
-- [ ] 61 core parts on the [parts list](../app/parts.html) (`C-B0001`–`C-B0061`), plus 33 attachment parts (`C-B0062`–`C-B0094`, about $1,248 for every setup). None logged as bought yet. "Buy now" set for the test leg: $188.31. Tell Claude what has arrived and it gets checked off here.
+- [ ] 65 core parts on the [parts list](../app/parts.html) (`C-B0001`–`C-B0061` and `C-B0095`–`C-B0098`), plus 33 attachment parts (`C-B0062`–`C-B0094`, about $1,248 for every setup). None logged as bought yet. "Buy now" set for the test leg: $188.31. Tell Claude what has arrived and it gets checked off here.
 
 ## 5. Tests to pass before a part can go final
 
@@ -62,6 +62,7 @@ Test leg assembly is waiting on: `C-LG103` tibia (not printed yet), plus the ser
 - [ ] Tower arms (2), full size, now pop out of 2 top ports: the arm gear test only proves the gearbox
 - [ ] Top tools: leaf blower nozzle, seed and fertilizer spreader
 - [ ] Hidden headlights in the tower arm tips: LED, flush white cover, driver
+- [ ] Touch and weight sensing: fingertip force pads in all 8 hands, a sensor board per hand, load cells in the tower arm wrists
 
 **Setup modules**
 - [ ] Wheel pod, caster, track pod
