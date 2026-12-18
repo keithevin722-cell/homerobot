@@ -62,6 +62,7 @@ Assembly is waiting on: `C-LG103` tibia (not printed yet), plus the servos, whee
 **Setup modules**
 - [ ] Wheel pod, caster, track pod
 - [ ] Weed-picking hand, string trimmer, scrub brush, spray nozzle
+- [ ] Mower deck under his belly (garden inner shell): blade, motor, brake, guard
 - [ ] Long-reach wand (30–72 in, 3 stages) and its stand
 
 **Dock**

@@ -29,13 +29,24 @@ Six ports around the bottom ring, 60° apart, all 1.7 in up from the bottom of h
 | **Home** | Leg | Leg | Leg | Leg | Leg | Leg | Vacuum + dust bin, clean and dirty water tanks, dish caddy | 5.0 in |
 | **Bed day** | Leg + long-reach wand | Leg | Leg | Leg | Leg | Leg | Same as Home | 5.0 in |
 | **Floors only** | Caster | Wheel pod | Caster | Caster | Wheel pod | Caster | Bigger dust bin, wide mop pad | 2.4 in |
-| **Garden day** | Weed-picking hand | Track pod | Cap | String trimmer | Track pod | Cap | Debris bin, sealed vents, bigger battery | 5.6 in |
+| **Garden day** | Weed-picking hand | Track pod | Cap | String trimmer | Track pod | Cap | Mower deck + blade motor, debris bin, sealed vents, bigger battery | 5.6 in |
 | **Deck and driveway** | Scrub brush | Track pod | Cap | Cap | Track pod | Spray nozzle | Big clean-water and dirty-water tanks, sealed vents | 5.6 in |
 
 - **Home:** floors, stairs, tables and dishes. His everyday look.
 - **Bed day:** the 30–72 in wand from its stand on the dock reaches to the middle of a king bed from the side. Suction runs through the hand holding it.
 - **Floors only:** low and quick for big open floors, and slides under couches (about 0.7 in floor clearance, body about 8 in tall). No stairs in this setup.
-- **Garden day:** tracks for grass and dirt, a weed-picking hand in front, a trimmer in back. Weeds and clippings go in the debris bin.
+- **Garden day:** tracks for grass and dirt, a mower deck under his belly, a weed-picking hand in front, a trimmer in back for the edges. Weeds go in the debris bin; clippings are left on the lawn (mulching).
+
+## Mower deck (Garden day)
+
+The garden inner shell carries a blade motor, and a guarded deck drops out the bottom of his body. No limb port needed.
+
+- **Deck:** about 12 in across, a closed skirt all the way around with a gold guard ring at the bottom edge. The blade sits about 0.5 in up inside the skirt.
+- **Cut height:** about 2.5 in at the 5.6 in port height. He sets it by raising or lowering his body on the track pods (about 1.5–3.5 in).
+- **Mowing:** the tracks drive him in stripes; the trimmer on his rear port does the edges he can't reach.
+- **Safety, all required before it spins:** the blade stops in under 3 seconds (motor brake) if he's lifted, tilted past 20°, the deck touches something, or his camera sees a person, pet or toy within about 6 ft. It never runs during a swap, on the dock, or indoors. A rain sensor parks him.
+- **Blade:** bought steel mower blade or printed plastic swing blades (safer, they fold back on a hit). To be decided.
+
 - **Deck and driveway:** tracks for grip on wet boards and concrete; sprays, then scrubs.
 
 ## How he swaps
@@ -50,6 +61,7 @@ Six ports around the bottom ring, 60° apart, all 1.7 in up from the bottom of h
 ## Still to design
 
 - Wheel pod, caster, track pod, weed hand, trimmer, brush and sprayer modules (CAD, motors, part numbers)
+- Mower deck, blade motor and blade brake
 - Inner shells: shared mounting rails and connectors
 - Parts rack and the inner-shell arm on the dock
 - Limb port rev B (powered collar) CAD
