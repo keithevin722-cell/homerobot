@@ -37,7 +37,14 @@ Test leg assembly is waiting on: `C-LG103` tibia (not printed yet), plus the ser
 
 ## 4. Bought parts
 
-- [ ] 65 core parts on the [parts list](../app/parts.html) (`C-B0001`–`C-B0061` and `C-B0095`–`C-B0098`), plus 33 attachment parts (`C-B0062`–`C-B0094`, about $1,248 for every setup). None logged as bought yet. "Buy now" set for the test leg: $188.31. Tell Claude what has arrived and it gets checked off here.
+**Have (Dec 18, 2026, Micro Center):**
+- [x] Inland PETG+ white, 1 kg × 3 ($13.99 each): covers `C-B0006` (PETG filament). Prints with our PETG settings (240°C, 80°C bed).
+- [x] Inland TPU black, 1 kg × 1 ($24.99): covers `C-B0007` (TPU filament). Box says 215–230°C; our TPU G-code prints at 225°C.
+- [x] Adafruit DRV8833 motor driver × 1 ($5.99): `C-B0004`, for the test leg's wheel motor.
+
+**Still to buy for the test leg:** STS3215 servos (`C-B0001`), Waveshare servo driver (`C-B0002`), Pololu wheel motor (`C-B0003`), 12V 5A supply (`C-B0005`), XT60 connectors (`C-B0008`), M3 screws and wire (`C-B0009`). Hold off on the gearing parts (`C-B0100`–`C-B0107`): the belts are being replaced by a printed cycloidal gearbox, so that list will change.
+
+- [ ] Everything else on the [parts list](../app/parts.html): 73 core parts plus 33 attachment parts. Tell Claude what arrives and it gets checked off here.
 
 ## 5. Tests to pass before a part can go final
 

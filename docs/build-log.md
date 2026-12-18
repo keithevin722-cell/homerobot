@@ -38,3 +38,8 @@ Assembled with no glue or pins to check the fit first. The v2 pin holes were too
 - **For the real arm:** add thrust shoulders or small flanged bearings on both sides of the worm, so the base takes the sideways push from the load instead of the servo's output shaft.
 - **Next:** glue and pin the new halves, then the hanging-weight test (1 lb up to 5.5 lb on the outer hole).
 
+## Dec 18, 2026: Micro Center run
+![3 spools of Inland PETG+ white, 1 spool of Inland TPU black, and an Adafruit DRV8833 motor driver](photos/2026-12-18-micro-center.jpg)
+
+3 × Inland PETG+ white 1 kg ($13.99 each), 1 × Inland TPU black 1 kg ($24.99) and 1 × Adafruit DRV8833 ($5.99): about $72 before tax. The PETG+ prints with our existing PETG settings. Keep the unopened spools sealed so they stay dry.
+
