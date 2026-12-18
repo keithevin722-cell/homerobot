@@ -26,6 +26,7 @@ ol,ul{padding-left:20px;margin:6px 0}li{margin:4px 0}a{color:var(--gold)}footer{
 <p class="sub">There is only one COMET. His outer shell, face and rings never change. What changes is what's plugged into his eight ports (six limb ports around the bottom, two on top), and the inner shell he carries for the job. Pick a setup and watch him swap.</p>
 
 <div class="bar" id="bar"></div>
+<div class="bar" style="margin-top:-4px"><button id="lights">Headlights: off</button><span class="note" style="align-self:center">Hidden in the tips of his tower arms. Off, they look like plain white shell.</span></div>
 <div class="view"><canvas id="c"></canvas><div class="status" id="status">Home setup</div></div>
 <p class="note">Drag to spin, pinch or scroll to zoom. Sizes in inches. Swaps are sped up here; for real he does it at his dock's parts rack, one or two modules at a time, always standing on at least 4 supports.</p>
 
@@ -82,7 +83,7 @@ const R=new THREE.WebGLRenderer({canvas:cv,antialias:true});R.setPixelRatio(Math
 const scene=new THREE.Scene();scene.background=new THREE.Color(0xe9edf1);
 const cam=new THREE.PerspectiveCamera(40,1,0.5,800);cam.position.set(34,26,40);window.cam=cam;
 const ctl=new THREE.OrbitControls(cam,cv);ctl.target.set(0,4,0);ctl.enableDamping=true;ctl.maxPolarAngle=1.45;ctl.minDistance=20;ctl.maxDistance=180;ctl.autoRotate=true;ctl.autoRotateSpeed=0.6;
-scene.add(new THREE.HemisphereLight(0xffffff,0x667788,0.75));
+const hemi=new THREE.HemisphereLight(0xffffff,0x667788,0.75);scene.add(hemi);
 const sun=new THREE.DirectionalLight(0xffffff,0.85);sun.position.set(40,70,30);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);
 Object.assign(sun.shadow.camera,{left:-60,right:60,top:60,bottom:-60});scene.add(sun);
 const M=(c,o={})=>new THREE.MeshStandardMaterial(Object.assign({color:c,roughness:.45,metalness:.05},o));
@@ -244,8 +245,16 @@ B.snowL=snowArm(1);B.snowR=snowArm(-1);
 function broomArm(sg){return ()=>{const g=new THREE.Group();plug(g);mesh(new THREE.BoxGeometry(1.4,1.8,1.8),white,[1.2,0,0],g);
  tube([1.4,0,0],[4.0,1.0,sg*0.2],0.5,white,g);tube([4.0,1.0,sg*0.2],[7.0,-3.0,sg*0.7],0.45,white,g);mesh(new THREE.SphereGeometry(0.75,14,10),gold,[7.0,-3.0,sg*0.7],g);return g}}
 B.broomL=broomArm(1);B.broomR=broomArm(-1);
+const lensM=new THREE.MeshStandardMaterial({color:0xf4f4f1,roughness:.15,emissive:0xfff1cf,emissiveIntensity:0});
+const beamM=new THREE.MeshBasicMaterial({color:0xfff1cf,transparent:true,opacity:0,side:THREE.DoubleSide,depthWrite:false,blending:THREE.AdditiveBlending});
+function lamp(g,p){const L=mesh(new THREE.CircleGeometry(0.42,20),lensM,[p[0],p[1],p[2]+0.02],g);   // flush lens behind a white cover: invisible when off
+ const bg=new THREE.Group();bg.position.set(p[0],p[1],p[2]);bg.rotation.y=-0.42;g.add(bg);   // aimed about 23 deg down (local -x is down on a top port)
+ const beam=new THREE.Mesh(new THREE.ConeGeometry(5.5,30,28,1,true),beamM);beam.rotation.x=-Math.PI/2;beam.position.z=15;bg.add(beam);
+ const sp=new THREE.SpotLight(0xfff1cf,0,140,0.38,0.45,0.6);sp.position.set(p[0],p[1],p[2]);const tg=new THREE.Object3D();tg.position.set(p[0]-12,p[1],p[2]+27);g.add(sp,tg);sp.target=tg;
+ g.userData.lamp={sp,beam}}
 B.arm=()=>{const g=new THREE.Group();plug(g);mesh(new THREE.SphereGeometry(0.9,16,12),gold,[1.0,0,0],g);tube([1.0,0,0],[1.0,0,7.4],0.55,white,g);
- mesh(new THREE.SphereGeometry(0.62,14,10),gold,[1.0,0,7.6],g);return g};   // folded tower arm lying in its groove
+ mesh(new THREE.CylinderGeometry(0.62,0.62,0.9,18),white,[1.0,0,7.9],g).rotation.x=Math.PI/2;lamp(g,[1.0,0,8.36]);
+ return g};   // folded tower arm lying in its groove, headlight in its tip
 B.armwash=()=>{const g=new THREE.Group();plug(g);mesh(new THREE.SphereGeometry(0.9,16,12),gold,[1.0,0,0],g);
  const sw=new THREE.Group();g.add(sw);tube([1.0,0,0],[7.5,0.5,0],0.55,white,sw);tube([7.5,0.5,0],[6.5,8.5,0],0.5,white,sw);mesh(new THREE.SphereGeometry(0.7,14,10),gold,[6.5,8.5,0],sw);
  tube([6.5,8.5,0],[3.5,10.5,0],0.3,grey,sw);const nz=mesh(new THREE.CylinderGeometry(0.25,0.5,1.2,14),gold,[3.1,10.8,0],sw);nz.rotation.z=0.6;
@@ -284,6 +293,11 @@ function stepSwap(dt){const S=swap;S.t+=dt;const T=S.t;
  else{S.inn.forEach(i=>{slots[i].rotation.x=0;slots[i].position.x=0});stat.textContent=S.s.name+' setup: locked and checked';swap=null}}
 const lerp=(a,b,u)=>a+(b-a)*u;
 
+let lightsOn=false;const lb=document.getElementById('lights');
+function applyLights(){lb.textContent='Headlights: '+(lightsOn?'on':'off');lb.classList.toggle('on',lightsOn);
+ scene.background.set(lightsOn?0x161b26:0xe9edf1);hemi.intensity=lightsOn?0.12:0.75;sun.intensity=lightsOn?0.08:0.85;lensM.emissiveIntensity=lightsOn?2.2:0;beamM.opacity=lightsOn?0.06:0;
+ slots.forEach(g=>{if(g&&g.userData.lamp)g.userData.lamp.sp.intensity=lightsOn?3.5:0})}
+lb.onclick=()=>{lightsOn=!lightsOn;applyLights()};
 const bar=document.getElementById('bar');ORDER.forEach(k=>{const b=document.createElement('button');b.textContent=SETUPS[k].name;b.dataset.k=k;b.onclick=()=>{if(!swap)setSetup(k)};bar.appendChild(b)});
 setSetup(SETUPS[location.hash.slice(1)]?location.hash.slice(1):'home',true);
 addEventListener('hashchange',()=>{const k=location.hash.slice(1);if(SETUPS[k]&&!swap)setSetup(k)});
@@ -303,6 +317,7 @@ function frame(now){const dt=Math.min(.05,(now-last)/1000);last=now;t+=dt;
  if(blower.visible){const U=blower.userData;if(!swap){U.aug.rotation.x-=dt*14;U.flakes.forEach((f,k)=>{const u=((t*1.4+k/40)%1);f.visible=true;f.position.set(3.6+u*18,2.2+5.0+u*6-u*u*11,-0.8+Math.sin(k*2.3)*u*3)})}else U.flakes.forEach(f=>f.visible=false)}
  if(broom.visible){const U=broom.userData;if(!swap){U.spin.rotation.x+=dt*12;U.puffs.forEach((f,k)=>{const u=((t*1.8+k/36)%1);f.visible=true;f.position.set(-6.5+((k*37)%13),-1.6+u*5-u*u*6,2+u*9)})}else U.puffs.forEach(f=>f.visible=false)}
  if(mower.visible&&!busy&&cur!=='wash')mower.userData.blade.rotation.y+=dt*45;
+ if(lightsOn)slots.forEach(g=>{if(g&&g.userData.lamp)g.userData.lamp.sp.intensity=busy?0:3.5});
  body.position.y=busy?0:Math.sin(t*2.2)*0.06;
  const blinkOn=(t%4.3)<0.16;fc.userData.eyes.children.forEach(d=>d.visible=!blinkOn||d.userData.v>0.6);
  ctl.update();R.render(scene,cam);requestAnimationFrame(frame)}

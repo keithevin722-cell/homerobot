@@ -35,6 +35,8 @@ Six ports around the bottom ring, 60° apart, all 1.7 in up from the bottom of h
 | **Light snow** | Spreader loaded with ice melt | Tower arm |
 | **Deck and driveway** | Leaf blower nozzle (clears leaves before he washes) | Cap |
 
+Each tower arm has a hidden headlight in its tip (see design.md). Setups with no tower arm on top (Floors only) use the light line on his shell instead.
+
 The blower and spreader share the vacuum fan or carry their own small motor (to be decided). A tower arm can also pick up a top tool and use it in its hand.
 
 ## The setups

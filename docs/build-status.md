@@ -59,6 +59,7 @@ Assembly is waiting on: `C-LG103` tibia (not printed yet), plus the servos, whee
 - [ ] Limb port rev B: powered lock collar and spring latch
 - [ ] Tower arms (2), full size, now pop out of 2 top ports: the arm gear test only proves the gearbox
 - [ ] Top tools: leaf blower nozzle, seed and fertilizer spreader
+- [ ] Hidden headlights in the tower arm tips: LED, flush white cover, driver
 
 **Setup modules**
 - [ ] Wheel pod, caster, track pod

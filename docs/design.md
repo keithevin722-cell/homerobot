@@ -73,6 +73,8 @@ Comet cleans every floor in the house, not just the stairs: all rooms, hallways,
 
 ## Swappable parts: one body, many jobs
 
+**Hidden headlights:** each tower arm has a bright white LED behind a flush white cover in its tip. Off, the cover looks like plain shell, so you can't see them. On, they light about 6–10 ft ahead and angle down about 23° onto the floor or snow. They're used for dark rooms, under beds, the yard at dusk, and snow days before sunrise. Because they're in the arms, he can also aim them anywhere: under the couch, into a closet, or at a spot he's cleaning. The arm module's pogo pins carry the power, so the lights go wherever the arm goes.
+
 His two tower arms swap too: they plug into two top ports at the back of the top deck, so on garden or deck day one or both can come out for a top tool (spreader, leaf blower) or a cap. See [setups.md](setups.md).
 COMET keeps one body and one personality and changes his parts for the job. Every limb plugs into a **limb port** (`docs/limb-port.md`), so a leg can come off and a track pod, an arm, a hand or a yard tool can go on. On garden day he takes his legs off and puts his garden parts on, by himself.
 
