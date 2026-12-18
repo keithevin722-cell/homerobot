@@ -26,3 +26,15 @@ Fixed in v2 (`SK_ARM_WORM_TEST`, reprint): the worm now prints as two halves, cu
 
 The v2 fixes worked. The worm halves printed cut face down with clean threads and pin holes, the wheel's teeth came out sharp because the hub is only on one side, and the thicker axle walls with gussets printed standing up with no sagging. Light stringing only. The two worm halves printed with their crank flanges touching, so they may need a knife to separate. Next: glue the worm halves on filament pins and assemble ([arm-test.md](arm-test.md)).
 
+## Dec 18, 2026: arm gear test, first dry fit
+![Arm gear test assembled dry: lever up, wheel meshed with the worm](photos/2026-12-18-arm-test-assembled.jpg)
+![Close-up of the wheel teeth sitting in the worm thread](photos/2026-12-18-arm-test-mesh.jpg)
+
+Assembled with no glue or pins to check the fit first. The v2 pin holes were too small for 1.75 mm filament (v2.1 makes them 2.2 mm), and the worm halves printed with their flanges touching (v2.1 spaces them apart); a fresh pair is printing from `SK_ARM_WORM_HALVES_QUICK`.
+
+- **Mesh:** good. Very little play between the gear teeth.
+- **Play at the lever:** comes from the worm sliding side to side in its bearing blocks (end float), not from the gears.
+- **Self-lock:** with the worm held from sliding, pushing hard on the lever by hand did not drive the worm backward. It feels strong, even unglued.
+- **For the real arm:** add thrust shoulders or small flanged bearings on both sides of the worm, so the base takes the sideways push from the load instead of the servo's output shaft.
+- **Next:** glue and pin the new halves, then the hanging-weight test (1 lb up to 5.5 lb on the outer hole).
+
