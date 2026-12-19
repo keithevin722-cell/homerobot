@@ -61,3 +61,6 @@ The input drum's bed face came out rough (first layer not squished), so the Z of
 ## Dec 19, 2026: belt test joint drawn
 A second test joint to compare with the capstan: a store-bought Gates PowerGrip GT3 belt (3 mm pitch, 15 mm wide, 360 mm loop) at 5:1, with a keeper plate round the small cog and the same sliding-carrier tensioner, brake and lever. Store-bought belt, because a printed belt can't carry the load. See [belt-test.md](belt-test.md).
 
+## Dec 19, 2026: 608 bearings everywhere
+Keith has a 20-pack of sealed 608-2RS bearings, and they're cheap, so every joint now uses 608s, including the capstan and belt input shafts (the 688ZZ, `C-B0112`, is dropped). The carriers grew to hold them (reprint `SK_CAP_2_CARRIERS`); the frames' windows and the brake tower changed to suit, before either frame was printed. The extra bearing weight brings him to about 27 lb; one leg still lifts it all with a 1.54× margin.
+

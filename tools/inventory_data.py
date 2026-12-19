@@ -20,7 +20,7 @@ INVENTORY = [
  ("Printed: arm test", "Worm halves, v2 (PETG)", "C-AR202 / C-AR203", 1, "set", "Assembled", "Pin holes too small (needed drilling). Assembled dry, not glued.", "2026-12-18"),
  ("Printed: arm test", "Worm halves, v2.1 quick print (PETG)", "C-AR202 / C-AR203", 1, "set", "Printing", "Bigger 2.2 mm pin holes. Started Dec 18; confirm it finished.", "2026-12-18"),
     ("Printed: capstan test", "Input drum + lock disc (PETG)", "C-CP104", 1, "pc", "Printed", "SK_CAP_1_IN_DRUM. Clean print (photo 2026-12-19-capstan-in-drum.jpg).", "2026-12-19"),
-    ("Printed: capstan test", "Bearing carriers (PETG)", "C-CP105", 2, "pcs", "Printed", "SK_CAP_2_CARRIERS. Good first layer after lowering Z offset 0.50 -> 0.40 mm (photo 2026-12-19-capstan-carriers.jpg).", "2026-12-19"),
+    ("Printed: capstan test", "Bearing carriers (PETG)", "C-CP105", 2, "pcs", "Scrap", "SK_CAP_2_CARRIERS v1 had 688 pockets; reprint v2 for 608 bearings. Good first layer after lowering Z offset 0.50 -> 0.40 mm (photo 2026-12-19-capstan-carriers.jpg).", "2026-12-19"),
     ("Printed: capstan test", "Brake slider + 2 output axle caps (PETG)", "C-CP108 / C-CP109", 3, "pcs", "Printed", "SK_CAP_3_SLIDER_CAPS (photo 2026-12-19-capstan-slider-caps.jpg).", "2026-12-19"),
  ("Printed: arm test", "Worm wheel with lever (PETG)", "C-AR204", 1, "each", "Assembled", "Mesh good, self-locks under a hard push.", "2026-12-18"),
  ("Printed: arm test", "Spacer ring (PETG)", "C-AR205", 1, "each", "Assembled", "", "2026-12-18"),

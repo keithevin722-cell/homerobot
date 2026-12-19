@@ -50,13 +50,13 @@ One part (or one small set) per file, so a failed print wastes little. Print the
 | File | Part | Time | Filament |
 |---|---|---|---|
 | SK_CAP_1_IN_DRUM.gcode | input drum + lock disc (`C-CP104`) | ~2.9 h | ~1.3 oz (37 g) |
-| SK_CAP_2_CARRIERS.gcode | 2 bearing carriers (`C-CP105`) | ~1.0 h | ~0.4 oz (12 g) |
+| SK_CAP_2_CARRIERS.gcode | 2 bearing carriers for 608 bearings (`C-CP105`) | ~1.8 h | ~0.8 oz (22 g) |
 | SK_CAP_3_SLIDER_CAPS.gcode | brake slider + 2 axle caps (`C-CP108`, `C-CP109`) | ~19 min | ~0.1 oz (3 g) |
 | SK_CAP_4_CRANK.gcode | crank / servo coupler (`C-CP106`) | ~48 min | ~0.4 oz (10 g) |
 | SK_CAP_5_OUT_DRUM.gcode | output drum (`C-CP102`) | ~6.4 h | ~3.1 oz (88 g) |
 | SK_CAP_6_LEVER.gcode | 6 in lever (`C-CP103`) | ~2.7 h | ~1.2 oz (35 g) |
 | SK_CAP_7_BRAKE_BAR.gcode | brake tower + wire bar (`C-CP107`) | ~4.4 h | ~2.1 oz (60 g) |
-| SK_CAP_8_FRAME.gcode | frame: base + both cheeks (`C-CP101`) | ~14.5 h | ~7.5 oz (213 g) |
+| SK_CAP_8_FRAME.gcode | frame: base + both cheeks (`C-CP101`) | ~14.2 h | ~7.4 oz (209 g) |
 
 PETG settings as above, with 40% gyroid (30% for the frame) because the drums and lever carry the joint load. No supports: horizontal holes have pointed tops. Checked: every move inside the bed, max Z matches the tallest part (4.1 in frame), heaters off at the end, header filled in, small sets spaced at least 0.47 in apart.
 
@@ -66,10 +66,10 @@ The belt version of the capstan test (Gates 3 mm GT belt, 15 mm wide, keeper pla
 | File | Material | Time | Filament |
 |---|---|---|---|
 | SK_BELT_1_IN_COG.gcode | PETG | ~2.7 h | ~1.2 oz (34 g) |
-| SK_BELT_2_KEEPER.gcode | PETG | ~13 min | ~0.1 oz (2 g) |
+| SK_BELT_2_KEEPER.gcode | PETG | ~15 min | ~0.1 oz (3 g) |
 | SK_BELT_3_LOCK_COLLAR.gcode | PETG | ~2.5 h | ~1.1 oz (31 g) |
 | SK_BELT_4_OUT_PULLEY.gcode | PETG | ~4.1 h | ~2.0 oz (56 g) |
-| SK_BELT_5_FRAME.gcode | PETG | ~17.6 h | ~9.2 oz (260 g) |
+| SK_BELT_5_FRAME.gcode | PETG | ~17.4 h | ~9.0 oz (256 g) |
 
 Same PETG settings, 40% gyroid (30% frame), no supports. Checked: every move inside the bed, heaters off at the end, header filled in.
 

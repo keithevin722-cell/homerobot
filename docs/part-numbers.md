@@ -76,7 +76,7 @@ Every COMET part has its own number, like a UPC for the robot.
 | `C-CP102-A` | Capstan test: output drum, 5:1 (608ZZ hub, rope anchors) | PETG | Yes, 0.20 in letters |
 | `C-CP103-A` | Capstan test: 6 in lever | PETG | Yes, 0.20 in letters |
 | `C-CP104-A` | Capstan test: input drum + lock disc | PETG | Yes, 0.20 in letters |
-| `C-CP105-A` | Capstan test: sliding bearing carrier (print 2) | PETG | Yes, 0.12 in letters |
+| `C-CP105-A` | Capstan test: sliding bearing carrier (print 2) | PETG | Yes, 0.16 in letters |
 | `C-CP106-A` | Capstan test: crank / servo horn coupler | PETG | Yes, 0.16 in letters |
 | `C-CP107-A` | Capstan test: brake tower + nitinol wire bar | PETG | Yes, 0.20 in letters |
 | `C-CP108-A` | Capstan test: brake pin slider | PETG | No (too small or no flat face) |
@@ -167,7 +167,6 @@ Same numbers as the Part # column in the [parts list](../app/parts.html).
 | `C-B0109` | SparkFun Muscle Wire (nitinol), 0.012 in, 1 ft (COM-11900) |
 | `C-B0110` | Adafruit MOSFET driver, STEMMA JST PH (#5648) |
 | `C-B0111` | Adafruit 16-channel PWM driver, I2C (PCA9685, #815) |
-| `C-B0112` | VXB 688ZZ ball bearings, 8 × 16 × 5 mm, 10 pack |
 | `C-B0105` | Uxcell 608ZZ ball bearings, 8 × 22 × 7 mm, 10 pack |
 | `C-B0106` | AndyMark F608ZZ flanged bearing, 8 mm bore (am-4457) |
 | `C-B0107` | 8 mm steel rod (mild steel, not hardened), 3 ft |
@@ -188,6 +187,7 @@ Dropped parts keep their numbers, which are never reused.
 | `C-B0102` | Phidgets GT2 pulley, 22 teeth | Dec 18, 2026: belts can't carry the joint torque; replaced by capstan drives (see strength.md) |
 | `C-B0103` | Phidgets GT2 pulley, 44 teeth | Dec 18, 2026: belts can't carry the joint torque; replaced by capstan drives (see strength.md) |
 | `C-B0104` | Phidgets GT2 closed belt, 6 mm | Dec 18, 2026: belts can't carry the joint torque; replaced by capstan drives (see strength.md) |
+| `C-B0112` | VXB 688ZZ ball bearings, 10 pack | Dec 19, 2026: 608 bearings used everywhere instead (cheaper, one size) |
 
 ## Bought parts for attachments
 

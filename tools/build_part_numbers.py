@@ -43,8 +43,8 @@ for r in range(5, ws.max_row + 1):
         out.append(f"| `{ws.cell(r, 9).value}` | {ws.cell(r, 1).value} |")
 out += ["", "## Retired numbers", "", "Dropped parts keep their numbers, which are never reused.", "", "| Part # | Was | Why |", "|---|---|---|"]
 for pn, was in (("C-B0059", "Tower arms: GT2 20T/60T pulley + belt kit (3:1)"), ("C-B0100", "Phidgets GT2 pulley, 16 teeth"), ("C-B0101", "Phidgets GT2 pulley, 80 teeth"),
-                ("C-B0102", "Phidgets GT2 pulley, 22 teeth"), ("C-B0103", "Phidgets GT2 pulley, 44 teeth"), ("C-B0104", "Phidgets GT2 closed belt, 6 mm")):
-    out.append(f"| `{pn}` | {was} | Dec 18, 2026: belts can't carry the joint torque; replaced by capstan drives (see strength.md) |")
+                ("C-B0102", "Phidgets GT2 pulley, 22 teeth"), ("C-B0103", "Phidgets GT2 pulley, 44 teeth"), ("C-B0104", "Phidgets GT2 closed belt, 6 mm"), ("C-B0112", "VXB 688ZZ ball bearings, 10 pack")):
+    out.append(f"| `{pn}` | {was} | " + ("Dec 19, 2026: 608 bearings used everywhere instead (cheaper, one size)" if pn == "C-B0112" else "Dec 18, 2026: belts can't carry the joint torque; replaced by capstan drives (see strength.md)") + " |")
 wa = load_workbook("docs/COMET_parts_list.xlsx")["Attachments"]
 out += ["", "## Bought parts for attachments", "", "Same numbers as the Attachments tab of the parts list.", "", "| Part # | Setup / group | Part |", "|---|---|---|"]
 for r in range(4, wa.max_row + 1):

@@ -4,7 +4,7 @@ COMET has to carry his own full weight on stairs, tanks full, with only some fee
 
 **Requirement: any one leg can lift his full weight by itself**, so he can catch himself, recover from a slip or push up from one leg on an odd step.
 
-**Bottom line:** direct-drive servos can't do that, and GT2 belts can't carry the torque either (the hip belt would see about 20 times its rated pull). So every hip and knee now runs through a **capstan drive** (Dyneema rope on printed drums, 5:1), the hips get **two servos each**, every leg and tower arm joint gets a **nitinol brake** that locks when the power is off, and the leg bones keep their aluminum tube. One leg lifts his full 26 lb with a **1.58× margin**; with 4 feet down, every joint runs at under a quarter of what it can do. All of this is still a design to be proven on the capstan test joint and then the test leg.
+**Bottom line:** direct-drive servos can't do that, and GT2 belts can't carry the torque either (the hip belt would see about 20 times its rated pull). So every hip and knee now runs through a **capstan drive** (Dyneema rope on printed drums, 5:1), the hips get **two servos each**, every leg and tower arm joint gets a **nitinol brake** that locks when the power is off, and the leg bones keep their aluminum tube. One leg lifts his full 27 lb with a **1.54× margin**; with 4 feet down, every joint runs at under a quarter of what it can do. All of this is still a design to be proven on the capstan test joint and then the test leg.
 
 ## How heavy he is
 
@@ -24,13 +24,13 @@ This is an estimate for the Home setup, fully loaded, counting every capstan axl
 | Tower arm gearing + tubes | 0.7 lb |
 | Wiring, screws, magnets | 0.9 lb |
 | Aluminum leg tubes | 0.3 lb |
-| Knee capstans (6) | 1.5 lb |
-| Hip capstans, twin (6) | 2.1 lb |
+| Knee capstans (6) | 1.7 lb |
+| Hip capstans, twin (6) | 2.5 lb |
 | Nitinol brakes (16: legs + tower arms) | 0.5 lb |
 | Full clean-water tank + dust | 0.7 lb |
-| **Total, fully loaded** | **26.2 lb** |
+| **Total, fully loaded** | **26.8 lb** |
 
-Design for about **26 lb**. The winter battery and outdoor tools add more, but those setups run on tracks, not legs on stairs. Weigh the real robot as parts arrive and update this table.
+Design for about **27 lb**. The winter battery and outdoor tools add more, but those setups run on tracks, not legs on stairs. Weigh the real robot as parts arrive and update this table.
 
 ## Worst case: going down stairs
 
@@ -38,16 +38,16 @@ Stepping down tips his weight toward the lower legs.
 
 | Feet down | Load on the busiest leg | Knee load | Hip load |
 |---|---|---|---|
-| 4 (the rule going down) | 9.2 lb (35%) | 27 lb·in | 55 lb·in |
-| 3 | 13.1 lb (50%) | 39 lb·in | 79 lb·in |
-| **1 (one leg lifts him alone)** | **26.2 lb (100%)** | **79 lb·in** | **157 lb·in** |
+| 4 (the rule going down) | 9.4 lb (35%) | 28 lb·in | 56 lb·in |
+| 3 | 13.4 lb (50%) | 40 lb·in | 80 lb·in |
+| **1 (one leg lifts him alone)** | **26.8 lb (100%)** | **80 lb·in** | **161 lb·in** |
 
 The knee lever is about 3 in (knee to foot, sideways) and the hip lever is about 6 in.
 
 | Joint | Full weight on one leg | One STS3215, direct | With capstan | Margin, one leg | Margin, 4 feet down |
 |---|---|---|---|---|---|
-| Knee | 79 lb·in | 26 lb·in ✗ | **5:1 capstan: 124 lb·in** | 1.58× | 4.5× |
-| Hip pitch | 157 lb·in | 26 lb·in ✗ | **two servos, 5:1 capstan: 247 lb·in** | 1.58× | 4.5× |
+| Knee | 80 lb·in | 26 lb·in ✗ | **5:1 capstan: 124 lb·in** | 1.54× | 4.4× |
+| Hip pitch | 161 lb·in | 26 lb·in ✗ | **two servos, 5:1 capstan: 247 lb·in** | 1.54× | 4.4× |
 | Hip yaw | swings the leg, carries no weight | 26 lb·in ✓ | direct | | |
 | Wrist | the wheel sits under it, little lever | 26 lb·in ✓ | direct | | |
 
@@ -72,7 +72,7 @@ A capstan is a rope drive: the rope wraps 4 times around a small drum on the ser
 
 - **One module everywhere.** Knees, hips and tower arm joints all use the same input drum and rope; only the output drum size changes.
 - **Twin-servo hips.** Each hip has two servos, each with its own input drum and rope, both on one wide output sector. Two ropes share the load, so each stays at 62 lb. If one servo fails, the other plus the brake still holds the leg.
-- **The servo never carries the rope pull.** The input drum is keyed to an 8 mm D-shaft that turns in two 688ZZ bearings; the servo horn just turns the shaft through a coupler. A servo output shaft can't take a 90 lb side pull.
+- **The servo never carries the rope pull.** The input drum is keyed to an 8 mm D-shaft that turns in two 608ZZ bearings (the same cheap 608s used everywhere); the servo horn just turns the shaft through a coupler. A servo output shaft can't take a 90 lb side pull.
 - **The output drum is part of the leg bone.** Rope pull turns the drum, and the drum is bolted to the bone's tube clamp, so the joint torque never goes through a printed hub onto an axle. The axle is only a pivot.
 - **Tension screws:** the input shaft's bearings sit in sliding carriers. Two M3 screws pull them away from the output drum, which tightens both rope runs at once. Check the tension after the first few hours and then now and then.
 - The servo still reads its own load, so touch and weight sensing work, through the 5:1 ratio.
@@ -84,7 +84,7 @@ A capstan is a rope drive: the rope wraps 4 times around a small drum on the ser
 | Output axle, 8 mm steel, 1 in between bearings | 118 lb (rope pull + preload + leg load) | 9,600 psi (mild steel 50,000) | 5.2× |
 | Input shaft, 8 mm steel, 0.8 in between bearings | 92 lb | 6,000 psi | 8.4× |
 | 608ZZ (output drum, 2 per joint) | 59 lb each | static rating 308 lb | 5.2× |
-| 688ZZ (input shaft, 2 per drum) | 46 lb each | static rating 132 lb | 2.9× |
+| 608ZZ (input shaft, 2 per drum) | 46 lb each | static rating 308 lb | 6.7× |
 | Hip output sector, printed web 0.5 × 1.5 in at the hub | 260 lb·in (two ropes) | 1,400 psi (printed PETG ~4,500) | 3.2× |
 
 Print the drums with 4 walls and 40% infill, lying flat on the bed so the layers run across the rope pull.
@@ -105,7 +105,7 @@ Each hip and knee, and each tower arm elbow and swivel (16 in all), has a brake:
 | Pin, 3 mm steel dowel | 53 lb | shears at about 650 lb |
 | Printed web between slots | 53 lb | 900 psi shear, **4.4×** |
 | Pin pressing on the slot wall | 53 lb | 2,500 psi, **2.8×** |
-| Hip rope while braked (all load on the braked drum's rope) | 74 lb | 356 lb with knots, **4.8×** |
+| Hip rope while braked (all load on the braked drum's rope) | 76 lb | 356 lb with knots, **4.7×** |
 
 **How it's used:**
 - To lock, the servo turns the drum to the nearest slot and the wires cool. The slots are 22.5° apart at the drum, so 4.5° at the joint.
@@ -119,7 +119,7 @@ Each leg bone (femur and tibia) and the tower arm's upper arm gets a **1/2 in al
 
 | Part | Load | Stress in the tube | Safety factor (yield 35,000 psi) |
 |---|---|---|---|
-| Femur, one leg carrying all 26 lb | 105 lb·in | 14,700 psi | 2.4× |
+| Femur, one leg carrying all 27 lb | 107 lb·in | 15,000 psi | 2.3× |
 | Tower arm, 2 lb at 22 in plus its own weight | 62 lb·in | 8,700 psi | 4.0× |
 
 The tubes are hollow, so the leg's air channel or water line can run inside them.
@@ -147,7 +147,7 @@ The tubes are hollow, so the leg's air channel or water line can run inside them
 
 **Step 2: test leg rev B**, with twin-servo hip and knee capstans, brakes and the tube femur and tibia:
 
-1. **Full-weight lift:** hang **26 lb** at the foot in the stair pose (knee about 3 in, hip about 6 in out) and have the leg lift it 2 in and lower it, 5 times. Watch the servo load and temperature.
+1. **Full-weight lift:** hang **27 lb** at the foot in the stair pose (knee about 3 in, hip about 6 in out) and have the leg lift it 2 in and lower it, 5 times. Watch the servo load and temperature.
 2. **Hold:** 13 lb (the 3-feet case) held for 5 minutes on the brakes, servos off.
 3. Pass: it lifts and holds, nothing bends or slips, the rope doesn't creep at the knots, and the servos stay cool enough to touch.
 4. **Margin check:** 35 lb for 10 seconds on the brakes, with the leg already in position (no lift).

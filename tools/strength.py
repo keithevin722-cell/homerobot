@@ -11,9 +11,9 @@ W = [("40 STS3215 servos (~55 g each; hips now have 2)", 40 * 55), ("Other servo
      ("Driver boards, power converters", 300), ("Printed shell, rings, limbs (PETG)", 3500), ("TPU tires, pads, seals", 600),
      ("Tower arm gearing + tubes", 320), ("Wiring, screws, magnets", 400),
      ("Aluminum leg tubes", 6 * 8.25 * 0.0068 * LB),
-     # capstans: knee = 2 axles (18 g), 2x608 (12 g), 2x688 (4 g), drums (40 g), rope (2 g)
-     #           hip  = 3 axles, 2x608, 4x688, 3 drums (big sector), rope
-     ("Knee capstans (6)", 6 * (2 * 18 + 2 * 12 + 2 * 4 + 40 + 2)), ("Hip capstans, twin (6)", 6 * (3 * 18 + 2 * 12 + 4 * 4 + 60 + 4)),
+     # capstans: knee = 2 axles (18 g), 4x608 (12 g each: 608s everywhere, cheap), drums (40 g), rope (2 g)
+     #           hip  = 3 axles, 6x608, 3 drums (big sector), rope
+     ("Knee capstans (6)", 6 * (2 * 18 + 4 * 12 + 40 + 2)), ("Hip capstans, twin (6)", 6 * (3 * 18 + 6 * 12 + 60 + 4)),
      ("Nitinol brakes (16: legs + tower arms)", 16 * 15), ("Full clean-water tank + dust", 300)]
 tot = sum(g for _, g in W)
 Wlb = tot / LB
@@ -57,7 +57,7 @@ s_out = (F_out * 1.0 / 4) / Zs(d8); s_in = (F_in * 0.8 / 4) / Zs(d8)
 print(f"\noutput axle load {F_out:.0f} lb, 8 mm steel, 1 in span: {s_out:.0f} psi, SF {50000 / s_out:.1f} (mild steel 50 ksi)")
 print(f"input shaft load {F_in:.0f} lb, 0.8 in span: {s_in:.0f} psi, SF {50000 / s_in:.1f}")
 print(f"608ZZ static 308 lb: per bearing {F_out / 2:.0f} lb, SF {308 / (F_out / 2):.1f}")
-print(f"688ZZ static 132 lb: per bearing {F_in / 2:.0f} lb, SF {132 / (F_in / 2):.1f}")
+print(f"608ZZ on the input shaft, static 308 lb: per bearing {F_in / 2:.0f} lb, SF {308 / (F_in / 2):.1f}")
 
 # printed sector web at the hub (hip: two ropes)
 web_b, web_h = 0.5, 1.5

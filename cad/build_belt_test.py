@@ -88,9 +88,9 @@ def lock_collar():
 KEEP_IN = 9.8                                                         # 0.02 in off the cog flanges, about 0.04 in off the belt's back
 def keeper():
     yA = -CHK_IN                                                       # carrier A's inner face
-    plate = box(XI - 12, XI + 12, yA, yA + 1.5, ZA - 11, ZA + 11)
+    plate = box(XI - 14.5, XI + 14.5, yA, yA + 1.5, ZA - 13.5, ZA + 13.5)
     plate -= ycyl(5.5, yA - 1, yA + 3, XI, ZA)
-    for dx, dz in ((-9, -8), (-9, 8), (9, -8), (9, 8)):
+    for dx, dz in ((-12, -11), (-12, 11), (12, -11), (12, 11)):
         plate -= ycyl((3.2 + HOLE) / 2, yA - 1, yA + 3, XI + dx, ZA + dz)
     # arc band round the far side of the small cog (the belt wraps 146 deg there), from the plate up to the near flange
     band = ycyl(KEEP_IN + 2.5, yA + 1.5 - 0.01, 3.0 + 1.0, XI, ZA) - ycyl(KEEP_IN, yA, 6, XI, ZA)

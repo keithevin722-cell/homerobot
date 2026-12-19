@@ -19,7 +19,7 @@ CAD: `cad/build_belt_test.py` · STLs: `stl/belt_*.stl`
 | Case | Knee belt | Hip belt (twin servos, one belt each) | Belt rating |
 |---|---|---|---|
 | Walking, 4 feet down | about 18 lb | about 18 lb | 67 lb working |
-| One leg lifts all 26 lb | about 53 lb | about 52 lb | 67 lb working |
+| One leg lifts all 27 lb | about 53 lb | about 52 lb | 67 lb working |
 | Servo pulling at full stall | about 87 lb | | breaks at about 1,300 lb |
 
 ## What to print (PETG)
@@ -29,10 +29,10 @@ One part per file. Everything else (carriers, crank, slider, axle caps, lever an
 | File | Part | Time | Filament |
 |---|---|---|---|
 | `gcode/SK_BELT_1_IN_COG.gcode` | printed 16-tooth cog + lock disc (`C-BT104`), for a first test | ~2.7 h | ~1.2 oz (34 g) |
-| `gcode/SK_BELT_2_KEEPER.gcode` | belt keeper plate (`C-BT110`) | ~13 min | ~0.1 oz (2 g) |
+| `gcode/SK_BELT_2_KEEPER.gcode` | belt keeper plate (`C-BT110`) | ~15 min | ~0.1 oz (3 g) |
 | `gcode/SK_BELT_3_LOCK_COLLAR.gcode` | lock disc collar (`C-BT105`), only if you buy the aluminum 16-tooth cog | ~2.5 h | ~1.1 oz (31 g) |
 | `gcode/SK_BELT_4_OUT_PULLEY.gcode` | 80-tooth pulley (`C-BT102`) | ~4.1 h | ~2.0 oz (56 g) |
-| `gcode/SK_BELT_5_FRAME.gcode` | frame, 4.07 in axle spacing (`C-BT101`) | ~17.6 h | ~9.2 oz (260 g) |
+| `gcode/SK_BELT_5_FRAME.gcode` | frame, 4.07 in axle spacing (`C-BT101`) | ~17.4 h | ~9.0 oz (256 g) |
 
 240°C nozzle, 80°C bed, 4 walls, 40% gyroid (30% for the frame), no supports. Print the small parts first and check that the belt meshes with the printed teeth before the frame. If the teeth are tight or loose, tell me and I'll adjust the tooth shape.
 
@@ -42,14 +42,14 @@ One part per file. Everything else (carriers, crank, slider, axle caps, lever an
 |---|---|---|
 | Gates 360-3MGT-15 belt | `C-B0115` | 1 |
 | Gates 3MR-16S-15 cog (optional, stronger than the printed one; drill its bore to 8 mm) | `C-B0116` | 1 |
-| 688ZZ and 608ZZ bearings, 8 mm rod, brake parts | same as the capstan test | |
+| 608 bearings (4), 8 mm rod, brake parts | same as the capstan test | |
 | M3 × 8 mm screws for the keeper plate | `C-B0009` | 4 |
 
 ## Putting it together
 
 1. Press the two 608ZZ bearings into the 80-tooth pulley's hub and bolt the 6 in lever onto its top face (same 3 screws as the capstan drum).
-2. Press the 688ZZ bearings into the carriers, slide the input shaft through the 16-tooth cog (flat under the grub screw), and put the carriers in the cheek windows.
-3. Screw the keeper plate to carrier A's inner face with 4 M3 × 8 mm screws, so its curved guard wraps the far side of the cog.
+2. Press 608 bearings into the carriers, slide the input shaft through the 16-tooth cog (flat under the grub screw), and put the carriers in the cheek windows.
+3. Screw the keeper plate to carrier A's inner face with 4 M3 × 8 mm screws (the carriers have the holes), so its curved guard wraps the far side of the cog.
 4. Loop the belt on both pulleys, push the output axle through, and add the axle caps.
 5. Tighten the two carrier screws evenly until the belt's long run deflects about 0.1 in when you press its middle with a finger, and the lever has no free play.
 6. Crank, brake tower, slider, spring and nitinol wire go on exactly as in the [capstan test](capstan-test.md).

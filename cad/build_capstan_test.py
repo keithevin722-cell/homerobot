@@ -1,7 +1,7 @@
 """Capstan test joint (PETG). Run from the repo root:  PYTHONPATH=cad python3 cad/build_capstan_test.py
 One knee-size 5:1 capstan with its nitinol brake, on a bench frame, with a 6 in lever.
 It proves the drive the hips, knees and tower arm joints will use (docs/strength.md):
-  - a 20 mm input drum on an 8 mm D-shaft in two 688ZZ bearings (the servo never carries the rope pull)
+  - a 20 mm input drum on an 8 mm D-shaft in two 608ZZ bearings (the servo never carries the rope pull)
   - a 4.23 in output drum on two 608ZZ bearings, with a 6 in lever bolted on
   - 1.5 mm Dyneema rope: 4 wraps on the input drum, pinned through its cross-hole, both ends knotted in the output drum
   - the input bearings sit in sliding carriers: two M3 screws pull them back to tension the rope
@@ -64,16 +64,16 @@ def dbore(y0, y1, x=0, z=0):
 def frame():
     m = box(XI - 37, 42, -50, CHK_IN + CHK_T, 0, 6)
     for cy0 in (-(CHK_IN + CHK_T), CHK_IN):
-        prof = Manifold.batch_hull([box(XI - 29, 30, cy0, cy0 + CHK_T, 0, 6), ycyl(28, cy0, cy0 + CHK_T, 0, ZA), box(XI - 29, XI + 29, cy0, cy0 + CHK_T, 0, 92)])
+        prof = Manifold.batch_hull([box(XI - 29, 30, cy0, cy0 + CHK_T, 0, 6), ycyl(28, cy0, cy0 + CHK_T, 0, ZA), box(XI - 29, XI + 29, cy0, cy0 + CHK_T, 0, 97)])
         m += prof
     for gx in sorted(set([XI - 25, XI + 15] + list(range(int(XI + 55), 21, 40)) + [20])):                                     # gussets on the outside of cheek A
-        m += Manifold.batch_hull([box(gx, gx + 4, -(CHK_IN + CHK_T) - 0.01, -(CHK_IN + CHK_T), 6, 60),
+        m += Manifold.batch_hull([box(gx, gx + 4, -(CHK_IN + CHK_T) - 0.01, -(CHK_IN + CHK_T), 6, 54),   # stays under the carrier flange
                                   box(gx, gx + 4, -50, -(CHK_IN + CHK_T), 6, 6.01)])
     m -= box(-40, 43, -CHK_IN, CHK_IN, -1, 7)                           # open floor between the cheeks, so the lever can swing down
     m -= ytear(8 + HOLE, -40, 40, 0, ZA)                                # output axle (fixed)
-    for cy0 in (-(CHK_IN + CHK_T), CHK_IN):                             # carrier windows: 24 x 22 carrier + 10 mm travel
-        m -= box(XI - 17, XI + 17, cy0 - 1, cy0 + CHK_T + 1, ZA - 11 - SLIDE / 2, ZA + 11 + SLIDE / 2)
-        m -= xtear(3.2 + HOLE, XI - 35, XI - 16, cy0 + CHK_T / 2, ZA)      # tension screws, head on the cheek's end
+    for cy0 in (-(CHK_IN + CHK_T), CHK_IN):                             # carrier windows: 34 x 30 carrier (608ZZ) + 10 mm travel
+        m -= box(XI - CW - 5, XI + CW + 5, cy0 - 1, cy0 + CHK_T + 1, ZA - CH - SLIDE / 2, ZA + CH + SLIDE / 2)
+        m -= xtear(3.2 + HOLE, XI - 35, XI - CW - 4, cy0 + CHK_T / 2, ZA)  # tension screws, head on the cheek's end
     yo = CHK_IN + CHK_T                                                 # cheek B outer face
     m -= box(XI - (SL + SLIDE) / 2, XI + (SL + SLIDE) / 2, yo - (CHK_T - WEB), yo + 1, PIN_Z - (SL + SLIDE) / 2, PIN_Z + (SL + SLIDE) / 2)  # slider pocket
     m -= ytear(3 + HOLE + SLIDE, CHK_IN - 1, yo, XI, PIN_Z)            # pin hole through the web
@@ -84,14 +84,17 @@ def frame():
     return m
 
 # ---------------- input bearing carrier (x2) ----------------
+CW, CH = 17.0, 15.0                 # carrier half-width (x) and half-height (z): holds a 608ZZ
 def carrier(side):
     """Built for cheek B (inner face y=+17). side=-1 mirrors it for cheek A."""
     y0 = CHK_IN
-    m = box(XI - 12, XI + 12, y0, y0 + CHK_T, ZA - 11, ZA + 11) + box(XI - 15, XI + 15, y0 + CHK_T, y0 + CHK_T + 2, ZA - 14, ZA + 14)
-    m -= ycyl((B688 + HOLE + PRESS) / 2, y0 - 1, y0 + W688, XI, ZA)    # 688ZZ pressed in from the inner face
+    m = box(XI - CW, XI + CW, y0, y0 + CHK_T, ZA - CH, ZA + CH) + box(XI - CW - 3, XI + CW + 3, y0 + CHK_T, y0 + CHK_T + 2, ZA - CH - 3, ZA + CH + 3)
+    m -= ycyl((B608 + HOLE + PRESS) / 2, y0 - 1, y0 + W608, XI, ZA)    # 608ZZ pressed in from the inner face
     m -= ycyl(4.6, y0 - 1, y0 + CHK_T + 3, XI, ZA)                     # shaft clearance
-    m -= xcyl((3.2 + HOLE) / 2, XI - 13, XI - 4, y0 + CHK_T / 2, ZA)   # tension screw
-    m -= box(XI - 9.4, XI - 6.4, y0 + CHK_T / 2 - 3.2, y0 + CHK_T / 2 + 3.2, ZA - 3.2, ZA + 12)   # M3 nut, dropped in from the top
+    m -= xcyl((3.2 + HOLE) / 2, XI - CW - 1, XI - 11.5, y0 + CHK_T / 2, ZA)   # tension screw
+    m -= box(XI - 15.6, XI - 12.6, y0 + CHK_T / 2 - 3.2, y0 + CHK_T / 2 + 3.2, ZA - 3.2, ZA + CH + 1)   # M3 nut, dropped in from the top
+    for dx, dz in ((-12, -11), (-12, 11), (12, -11), (12, 11)):        # M3 holes for the belt test's keeper plate (self-tapping)
+        m -= ycyl((2.5 + HOLE) / 2, y0 - 1, y0 + 8, XI + dx, ZA + dz)
     return m if side > 0 else m.mirror((0, 1, 0))
 
 # ---------------- input drum + lock disc ----------------
@@ -170,7 +173,7 @@ YO = CHK_IN + CHK_T          # 29, cheek B outer face
 Y_BACK = YO + 26             # inside face of the tower's back wall
 Y_POST = YO - (CHK_T - WEB) + SL_L + WIRE_LEN   # wire anchor face: slider back + 7 in
 def brake_bar():
-    m = box(XI - 14, XI + 14, YO, Y_BACK + 4, 0, PIN_Z + 13)                                # tower
+    m = box(XI - 14, XI + 14, YO, Y_BACK + 4, 0, PIN_Z + 11)                                # tower (stays under carrier B's flange)
     m += box(XI - 8, XI + 8, Y_BACK + 4, Y_POST, 0, 10)                                     # bar
     m += Manifold.batch_hull([box(XI - 8, XI + 8, Y_BACK + 4, Y_BACK + 40, 0, 10), box(XI - 8, XI + 8, Y_BACK + 4, Y_BACK + 4.01, 0, PIN_Z)])   # brace
     m += box(XI - 14, XI + 14, Y_POST, Y_POST + 10, 0, PIN_Z + 8)                           # anchor post
@@ -246,7 +249,7 @@ if __name__ == "__main__":
     def place(m, x, y):
         b = m.bounding_box(); return m.translate((x - (b[0] + b[3]) / 2, y - (b[1] + b[4]) / 2, 0))
     plates = {   # one part (or one small set) per G-code file, so a failed print wastes little; the rest print from their own STLs
-        "carriers": [place(S["carrier"], -20, 0), place(S["carrier"], 20, 0)],
+        "carriers": [place(S["carrier"], -24, 0), place(S["carrier"], 24, 0)],
         "small": [place(S["slider"], -25, 0), place(S["axle_cap"], 0, 0), place(S["axle_cap"], 25, 0)],
     }
     for name, ms in plates.items():
