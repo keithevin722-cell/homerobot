@@ -2,7 +2,7 @@
 
 Everything on hand for COMET: filament, electronics, tools and printed parts. The same list is the Inventory tab of the [parts list](COMET_parts_list.xlsx). Tell Claude what you buy, print, use up or scrap, and it gets updated here.
 
-**Summary:** 2 sealed, 2 in use, 1 unknown, 5 on hand, 7 assembled, 2 scrap, 1 printing, 1 printed.
+**Summary:** 2 sealed, 2 in use, 1 unknown, 5 on hand, 7 assembled, 2 scrap, 1 printing, 2 printed.
 
 ## Filament
 
@@ -64,6 +64,7 @@ Everything on hand for COMET: filament, electronics, tools and printed parts. Th
 | Item | Part # | Qty | Status | Notes | Added |
 |---|---|---|---|---|---|
 | Input drum + lock disc (PETG) | `C-CP104` | 1 pc | Printed | SK_CAP_1_IN_DRUM. Clean print (photo 2026-12-19-capstan-in-drum.jpg). | 2026-12-19 |
+| Bearing carriers (PETG) | `C-CP105` | 2 pcss | Printed | SK_CAP_2_CARRIERS. Good first layer after lowering Z offset 0.50 -> 0.40 mm (photo 2026-12-19-capstan-carriers.jpg). | 2026-12-19 |
 
 ## To confirm
 

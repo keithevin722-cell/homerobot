@@ -54,3 +54,7 @@ First capstan test part, `SK_CAP_1_IN_DRUM` (`C-CP104`), printed clean in PETG.
 
 ![Capstan input drum](photos/2026-12-19-capstan-in-drum.jpg)
 
+The input drum's bed face came out rough (first layer not squished), so the Z offset went from 0.50 to 0.40 mm. The bearing carriers (`C-CP105`) printed next with flat, smooth flanges.
+
+![Capstan bearing carriers](photos/2026-12-19-capstan-carriers.jpg)
+
