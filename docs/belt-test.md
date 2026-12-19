@@ -28,13 +28,13 @@ One part per file. Everything else (carriers, crank, slider, axle caps, lever an
 
 | File | Part | Time | Filament |
 |---|---|---|---|
-| `gcode/SK_BELT_1_IN_COG.gcode` | printed 16-tooth cog + lock disc (`C-BT104`), for a first test | ~2.7 h | ~1.2 oz (34 g) |
-| `gcode/SK_BELT_2_KEEPER.gcode` | belt keeper plate (`C-BT110`) | ~15 min | ~0.1 oz (3 g) |
-| `gcode/SK_BELT_3_LOCK_COLLAR.gcode` | lock disc collar (`C-BT105`), only if you buy the aluminum 16-tooth cog | ~2.5 h | ~1.1 oz (31 g) |
-| `gcode/SK_BELT_4_OUT_PULLEY.gcode` | 80-tooth pulley (`C-BT102`) | ~4.1 h | ~2.0 oz (56 g) |
-| `gcode/SK_BELT_5_FRAME.gcode` | frame, 4.07 in axle spacing (`C-BT101`) | ~17.4 h | ~9.0 oz (256 g) |
+| `gcode/SK_BELT_1_IN_COG.gcode` | printed 16-tooth cog + lock disc (`C-BT104`), for a first test | ~3.2 h | ~1.2 oz (34 g) |
+| `gcode/SK_BELT_2_KEEPER.gcode` | belt keeper plate (`C-BT110`) | ~17 min | ~0.1 oz (3 g) |
+| `gcode/SK_BELT_3_LOCK_COLLAR.gcode` | lock disc collar (`C-BT105`), only if you buy the aluminum 16-tooth cog | ~2.9 h | ~1.1 oz (31 g) |
+| `gcode/SK_BELT_4_OUT_PULLEY.gcode` | 80-tooth pulley (`C-BT102`) | ~4.7 h | ~2.0 oz (56 g) |
+| `gcode/SK_BELT_5_FRAME.gcode` | frame, 4.07 in axle spacing (`C-BT101`) | ~17.8 h | ~9.0 oz (256 g) |
 
-240°C nozzle, 80°C bed, 4 walls, 40% gyroid (30% for the frame), no supports. Print the small parts first and check that the belt meshes with the printed teeth before the frame. If the teeth are tight or loose, tell me and I'll adjust the tooth shape.
+240°C first layer then 235°C, 80°C bed, 4 walls, 40% gyroid (30% for the frame), no supports. Print the small parts first and check that the belt meshes with the printed teeth before the frame. If the teeth are tight or loose, tell me and I'll adjust the tooth shape.
 
 ## What to buy for it
 

@@ -17,11 +17,11 @@ One part (or one small set) per file, so a failed print wastes little. Print in 
 | SK_CAP_3_SLIDER_CAPS.gcode | brake slider + 2 axle caps (`C-CP108`, `C-CP109`) | ~19 min | ~0.1 oz (3 g) |
 | SK_CAP_4_CRANK.gcode | crank / servo coupler (`C-CP106`) | ~48 min | ~0.4 oz (10 g) |
 | SK_CAP_5_OUT_DRUM.gcode | output drum (`C-CP102`) | ~6.4 h | ~3.1 oz (88 g) |
-| SK_CAP_6_LEVER.gcode | 6 in lever (`C-CP103`) | ~2.7 h | ~1.2 oz (35 g) |
-| SK_CAP_7_BRAKE_BAR.gcode | brake tower + wire bar (`C-CP107`) | ~4.4 h | ~2.1 oz (60 g) |
-| SK_CAP_8_FRAME.gcode | frame: base + both cheeks (`C-CP101`) | ~14.2 h | ~7.4 oz (209 g) |
+| SK_CAP_6_LEVER.gcode | 6 in lever (`C-CP103`) | ~3.0 h | ~1.2 oz (35 g) |
+| SK_CAP_7_BRAKE_BAR.gcode | brake tower + wire bar (`C-CP107`) | ~4.6 h | ~2.1 oz (60 g) |
+| SK_CAP_8_FRAME.gcode | frame: base + both cheeks (`C-CP101`) | ~14.6 h | ~7.4 oz (209 g) |
 
-About 33 h and 460 g (1 lb) in all. 240°C nozzle, 80°C bed, 0.008 in (0.2 mm) layers, 4 walls, gyroid infill (30% frame, 40% the rest), no supports. Every part lies on a flat face; horizontal holes have pointed tops so they print without support.
+About 34 h and 460 g (1 lb) in all. 240°C nozzle, 80°C bed, 0.008 in (0.2 mm) layers, 4 walls, gyroid infill (30% frame, 40% the rest), no supports. Files 6–8 drop to 235°C after the first layer and retract before long travel moves, to cut stringing. Every part lies on a flat face; horizontal holes have pointed tops so they print without support.
 
 ## What to buy for it
 

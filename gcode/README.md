@@ -54,24 +54,24 @@ One part (or one small set) per file, so a failed print wastes little. Print the
 | SK_CAP_3_SLIDER_CAPS.gcode | brake slider + 2 axle caps (`C-CP108`, `C-CP109`) | ~19 min | ~0.1 oz (3 g) |
 | SK_CAP_4_CRANK.gcode | crank / servo coupler (`C-CP106`) | ~48 min | ~0.4 oz (10 g) |
 | SK_CAP_5_OUT_DRUM.gcode | output drum (`C-CP102`) | ~6.4 h | ~3.1 oz (88 g) |
-| SK_CAP_6_LEVER.gcode | 6 in lever (`C-CP103`) | ~2.7 h | ~1.2 oz (35 g) |
-| SK_CAP_7_BRAKE_BAR.gcode | brake tower + wire bar (`C-CP107`) | ~4.4 h | ~2.1 oz (60 g) |
-| SK_CAP_8_FRAME.gcode | frame: base + both cheeks (`C-CP101`) | ~14.2 h | ~7.4 oz (209 g) |
+| SK_CAP_6_LEVER.gcode | 6 in lever (`C-CP103`) | ~3.0 h | ~1.2 oz (35 g) |
+| SK_CAP_7_BRAKE_BAR.gcode | brake tower + wire bar (`C-CP107`) | ~4.6 h | ~2.1 oz (60 g) |
+| SK_CAP_8_FRAME.gcode | frame: base + both cheeks (`C-CP101`) | ~14.6 h | ~7.4 oz (209 g) |
 
-PETG settings as above, with 40% gyroid (30% for the frame) because the drums and lever carry the joint load. No supports: horizontal holes have pointed tops. Checked: every move inside the bed, max Z matches the tallest part (4.1 in frame), heaters off at the end, header filled in, small sets spaced at least 0.47 in apart.
+PETG settings as above, with 40% gyroid (30% for the frame) because the drums and lever carry the joint load. No supports: horizontal holes have pointed tops. Checked: every move inside the bed, max Z matches the tallest part (4.1 in frame), heaters off at the end, header filled in, small sets spaced at least 0.47 in apart. Files 6–8 were resliced Dec 19 to cut PETG stringing: 235°C after the first layer and a retract before any travel longer than 0.4 in (10 mm).
 
 ## Belt test joint
 The belt version of the capstan test (Gates 3 mm GT belt, 15 mm wide, keeper plate); see `docs/belt-test.md`. Carriers, crank, slider, axle caps, lever and brake tower are shared with the capstan test.
 
 | File | Material | Time | Filament |
 |---|---|---|---|
-| SK_BELT_1_IN_COG.gcode | PETG | ~2.7 h | ~1.2 oz (34 g) |
-| SK_BELT_2_KEEPER.gcode | PETG | ~15 min | ~0.1 oz (3 g) |
-| SK_BELT_3_LOCK_COLLAR.gcode | PETG | ~2.5 h | ~1.1 oz (31 g) |
-| SK_BELT_4_OUT_PULLEY.gcode | PETG | ~4.1 h | ~2.0 oz (56 g) |
-| SK_BELT_5_FRAME.gcode | PETG | ~17.4 h | ~9.0 oz (256 g) |
+| SK_BELT_1_IN_COG.gcode | PETG | ~3.2 h | ~1.2 oz (34 g) |
+| SK_BELT_2_KEEPER.gcode | PETG | ~17 min | ~0.1 oz (3 g) |
+| SK_BELT_3_LOCK_COLLAR.gcode | PETG | ~2.9 h | ~1.1 oz (31 g) |
+| SK_BELT_4_OUT_PULLEY.gcode | PETG | ~4.7 h | ~2.0 oz (56 g) |
+| SK_BELT_5_FRAME.gcode | PETG | ~17.8 h | ~9.0 oz (256 g) |
 
-Same PETG settings, 40% gyroid (30% frame), no supports. Checked: every move inside the bed, heaters off at the end, header filled in.
+Same PETG settings, 40% gyroid (30% frame), no supports, with the same anti-stringing travel as capstan files 6–8. Checked: every move inside the bed, heaters off at the end, header filled in.
 
 ## Arm worm-drive test + wheel pad cap
 See `docs/arm-test.md`.
