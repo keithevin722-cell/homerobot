@@ -37,6 +37,9 @@ An original home robot: a sleek, glossy white soft-square shell, a black screen 
 - Thin LED strips under frosted diffusers run around the waist, every ring lip, the screen edge, the sensor ring, the feeler tips and the wheel hubs.
 - They glow in the **same color as his eyes**, so his status shows from any angle, and they gently "breathe".
 - Build: 3/16 in (5 mm) addressable LED strip (WS2812B/SK6812) in printed channels with a frosted or opal PETG or acrylic cover.
+- **Mood underglow:** a hidden strip under his base washes the floor in his eye color, like a mood ring he stands on. Soft by day, brighter at night.
+- **Caution light:** a small amber dome on top blinks yellow while he's on the go, like a little work truck.
+- **Face headlights:** two thin slits beside his screen hide small white headlights. Off, they disappear into the shell.
 
 ## Paint job: pinstripe
 - A warm gold double pinstripe (one bold line, one fine line) wraps around the upper shell just under the face screen.

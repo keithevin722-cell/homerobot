@@ -26,7 +26,7 @@ ol,ul{padding-left:20px;margin:6px 0}li{margin:4px 0}a{color:var(--gold)}footer{
 <p class="sub">There is only one COMET. His outer shell, face and rings never change. What changes is what's plugged into his eight ports (six limb ports around the bottom, two on top), and the inner shell he carries for the job. Pick a setup and watch him swap.</p>
 
 <div class="bar" id="bar"></div>
-<div class="bar" style="margin-top:-4px"><button id="lights">Headlights: off</button><span class="note" style="align-self:center">Hidden in the tips of his tower arms. Off, they look like plain white shell.</span></div>
+<div class="bar" style="margin-top:-4px"><button id="lights">Headlights: off</button><span class="note" style="align-self:center">Two hide in the tips of his tower arms and two in small slits beside his screen, so he still has lights with his arms off. Off, they look like plain shell. The amber dome on top blinks while he's on the move.</span></div>
 <div class="view"><canvas id="c"></canvas><div class="status" id="status">Home setup</div></div>
 <p class="note">Drag to spin, pinch or scroll to zoom. Sizes in inches. Swaps are sped up here; for real he does it at his dock's parts rack, one or two modules at a time, always standing on at least 4 supports.</p>
 
@@ -146,7 +146,7 @@ const topG=new THREE.Group();body.add(topG);  // two top ports at the back of th
 const sensor=mesh(new THREE.CylinderGeometry(1.4,1.6,0.9,32),M(0x2a2b30,{roughness:.2,metalness:.3}),null,body);
 function setRings(e){ // e: 0 tucked .. 1 up; tucked top about 6.5 in
  let y=3.4-0.5;rings.forEach(r=>{r.position.y=y;y+=0.9+e*3.2});const top=y+0.5;deck.position.y=top;
- st1.position.y=top-0.9;st2.position.y=top-0.5;topG.position.y=top+0.55;sensor.position.y=top+0.95;sensor.position.z=-1;plate.position.set(0,top-1.6,-(BW/2-0.2)-0.75)}
+ st1.position.y=top-0.9;st2.position.y=top-0.5;topG.position.y=top+0.55;sensor.position.y=top+0.95;sensor.position.z=-1;if(beacon){beacon.position.set(0,top+0.25,3.4);beaconL.position.set(0,top+1.6,3.4)}plate.position.set(0,top-1.6,-(BW/2-0.2)-0.75)}
 setRings(0.12);
 // six limb sockets on the bottom ring
 const ANG=[30,90,150,210,270,330].map(d=>d*Math.PI/180);
@@ -260,6 +260,15 @@ function lamp(g,p){const L=mesh(new THREE.CircleGeometry(0.42,20),lensM,[p[0],p[
  const beam=new THREE.Mesh(new THREE.ConeGeometry(5.5,30,28,1,true),beamM);beam.rotation.x=-Math.PI/2;beam.position.z=15;bg.add(beam);
  const sp=new THREE.SpotLight(0xfff1cf,0,140,0.38,0.45,0.6);sp.position.set(p[0],p[1],p[2]);const tg=new THREE.Object3D();tg.position.set(p[0]-12,p[1],p[2]+27);g.add(sp,tg);sp.target=tg;
  g.userData.lamp={sp,beam}}
+// face headlights: two small slits beside his screen, part of the body, so they work in every setup (arms on or off)
+const faceSp=[];[-1,1].forEach(sg=>{const x=sg*3.65;mesh(new THREE.PlaneGeometry(0.32,1.1),lensM,[x,2.0,BW/2+0.53],body);
+ const sp=new THREE.SpotLight(0xfff1cf,0,120,0.4,0.5,0.6);sp.position.set(x,2.0,BW/2+0.6);const tg=new THREE.Object3D();tg.position.set(x+sg*3,-9,BW/2+26);body.add(sp,tg);sp.target=tg;faceSp.push(sp);
+ const bg=new THREE.Group();bg.position.copy(sp.position);bg.lookAt(tg.position);body.add(bg);const bm=new THREE.Mesh(new THREE.ConeGeometry(4,24,24,1,true),beamM);bm.rotation.x=-Math.PI/2;bm.position.z=12;bg.add(bm)});
+// caution beacon on the top deck: blinks yellow while he's on the move
+const beaconM=new THREE.MeshStandardMaterial({color:0xc98a1c,roughness:.15,emissive:0xffb000,emissiveIntensity:0,transparent:true,opacity:.9});
+var beacon=mesh(new THREE.SphereGeometry(0.75,20,10,0,Math.PI*2,0,Math.PI/2),beaconM,null,body);beacon.scale.y=0.8;
+var beaconL=new THREE.PointLight(0xffb000,0,14,2);body.add(beaconL);
+setRings(0.12);
 B.arm=()=>{const g=new THREE.Group();plug(g);
  const gb=mesh(new THREE.CylinderGeometry(1.25,1.25,2.4,24),white,[1.4,0,0],g);   // shoulder worm gearbox
  [-1,1].forEach(sg=>{mesh(new THREE.CylinderGeometry(0.9,0.9,0.12,22),gold,[1.4,sg*1.25,0],g)});
@@ -308,7 +317,7 @@ const lerp=(a,b,u)=>a+(b-a)*u;
 let lightsOn=false;const lb=document.getElementById('lights');
 function applyLights(){lb.textContent='Headlights: '+(lightsOn?'on':'off');lb.classList.toggle('on',lightsOn);
  scene.background.set(lightsOn?0x161b26:0xe9edf1);hemi.intensity=lightsOn?0.12:0.75;sun.intensity=lightsOn?0.08:0.85;lensM.emissiveIntensity=lightsOn?2.2:0;beamM.opacity=lightsOn?0.06:0;
- slots.forEach(g=>{if(g&&g.userData.lamp)g.userData.lamp.sp.intensity=lightsOn?3.5:0})}
+ slots.forEach(g=>{if(g&&g.userData.lamp)g.userData.lamp.sp.intensity=lightsOn?3.5:0});faceSp.forEach(sp=>sp.intensity=lightsOn?3:0)}
 lb.onclick=()=>{lightsOn=!lightsOn;applyLights()};
 const bar=document.getElementById('bar');ORDER.forEach(k=>{const b=document.createElement('button');b.textContent=SETUPS[k].name;b.dataset.k=k;b.onclick=()=>{if(!swap)setSetup(k)};bar.appendChild(b)});
 setSetup(SETUPS[location.hash.slice(1)]?location.hash.slice(1):'home',true);
@@ -331,6 +340,7 @@ function frame(now){const dt=Math.min(.05,(now-last)/1000);last=now;t+=dt;
  if(mower.visible&&!busy&&cur!=='wash')mower.userData.blade.rotation.y+=dt*45;
  if(lightsOn)slots.forEach(g=>{if(g&&g.userData.lamp)g.userData.lamp.sp.intensity=busy?0:3.5});
  body.position.y=busy?0:Math.sin(t*2.2)*0.06;
+ {const on=!busy&&(t%0.8)<0.4;beaconM.emissiveIntensity=on?2.4:0;beaconL.intensity=on?(lightsOn?1.4:0.6):0}
  const blinkOn=(t%4.3)<0.16;fc.userData.eyes.children.forEach(d=>d.visible=!blinkOn||d.userData.v>0.6);
  ctl.update();R.render(scene,cam);requestAnimationFrame(frame)}
 requestAnimationFrame(frame);

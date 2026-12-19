@@ -76,6 +76,12 @@ Comet cleans every floor in the house, not just the stairs: all rooms, hallways,
 
 **Hidden headlights:** each tower arm has a bright white LED behind a flush white cover in its tip. Off, the cover looks like plain shell, so you can't see them. On, they light about 6–10 ft ahead and angle down about 23° onto the floor or snow. They're used for dark rooms, under beds, the yard at dusk, and snow days before sunrise. Because they're in the arms, he can also aim them anywhere: under the couch, into a closet, or at a spot he's cleaning. The arm module's pogo pins carry the power, so the lights go wherever the arm goes.
 
+**Face headlights:** two more small headlights hide in thin slits on either side of his screen, behind smoked covers that match the shell. They're part of the body, so he still has headlights in any setup with the tower arms off (snowblower, sweeper, wheel pods). Each is a 3W white LED on a FemtoBuck driver, aimed about 23° down and dimmed with PWM. In Auto mode he uses the face lights first and adds the arm lights when he needs to aim light somewhere.
+
+**Mood underglow:** a hidden LED strip runs round the underside of the base and lights the floor under him in the same color as his eyes: amber when all is well, green when charging, red for an error, and so on. It's soft in daylight and brighter in the dark, so you can tell his mood across a dark room and see where he is at night. It uses an IP65 sealed strip because it sits near the floor and the wet tools.
+
+**Caution light:** a small amber dome sits on the top deck. It blinks yellow, about once a second, whenever he's moving, and stays dark when he stops. Inside is a 7-LED NeoPixel Jewel under a dome printed in clear PETG, on the same data line as the light strips.
+
 His two tower arms swap too: they plug into two top ports at the back of the top deck, so on garden or deck day one or both can come out for a top tool (spreader, leaf blower) or a cap. See [setups.md](setups.md).
 COMET keeps one body and one personality and changes his parts for the job. Every limb plugs into a **limb port** (`docs/limb-port.md`), so a leg can come off and a track pod, an arm, a hand or a yard tool can go on. On garden day he takes his legs off and puts his garden parts on, by himself.
 
@@ -262,7 +268,7 @@ Comet tucks into one smooth, closed box: limbs fold under, the tower arm lies fl
 - Thinking brain: Jetson Orin Nano + OAK-D Lite depth camera for vision, planning, voice, beat detection and tool selection.
 - Sensors: LD19 lidar, BNO085 IMU, VL53L1X ToF sensors.
 - Actuators: Feetech STS3215 serial-bus servos for the limb joints, Pololu micro metal gearmotors for the wheels (DRV8833 drivers).
-- Lights: WS2812B/SK6812 strips for the light lines; RGB LED matrices or a small display for the eyes.
+- Lights: WS2812B/SK6812 strips for the light lines and the mood underglow (IP65 strip under the base); RGB LED matrices or a small display for the eyes; a NeoPixel Jewel in the amber caution beacon on top; 3W white LEDs on FemtoBuck drivers for the four headlights (two in the arm tips, two beside the screen).
 - Battery: 4S LiPo with a 12 V buck converter.
 
 ## Dock (base station)

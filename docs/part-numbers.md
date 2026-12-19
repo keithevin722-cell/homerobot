@@ -174,6 +174,9 @@ Same numbers as the Part # column in the [parts list](../app/parts.html).
 | `C-B0114` | 3 mm × 16 mm steel dowel pins, pack |
 | `C-B0115` | Gates PowerGrip GT3 belt, 3 mm pitch, 15 mm wide, 360 mm loop (360-3MGT-15) |
 | `C-B0116` | Gates PowerGrip GT2 sprocket, 16 teeth, 3 mm pitch, 15 mm (3MR-16S-15) |
+| `C-B0117` | Waveshare WS2812B LED strip, IP65, 60 LEDs, 3.3 ft (RGB-5050-5V-IP65-60D-1M) |
+| `C-B0118` | SparkFun FemtoBuck constant-current LED driver (COM-13716): face headlights |
+| `C-B0119` | Adafruit NeoPixel Jewel, 7 × 5050 RGB LEDs (#2226): caution beacon |
 
 ## Retired numbers
 

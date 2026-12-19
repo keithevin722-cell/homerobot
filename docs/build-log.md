@@ -80,3 +80,11 @@ Carriers v2 for 608 bearings printed clean after re-leveling on freshly cleaned 
 ## 2026-12-19: Tower arm elbow gets a full round drum
 
 To fold flat into the top deck, each tower arm's elbow bends about 170°. The half-circle capstan sector only gave about 160° once the rope anchors took their room, so the elbow output is now a full round 3.39 in drum (still 4:1), which swings about 300°. Updated in the design and strength docs and the 3D model.
+
+## 2026-12-19: Mood underglow, face headlights, caution light
+
+- **Mood underglow:** an IP65 WS2812B strip (C-B0117) round the underside of the base lights the floor in his eye color.
+- **Face headlights:** two 3W LEDs in slits beside the screen, on FemtoBuck drivers (C-B0118), so he has headlights in setups with no tower arms. The LEDs come from the same SparkFun 5-pack as the arm headlights.
+- **Caution light:** an amber dome on the top deck with a NeoPixel Jewel inside (C-B0119) blinks yellow while he moves.
+- All three are in both 3D models (try the Headlights button), the design and character docs, and the parts list (full robot now $4,176.89).
+- Also fixed the parts list's Where-to-buy links from the tower arm servo down: an earlier row delete had left each link one row off (two rows off further down) in the Excel file and the parts page. The Claude Sheet was already right.
