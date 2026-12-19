@@ -66,7 +66,7 @@ A capstan is a rope drive: the rope wraps 4 times around a small drum on the ser
 | Rope | 1.5 mm Dyneema SK99 (Marlow Kiteline Race) | 62 lb | breaks at 713 lb spliced; about 356 lb with knots, so **5.8×** |
 | Input drum (on the servo) | 20 mm core, 0.42 in rope radius, printed PETG, on an 8 mm D-shaft | servo torque goes in through the D-shaft | the rope anchors through a cross-hole beside the shaft |
 | Knee and hip output drum | 4.23 in across at the rope (2.12 in rope radius) = 5:1; only a half-circle sector is needed on the robot | | |
-| Tower arm elbow | 3.39 in across = 4:1 | | |
+| Tower arm elbow | 3.39 in across = 4:1; full round drum (the fold needs about 170° of swing, more than a half-circle sector gives) | | |
 | Tower arm swivel | 2.54 in across = 3:1 | | |
 | Rope stretch | | 0.010 in over the free span | the knee gives 0.3° at full stall |
 
@@ -127,7 +127,7 @@ The tubes are hollow, so the leg's air channel or water line can run inside them
 ## Tower arm joints
 
 - **Shoulder lift:** stays a 20:1 worm drive. It locks itself, so it needs no brake. A 2 lb load at full reach puts about **105 lb** of sideways push on the worm, so a flanged ball bearing (F608ZZ) at each end carries it and the servo only turns the worm.
-- **Elbow:** 4:1 capstan with a nitinol brake.
+- **Elbow:** 4:1 capstan on a full round drum with a nitinol brake. The arm bends about 170° to fold flat into its groove, and a half-circle sector only swings about 160° once the rope anchors take their room; a full drum swings about 300°.
 - **Swivel:** 3:1 capstan with a nitinol brake.
 
 ## Stair rules (updated)

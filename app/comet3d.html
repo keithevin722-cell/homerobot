@@ -284,8 +284,8 @@ function makeArm(px){const TA={};{
   const a=rod(0.36,0.05,graph);sh.add(a);
   {const rib=new THREE.Mesh(new THREE.BoxGeometry(0.26,0.012,0.104),dark);rib.position.set(0.18,0.046,0);sh.add(rib)}   // stiffening spine on top
   const el=new THREE.Group();el.position.x=0.36;sh.add(el);TA.el=el;
-  {const sec=new THREE.Mesh(new THREE.CylinderGeometry(0.1,0.1,0.026,28,1,false,Math.PI,Math.PI),graph);sec.rotation.x=Math.PI/2;sec.position.z=0.07;el.add(sec);   // elbow: 4:1 capstan sector + rope
-   const rp=new THREE.Mesh(new THREE.TorusGeometry(0.1,0.004,6,32,Math.PI),ropeM);rp.rotation.z=Math.PI/2;rp.position.z=0.07;el.add(rp)}
+  {const sec=new THREE.Mesh(new THREE.CylinderGeometry(0.1,0.1,0.026,32),graph);sec.rotation.x=Math.PI/2;sec.position.z=0.07;el.add(sec);   // elbow: 4:1 full round capstan drum (~300° swing, so the arm folds flat)
+   const rp=new THREE.Mesh(new THREE.TorusGeometry(0.1,0.004,6,40),ropeM);rp.position.z=0.07;el.add(rp)}
   {const eb=new THREE.Mesh(new THREE.CylinderGeometry(0.058,0.058,0.12,24),dark);eb.rotation.x=Math.PI/2;el.add(eb);
    [-1,1].forEach(sg=>{const cap=new THREE.Mesh(new THREE.CylinderGeometry(0.04,0.04,0.008,22),pinM);cap.rotation.x=Math.PI/2;cap.position.z=sg*0.063;el.add(cap)})}
   const b=rod(0.32,0.046,graph);b.position.y=0.03;el.add(b);

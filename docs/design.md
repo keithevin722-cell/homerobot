@@ -54,7 +54,7 @@ Comet cleans every floor in the house, not just the stairs: all rooms, hallways,
     |---|---|---|
     | Shoulder lift | STS3215 through a 20:1 worm drive (steel worm, printed wheel) | ~1,100 oz·in; the worm is self-locking, so a plate can't drop if power cuts. A flanged ball bearing (F608ZZ) at each end of the worm takes the ~105 lb sideways push, so the servo only turns it |
     | Shoulder swivel | STS3215 through a 3:1 capstan (Dyneema rope), nitinol brake | ~400 oz·in; holds with the power off |
-    | Elbow | STS3215 through a 4:1 capstan (Dyneema rope), nitinol brake | ~550 oz·in (needs ~530); holds with the power off |
+    | Elbow | STS3215 through a 4:1 capstan (Dyneema rope) on a full round drum, so it swings about 300° and the arm folds flat; nitinol brake | ~550 oz·in (needs ~530); holds with the power off |
     | Wrist tilt | STS3215, direct | ~140 oz·in (needs ~100) |
     | Wrist twist | STS3215, direct | keeps glasses level |
     | Fingers | standard-size 20 kg·cm (280 oz·in) digital servo in the wrist housing, pulling the tendons | firm grip on a glass |

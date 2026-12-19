@@ -76,3 +76,7 @@ Carriers v2 for 608 bearings printed clean after re-leveling on freshly cleaned 
 ## 2026-12-19: Stringing on the output drum
 
 `SK_CAP_5_OUT_DRUM` showed fine PETG hairs inside its holes on the first layers. A check of the G-code found no travel moves over the holes: the hairs were ooze from long travel moves with no retract. The remaining files (capstan 6–8 and belt 1–5) were resliced at 235°C after the first layer, with a retract before any travel longer than 0.4 in (10 mm). Each adds about 10% to print time. The drum print kept going; its strings pull out by hand.
+
+## 2026-12-19: Tower arm elbow gets a full round drum
+
+To fold flat into the top deck, each tower arm's elbow bends about 170°. The half-circle capstan sector only gave about 160° once the rope anchors took their room, so the elbow output is now a full round 3.39 in drum (still 4:1), which swings about 300°. Updated in the design and strength docs and the 3D model.
