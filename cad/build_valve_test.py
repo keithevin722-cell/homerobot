@@ -159,9 +159,12 @@ petg = (stamp("valve/duct_outer", parts["duct_outer"]).translate((-55, 40, 0)) +
         + stamp("valve/pinch_plunger", parts["pinch_plunger"].rotate((90, 0, 0))).translate((40, 50, 0)) + stamp("valve/pinch_cam", parts["pinch_cam"]).translate((-15, 5, 0))
         + stamp("valve/axle_pin", parts["axle_pin"]).translate((45, 28, 0))
         + stamp("valve/seg_a", parts["seg_a"]).translate((0, -45, 0)) + stamp("valve/seg_b", parts["seg_b"]).translate((50, -10, 0)))
-tpu = (stamp("valve/wiper_TPU", parts["wiper_TPU"]).translate((-30, 0, 0)) + stamp("valve/pinch_tube_TPU", parts["pinch_tube_TPU"]).translate((5, 0, 0))
-       + stamp("valve/duckbill_TPU", parts["duckbill_TPU"]).translate((30, 0, 0)) + stamp("valve/seal_air_TPU", parts["seal_air_TPU"]).translate((-30, 30, 0))
-       + stamp("valve/seal_water_TPU", parts["seal_water_TPU"]).translate((5, 30, 0)))
+# TPU plate v2: v1 printed the parts too close together (0.3 in) and TPU strings fused them, so the
+# small parts now sit about 1.2 in or more apart and the tall pinch tube prints on its own plate.
+tpu = (stamp("valve/wiper_TPU", parts["wiper_TPU"]).translate((-50, 0, 0)) + stamp("valve/duckbill_TPU", parts["duckbill_TPU"]).translate((50, 0, 0))
+       + stamp("valve/seal_air_TPU", parts["seal_air_TPU"]).translate((0, 45, 0)) + stamp("valve/seal_water_TPU", parts["seal_water_TPU"]).translate((0, -45, 0)))
+tube_plate = stamp("valve/pinch_tube_TPU", parts["pinch_tube_TPU"])
+export(tube_plate, "stl/valve_pinch_tube_TPU_plate.stl", "TPU")
 export(petg, "stl/valve_test_PETG.stl", "PETG", center=False); export(tpu, "stl/valve_test_TPU.stl", "TPU", center=False)
 for n, m in (("PETG", petg), ("TPU", tpu)):
     print("plate", n, np.round(np.array(m.bounding_box()), 1))

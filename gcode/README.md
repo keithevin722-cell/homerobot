@@ -28,9 +28,10 @@ Prints the vacuum test pieces; see `docs/valve-test.md` for assembly and tests.
 | File | Material | Time | Weight |
 |---|---|---|---|
 | SK_VALVE_TEST_PETG.gcode | PETG | ~8.0 h | ~104 g |
-| SK_VALVE_TEST_TPU.gcode | TPU 95A | ~36 min | ~5 g |
+| SK_VALVE_TEST_TPU.gcode (v2) | TPU 95A | ~14 min | ~2 g |
+| SK_PINCH_TUBE_TPU.gcode | TPU 95A | ~27 min | ~3 g |
 
-Same PETG and TPU settings as above. Checked: every move inside the bed, max Z matches the tallest part (3.5 in duct and 2.4 in tube), heaters off at the end, header filled in.
+Same PETG and TPU settings as above, except the two valve-test TPU files: v1 printed the parts 0.3 in apart and TPU strings fused them, so v2 spreads the wiper, duckbill and 2 seal rings at least 1.1 in apart, moves the 2.4 in pinch tube to its own file (with a brim), and adds light retraction (0.04 in / 1 mm) with travel kept inside each part. Checked: every move inside the bed, max Z matches the tallest part (3.5 in duct and 2.4 in tube), heaters off at the end, header filled in.
 
 ## Dock port test
 Checks that COMET's base ports seal on the dock and don't drip when he leaves; see `docs/dock.md`.

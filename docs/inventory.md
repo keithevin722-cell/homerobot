@@ -2,7 +2,7 @@
 
 Everything on hand for COMET: filament, electronics, tools and printed parts. The same list is the Inventory tab of the [parts list](COMET_parts_list.xlsx). Tell Claude what you buy, print, use up or scrap, and it gets updated here.
 
-**Summary:** 2 sealed, 2 in use, 2 unknown, 5 on hand, 7 assembled, 1 printing, 1 scrap.
+**Summary:** 2 sealed, 2 in use, 1 unknown, 5 on hand, 7 assembled, 2 scrap, 1 printing.
 
 ## Filament
 
@@ -11,7 +11,7 @@ Everything on hand for COMET: filament, electronics, tools and printed parts. Th
 | Inland PETG+ white, 1 kg spool | `C-B0006` | 3 spools | Sealed | Micro Center, $13.99 each. Prints with our PETG settings (240°C, 80°C bed). | 2026-12-18 |
 | Inland TPU black, 1 kg spool | `C-B0007` | 1 spool | Sealed | Micro Center, $24.99. Our TPU G-code prints at 225°C. | 2026-12-18 |
 | Creality CR-PETG white, 1 kg spool (on the printer) | `C-B0006` | 1 spool | In use | Box says 230–250°C. About a third to half left judging by the spool window (roughly 300–500 g); weigh it for an exact number. |  |
-| Black TPU spool (tires, seals) | `C-B0007` | 1 spool | Unknown | Used for the tire and valve seals. How much is left: confirm. |  |
+| Black TPU spool (used for the tire) | `C-B0007` | 1 spool | Unknown | The only TPU part left from it is the tire. How much is left on the spool: confirm. |  |
 
 ## Electronics
 
@@ -45,7 +45,7 @@ Everything on hand for COMET: filament, electronics, tools and printed parts. Th
 
 | Item | Part # | Qty | Status | Notes | Added |
 |---|---|---|---|---|---|
-| Valve test TPU parts: wiper, pinch tube, duckbill, 2 seal rings | `C-VT304, 308, 309, 313, 314` | 1 set | Unknown | Was printing Dec 13; result not logged. Confirm. | 2026-12-13 |
+| Valve test TPU parts: wiper, pinch tube, duckbill, 2 seal rings | `C-VT304, 308, 309, 313, 314` | 0 set | Scrap | Printed too close together and fused; thrown out Dec 18. Reprint with SK_VALVE_TEST_TPU v2 + SK_PINCH_TUBE_TPU. | 2026-12-18 |
 
 ## Printed: arm test
 
@@ -61,6 +61,5 @@ Everything on hand for COMET: filament, electronics, tools and printed parts. Th
 
 ## To confirm
 
-- Black TPU spool (tires, seals)
-- Valve test TPU parts: wiper, pinch tube, duckbill, 2 seal rings
+- Black TPU spool (used for the tire)
 - Worm halves, v2.1 quick print (PETG)

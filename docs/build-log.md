@@ -43,3 +43,6 @@ Assembled with no glue or pins to check the fit first. The v2 pin holes were too
 
 3 × Inland PETG+ white 1 kg ($13.99 each), 1 × Inland TPU black 1 kg ($24.99) and 1 × Adafruit DRV8833 ($5.99): about $72 before tax. The PETG+ prints with our existing PETG settings. Keep the unopened spools sealed so they stay dry.
 
+## Dec 18, 2026: valve test TPU parts scrapped
+The TPU valve test parts from Dec 13 (wiper, pinch tube, duckbill, 2 seal rings) printed too close together and fused, so they went in the trash. The only TPU part on hand is the tire on its wheel. Cause: parts only 0.3 in apart, retraction off (so every move between parts dragged a TPU string), and a thin 2.4 in pinch tube wobbling next to them. Fixed in `SK_VALVE_TEST_TPU` v2 (parts at least 1.1 in apart, light retraction, travel kept inside each part) and a separate `SK_PINCH_TUBE_TPU` with a brim.
+
