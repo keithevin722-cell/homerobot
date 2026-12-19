@@ -58,3 +58,6 @@ The input drum's bed face came out rough (first layer not squished), so the Z of
 
 ![Capstan bearing carriers](photos/2026-12-19-capstan-carriers.jpg)
 
+## Dec 19, 2026: belt test joint drawn
+A second test joint to compare with the capstan: a store-bought Gates PowerGrip GT3 belt (3 mm pitch, 15 mm wide, 360 mm loop) at 5:1, with a keeper plate round the small cog and the same sliding-carrier tensioner, brake and lever. Store-bought belt, because a printed belt can't carry the load. See [belt-test.md](belt-test.md).
+

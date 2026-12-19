@@ -40,6 +40,7 @@ Everything is stored in this repo and hosted with GitHub Pages: **https://keithe
 | Valve + duct test | https://keithevin722-cell.github.io/homerobot/docs/valve-test | `docs/valve-test.md` |
 | Build log (photos) | https://keithevin722-cell.github.io/homerobot/docs/build-log | `docs/build-log.md` |
 | Capstan test joint (rope drive + nitinol brake) | https://keithevin722-cell.github.io/homerobot/docs/capstan-test | `docs/capstan-test.md` |
+| Belt test joint (toothed belt + keeper plate) | https://keithevin722-cell.github.io/homerobot/docs/belt-test | `docs/belt-test.md` |
 | Arm gear test + pad cap | https://keithevin722-cell.github.io/homerobot/docs/arm-test | `docs/arm-test.md` |
 | Dock (base station) | https://keithevin722-cell.github.io/homerobot/docs/dock | `docs/dock.md` |
 | Fits & snap rules | https://keithevin722-cell.github.io/homerobot/docs/fits | `docs/fits.md` |

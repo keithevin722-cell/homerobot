@@ -4,7 +4,7 @@ Every COMET part has its own number, like a UPC for the robot.
 
 **Format:** `C-LG101-A` = version · group + number · revision.
 - **Version:** C = COMET body and built-in parts, S = swappable module or shared part (see [limb port](limb-port.md))
-- **Group:** LP limb port, LG legs and wheels, AR arms, VT valve and segment tests, DK dock, CP capstan test joint (more groups as the design grows)
+- **Group:** LP limb port, LG legs and wheels, AR arms, VT valve and segment tests, DK dock, CP capstan test joint, BT belt test joint (more groups as the design grows)
 - **Revision:** A is the first version; the letter goes up each time the part's shape changes
 - **Bought parts:** C-B0001 and up, in the parts list order (never stamped)
 
@@ -81,6 +81,16 @@ Every COMET part has its own number, like a UPC for the robot.
 | `C-CP107-A` | Capstan test: brake tower + nitinol wire bar | PETG | Yes, 0.20 in letters |
 | `C-CP108-A` | Capstan test: brake pin slider | PETG | No (too small or no flat face) |
 | `C-CP109-A` | Capstan test: output axle cap (print 2) | PETG | No (too small or no flat face) |
+
+## Belt test joint
+
+| Part # | Part | Material | Stamped |
+|---|---|---|---|
+| `C-BT101-A` | Belt test: frame (base + cheeks, 4.1 in axle spacing) | PETG | Yes, 0.20 in letters |
+| `C-BT102-A` | Belt test: 80-tooth GT 3 mm pulley (608ZZ hub, lever bolts on) | PETG | Yes, 0.20 in letters |
+| `C-BT104-A` | Belt test: printed 16-tooth cog + lock disc | PETG | Yes, 0.20 in letters |
+| `C-BT105-A` | Belt test: lock disc collar (for a store-bought 16T cog) | PETG | Yes, 0.20 in letters |
+| `C-BT110-A` | Belt test: belt keeper plate (screws to carrier A) | PETG | No (too small or no flat face) |
 
 ## Bought parts
 
@@ -163,6 +173,8 @@ Same numbers as the Part # column in the [parts list](../app/parts.html).
 | `C-B0107` | 8 mm steel rod (mild steel, not hardened), 3 ft |
 | `C-B0113` | Steel compression springs, small assortment (brake pins) |
 | `C-B0114` | 3 mm × 16 mm steel dowel pins, pack |
+| `C-B0115` | Gates PowerGrip GT3 belt, 3 mm pitch, 15 mm wide, 360 mm loop (360-3MGT-15) |
+| `C-B0116` | Gates PowerGrip GT2 sprocket, 16 teeth, 3 mm pitch, 15 mm (3MR-16S-15) |
 
 ## Retired numbers
 

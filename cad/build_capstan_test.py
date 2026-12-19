@@ -62,24 +62,24 @@ def dbore(y0, y1, x=0, z=0):
 
 # ---------------- frame: base + two cheeks ----------------
 def frame():
-    m = box(-112, 42, -50, CHK_IN + CHK_T, 0, 6)
+    m = box(XI - 37, 42, -50, CHK_IN + CHK_T, 0, 6)
     for cy0 in (-(CHK_IN + CHK_T), CHK_IN):
-        prof = Manifold.batch_hull([box(-104, 30, cy0, cy0 + CHK_T, 0, 6), ycyl(28, cy0, cy0 + CHK_T, 0, ZA), box(-104, -46, cy0, cy0 + CHK_T, 0, 92)])
+        prof = Manifold.batch_hull([box(XI - 29, 30, cy0, cy0 + CHK_T, 0, 6), ycyl(28, cy0, cy0 + CHK_T, 0, ZA), box(XI - 29, XI + 29, cy0, cy0 + CHK_T, 0, 92)])
         m += prof
-    for gx in (-100, -60, -20, 20):                                     # gussets on the outside of cheek A
+    for gx in sorted(set([XI - 25, XI + 15] + list(range(int(XI + 55), 21, 40)) + [20])):                                     # gussets on the outside of cheek A
         m += Manifold.batch_hull([box(gx, gx + 4, -(CHK_IN + CHK_T) - 0.01, -(CHK_IN + CHK_T), 6, 60),
                                   box(gx, gx + 4, -50, -(CHK_IN + CHK_T), 6, 6.01)])
     m -= box(-40, 43, -CHK_IN, CHK_IN, -1, 7)                           # open floor between the cheeks, so the lever can swing down
     m -= ytear(8 + HOLE, -40, 40, 0, ZA)                                # output axle (fixed)
     for cy0 in (-(CHK_IN + CHK_T), CHK_IN):                             # carrier windows: 24 x 22 carrier + 10 mm travel
         m -= box(XI - 17, XI + 17, cy0 - 1, cy0 + CHK_T + 1, ZA - 11 - SLIDE / 2, ZA + 11 + SLIDE / 2)
-        m -= xtear(3.2 + HOLE, -110, XI - 16, cy0 + CHK_T / 2, ZA)      # tension screws, head on the cheek's end
+        m -= xtear(3.2 + HOLE, XI - 35, XI - 16, cy0 + CHK_T / 2, ZA)      # tension screws, head on the cheek's end
     yo = CHK_IN + CHK_T                                                 # cheek B outer face
     m -= box(XI - (SL + SLIDE) / 2, XI + (SL + SLIDE) / 2, yo - (CHK_T - WEB), yo + 1, PIN_Z - (SL + SLIDE) / 2, PIN_Z + (SL + SLIDE) / 2)  # slider pocket
     m -= ytear(3 + HOLE + SLIDE, CHK_IN - 1, yo, XI, PIN_Z)            # pin hole through the web
     for bx in (XI - 10, XI + 10):                                       # brake tower screws (M3 self-tapping)
         m -= ycyl((2.5 + HOLE) / 2, yo - 10, yo + 1, bx, 15)
-    for x, y in ((-104, -42), (34, -42), (-104, 20), (34, 20)):         # clamp the frame to a table edge
+    for x, y in ((XI - 29, -42), (34, -42), (XI - 29, 20), (34, 20)):         # clamp the frame to a table edge
         m -= zcyl((5 + HOLE) / 2, -1, 8, x, y)
     return m
 

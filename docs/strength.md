@@ -143,6 +143,8 @@ The tubes are hollow, so the leg's air channel or water line can run inside them
 
 **Step 1: capstan test joint** (printable now, `cad/build_capstan_test.py`, see [capstan-test.md](capstan-test.md)): one knee-size 5:1 capstan with its brake, on a bench frame, with a 6 in lever.
 
+**Step 1b: belt test joint** ([belt-test.md](belt-test.md)): the same joint with a store-bought Gates 3 mm GT belt, 15 mm wide (about 67 lb working pull), and a keeper plate. With a 3.0 in joint pulley, the belt pull stays under its rating even for the one-leg lift (about 53 lb). The drive that does better goes into test leg rev B.
+
 **Step 2: test leg rev B**, with twin-servo hip and knee capstans, brakes and the tube femur and tibia:
 
 1. **Full-weight lift:** hang **26 lb** at the foot in the stair pose (knee about 3 in, hip about 6 in out) and have the leg lift it 2 in and lower it, 5 times. Watch the servo load and temperature.

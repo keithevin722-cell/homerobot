@@ -55,6 +55,11 @@ PARTS = {
     "capstan/brake_bar": ("C-CP107-A", "Capstan test: brake tower + nitinol wire bar", "PETG"),
     "capstan/slider":    ("C-CP108-A", "Capstan test: brake pin slider", "PETG"),
     "capstan/axle_cap":  ("C-CP109-A", "Capstan test: output axle cap (print 2)", "PETG"),
+    "belt/frame":        ("C-BT101-A", "Belt test: frame (base + cheeks, 4.1 in axle spacing)", "PETG"),
+    "belt/out_pulley":   ("C-BT102-A", "Belt test: 80-tooth GT 3 mm pulley (608ZZ hub, lever bolts on)", "PETG"),
+    "belt/in_cog":       ("C-BT104-A", "Belt test: printed 16-tooth cog + lock disc", "PETG"),
+    "belt/lock_collar":  ("C-BT105-A", "Belt test: lock disc collar (for a store-bought 16T cog)", "PETG"),
+    "belt/keeper":       ("C-BT110-A", "Belt test: belt keeper plate (screws to carrier A)", "PETG"),
 }
 STAMPED = {}   # key -> text size in mm, or None if no room (filled in as parts are stamped)
 import json, os

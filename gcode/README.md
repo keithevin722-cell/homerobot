@@ -60,6 +60,19 @@ One part (or one small set) per file, so a failed print wastes little. Print the
 
 PETG settings as above, with 40% gyroid (30% for the frame) because the drums and lever carry the joint load. No supports: horizontal holes have pointed tops. Checked: every move inside the bed, max Z matches the tallest part (4.1 in frame), heaters off at the end, header filled in, small sets spaced at least 0.47 in apart.
 
+## Belt test joint
+The belt version of the capstan test (Gates 3 mm GT belt, 15 mm wide, keeper plate); see `docs/belt-test.md`. Carriers, crank, slider, axle caps, lever and brake tower are shared with the capstan test.
+
+| File | Material | Time | Filament |
+|---|---|---|---|
+| SK_BELT_1_IN_COG.gcode | PETG | ~2.7 h | ~1.2 oz (34 g) |
+| SK_BELT_2_KEEPER.gcode | PETG | ~13 min | ~0.1 oz (2 g) |
+| SK_BELT_3_LOCK_COLLAR.gcode | PETG | ~2.5 h | ~1.1 oz (31 g) |
+| SK_BELT_4_OUT_PULLEY.gcode | PETG | ~4.1 h | ~2.0 oz (56 g) |
+| SK_BELT_5_FRAME.gcode | PETG | ~17.6 h | ~9.2 oz (260 g) |
+
+Same PETG settings, 40% gyroid (30% frame), no supports. Checked: every move inside the bed, heaters off at the end, header filled in.
+
 ## Arm worm-drive test + wheel pad cap
 See `docs/arm-test.md`.
 
