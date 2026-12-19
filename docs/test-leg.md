@@ -1,6 +1,8 @@
 # Test wheel-leg (prototype 1, v2: snap-fit)
 
-Goal: prove that a simplified version of one of Comet's six base limbs (hip + knee + wheel) can carry its share of the body and place its foot on a step up to 8.3 in rise.
+Goal: prove the fits, the snap-together build, the wheel drive and the leg motion of one simplified limb (hip + knee + wheel), and that it can place its foot on a step up to 8.3 in rise.
+
+**This is rev A, with the servos driving the joints directly.** That's fine for fits and motion, but too weak to carry his weight on stairs. The full-strength leg is **test leg rev B**: 5:1 rope capstans with nitinol brakes at the hip and knee, after the [capstan test joint](capstan-test.md) passes ([strength.md](strength.md)).
 The full limb adds hip yaw, a wrist, a telescoping forearm, and the flip-up wheel-hand with four fingers. Those come after this test passes.
 
 ## Print (CR-6 SE)
@@ -28,6 +30,6 @@ To change dimensions, edit `cad/build_stl.py` (manifold3d) and run `cd cad && py
 ## Test plan
 1. Snap a servo into the hip bracket first: press it straight down until both hooks click over the ears. To release it, push the hooks outward with a fingernail. If anything is tight or loose, measure it and update `cad/build_stl.py`.
 2. Mount the hip bracket to a board with the leg hanging free. Sweep the hip and knee, and check the range and that nothing collides.
-3. Add a 0.65 kg weight (about 1/6 of the robot, since he stands on up to six limbs) above the hip. Check that the servos hold position without overheating.
+3. Hang a light weight (about 1 lb) at the wheel and check that the servos hold position without overheating. Rev A isn't meant to carry stair loads; that's rev B's job.
 4. Place an 8.3 in block: script the step trajectory. The foot must land fully on top.
 5. Drive the wheel on carpet and wood. Check grip and stall current.

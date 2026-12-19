@@ -87,6 +87,7 @@ const hemi=new THREE.HemisphereLight(0xffffff,0x667788,0.75);scene.add(hemi);
 const sun=new THREE.DirectionalLight(0xffffff,0.85);sun.position.set(40,70,30);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);
 Object.assign(sun.shadow.camera,{left:-60,right:60,top:60,bottom:-60});scene.add(sun);
 const M=(c,o={})=>new THREE.MeshStandardMaterial(Object.assign({color:c,roughness:.45,metalness:.05},o));
+const rope=M(0x2f5bc4,{roughness:.6});   // Dyneema capstan rope
 const white=M(0xf4f4f1,{roughness:.25}),black=M(0x0d0d0f,{roughness:.35}),gold=M(0xc8964f,{metalness:.6,roughness:.3}),
  rubber=M(0x26272a,{roughness:.9}),grey=M(0x8a8d92,{metalness:.5,roughness:.4}),dark=M(0x3a3c40),amber=new THREE.MeshBasicMaterial({color:0xffb347});
 function sq(w,d,r){const s=new THREE.Shape(),x=-w/2,y=-d/2;s.moveTo(x+r,y);s.lineTo(x+w-r,y);s.quadraticCurveTo(x+w,y,x+w,y+r);
@@ -159,7 +160,14 @@ function plug(g,mat=white){mesh(new THREE.BoxGeometry(0.5,2.2,2.2),mat,[0.38,0,0
 const B={};
 B.cap=py=>{const g=new THREE.Group();mesh(new THREE.BoxGeometry(0.4,2.3,2.3),white,[0.3,0,0],g);mesh(new THREE.BoxGeometry(0.42,1.2,1.2),gold,[0.32,0,0],g);return g};
 B.leg=py=>{const g=new THREE.Group();plug(g);mesh(new THREE.BoxGeometry(1.4,1.8,1.8),white,[1.2,0,0],g);
+ [-1,1].forEach(sg=>{const d=mesh(new THREE.CylinderGeometry(1.0,1.0,0.3,24),white,[1.2,0,sg*0.75],g);d.rotation.x=Math.PI/2;   // hip: twin-servo capstan drums
+  const r=mesh(new THREE.TorusGeometry(1.0,0.07,6,32),rope,[1.2,0,sg*0.75],g)});
  tube([1.4,0.3],[5,2.2],0.6,white,g);tube([5,2.2],[8.2,-py+1.8],0.5,white,g);
+ {const a=Math.atan2(0.3-2.2,1.4-5);   // knee: 5:1 capstan sector facing the hip, rope round its rim; input drum + brake disc on the femur
+  const sc=mesh(new THREE.CylinderGeometry(2.1,2.1,0.4,32,1,false,a,Math.PI),M(0xe6e6e2,{roughness:.3}),[5,2.2,0],g);sc.rotation.x=Math.PI/2;
+  const rr=mesh(new THREE.TorusGeometry(2.1,0.07,6,40,Math.PI),rope,[5,2.2,0],g);rr.rotation.z=a-Math.PI/2;
+  const id=mesh(new THREE.CylinderGeometry(0.45,0.45,0.6,16),rope,[2.4,0.85,0],g);id.rotation.x=Math.PI/2;
+  const ld=mesh(new THREE.CylinderGeometry(0.75,0.75,0.18,20),gold,[2.4,0.85,0.4],g);ld.rotation.x=Math.PI/2}
  const w=mesh(new THREE.CylinderGeometry(1.8,1.8,1.0,28),rubber,[8.2,-py+1.8,0],g);w.rotation.x=Math.PI/2;
  const h=mesh(new THREE.CylinderGeometry(0.8,0.8,1.05,20),gold,[8.2,-py+1.8,0],g);h.rotation.x=Math.PI/2;g.userData.spin=[w];return g};
 B.wand=py=>{const g=B.leg(py);const H=[8.2,-py+1.8,0];  // 3-stage wand reaching under the bed, nozzle at the middle

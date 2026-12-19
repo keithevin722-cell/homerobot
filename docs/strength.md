@@ -8,7 +8,7 @@ COMET has to carry his own full weight on stairs, tanks full, with only some fee
 
 ## How heavy he is
 
-This is an estimate for the Home setup, fully loaded. It went up from 22.4 lb: the capstans are counted with all their axles and bearings now, and the hips have a second servo.
+This is an estimate for the Home setup, fully loaded, counting every capstan axle and bearing and the hips' second servos.
 
 | Part | Weight |
 |---|---|
@@ -55,7 +55,7 @@ The knee lever is about 3 in (knee to foot, sideways) and the hip lever is about
 
 Lifting on one leg is a short move (a few seconds). The rest of the time the brakes hold the legs, so the servos don't have to.
 
-**Speed:** the servo turns about 45 rpm, so the hips and knees turn 9 rpm, about 54° a second. That's twice as fast as the old 10:1 hip plan.
+**Speed:** the servo turns about 45 rpm, so the hips and knees turn 9 rpm, about 54° a second.
 
 ## Capstan drives
 
@@ -127,8 +127,8 @@ The tubes are hollow, so the leg's air channel or water line can run inside them
 ## Tower arm joints
 
 - **Shoulder lift:** stays a 20:1 worm drive. It locks itself, so it needs no brake. A 2 lb load at full reach puts about **105 lb** of sideways push on the worm, so a flanged ball bearing (F608ZZ) at each end carries it and the servo only turns the worm.
-- **Elbow:** 4:1 capstan with a nitinol brake (was a 4:1 GT2 belt).
-- **Swivel:** 3:1 capstan with a nitinol brake (was a 3:1 GT2 belt).
+- **Elbow:** 4:1 capstan with a nitinol brake.
+- **Swivel:** 3:1 capstan with a nitinol brake.
 
 ## Stair rules (updated)
 

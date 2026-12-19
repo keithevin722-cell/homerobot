@@ -272,9 +272,8 @@ Comet tucks into one smooth, closed box: limbs fold under, the tower arm lies fl
 - Full design: `docs/dock.md`. 3D: "Dock demo" in `app/comet3d.html`.
 
 ## Targets
-- Total mass about 22 lb (10 kg) fully loaded, from the weight budget in [strength.md](strength.md) (the old 3.5–4 kg target was set before six limbs and two tower arms). Weigh the real parts as they arrive.
+- Total mass about 26 lb fully loaded, from the weight budget in [strength.md](strength.md). Weigh the real parts as they arrive.
 - Step time 30–60 s; floor speed ~1 ft/s
 
 ## Design history (superseded)
 - v1: four 2-DOF wheel-legs + one arm on a box body. v2: four identical swap-limbs, balancing on two. v3: one-stage telescoping body + internal carousel. v4/v5: six limbs incl. two shoulder arms on the upper shell, 2-ring lift, graphite/copper then earth-tone styling. All replaced by the current design above.
-- Nitinol springs were considered for weight saving and dropped.

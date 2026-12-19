@@ -75,4 +75,4 @@ An original home robot: a sleek, glossy white soft-square shell, a black screen 
 - **Easy to stop:** say "Not now, Comet," tap his screen, or use the app. He shrugs (eyes squint), stops, and dances less often for a while.
 
 ## Earlier looks (retired)
-- A graphite box with copper trim and one wide amber eye behind a sliding shutter, then an earth-tone palette (sage, terracotta, cocoa). Both were replaced by the glossy white look above. The old 3D model is kept as `app/comet3d-old.html` for reference.
+- A graphite box with copper trim and one wide amber eye behind a sliding shutter, then an earth-tone palette (sage, terracotta, cocoa). Both were replaced by the glossy white look above.
