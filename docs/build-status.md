@@ -34,7 +34,7 @@ Test leg assembly is waiting on: `C-LG103` tibia (not printed yet), plus the ser
 - [ ] Valve test, TPU seals (`SK_VALVE_TEST_TPU` v2 + `SK_PINCH_TUBE_TPU`): v1 printed too close together and was thrown out Dec 18; v2 spaces them out
 - [ ] Valve test, PETG parts (`SK_VALVE_TEST_PETG`, 8.0 h): `C-VT301`–`C-VT312`
 - [ ] `C-DK403` Dock nozzle face ring, TPU (`SK_DOCK_PORT_TPU`)
-- [ ] **Capstan test joint** ([capstan-test.md](capstan-test.md)), 3 PETG plates, about 33 h and 1 lb of PETG: `SK_CAPSTAN_A_FRAME` (`C-CP101`, 14.5 h), `SK_CAPSTAN_B_DRUMS` (`C-CP102`, `C-CP104`–`C-CP106`, `C-CP108`, `C-CP109`, 11.6 h), `SK_CAPSTAN_C_LEVER_BRAKE` (`C-CP103`, `C-CP107`, 7.1 h)
+- [ ] **Capstan test joint** ([capstan-test.md](capstan-test.md)), 8 small PETG files, about 33 h and 1 lb of PETG: `SK_CAP_1_IN_DRUM` → `SK_CAP_8_FRAME`. **Next print: `SK_CAP_1_IN_DRUM` (2.9 h)**
 
 ## 4. Bought parts
 

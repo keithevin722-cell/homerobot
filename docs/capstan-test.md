@@ -8,11 +8,18 @@ CAD: `cad/build_capstan_test.py` · STLs: `stl/capstan_*.stl` · whole assembly 
 
 ## What to print (PETG)
 
-| File | Parts | Time | Filament |
+One part (or one small set) per file, so a failed print wastes little. Print in this order: the small parts first, so you can press the bearings in and check the fits before the 14.5 h frame.
+
+| File | Part | Time | Filament |
 |---|---|---|---|
-| `gcode/SK_CAPSTAN_A_FRAME.gcode` | frame: base + both cheeks (`C-CP101`) | ~14.5 h | ~213 g (7.5 oz) |
-| `gcode/SK_CAPSTAN_B_DRUMS.gcode` | output drum (`C-CP102`), input drum + lock disc (`C-CP104`), 2 bearing carriers (`C-CP105`), crank (`C-CP106`), brake slider (`C-CP108`), 2 axle caps (`C-CP109`) | ~11.6 h | ~150 g (5.3 oz) |
-| `gcode/SK_CAPSTAN_C_LEVER_BRAKE.gcode` | 6 in lever (`C-CP103`), brake tower + wire bar (`C-CP107`) | ~7.1 h | ~95 g (3.4 oz) |
+| SK_CAP_1_IN_DRUM.gcode | input drum + lock disc (`C-CP104`) | ~2.9 h | ~1.3 oz (37 g) |
+| SK_CAP_2_CARRIERS.gcode | 2 bearing carriers (`C-CP105`) | ~1.0 h | ~0.4 oz (12 g) |
+| SK_CAP_3_SLIDER_CAPS.gcode | brake slider + 2 axle caps (`C-CP108`, `C-CP109`) | ~19 min | ~0.1 oz (3 g) |
+| SK_CAP_4_CRANK.gcode | crank / servo coupler (`C-CP106`) | ~48 min | ~0.4 oz (10 g) |
+| SK_CAP_5_OUT_DRUM.gcode | output drum (`C-CP102`) | ~6.4 h | ~3.1 oz (88 g) |
+| SK_CAP_6_LEVER.gcode | 6 in lever (`C-CP103`) | ~2.7 h | ~1.2 oz (35 g) |
+| SK_CAP_7_BRAKE_BAR.gcode | brake tower + wire bar (`C-CP107`) | ~4.4 h | ~2.1 oz (60 g) |
+| SK_CAP_8_FRAME.gcode | frame: base + both cheeks (`C-CP101`) | ~14.5 h | ~7.5 oz (213 g) |
 
 About 33 h and 460 g (1 lb) in all. 240°C nozzle, 80°C bed, 0.008 in (0.2 mm) layers, 4 walls, gyroid infill (30% frame, 40% the rest), no supports. Every part lies on a flat face; horizontal holes have pointed tops so they print without support.
 

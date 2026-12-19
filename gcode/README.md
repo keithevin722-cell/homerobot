@@ -46,13 +46,20 @@ PLA fit-check version: `pla/PLA_DOCK_PORT.gcode`.
 ## Capstan test joint
 One knee-size 5:1 capstan (Dyneema rope) with its nitinol brake and a 6 in lever; see `docs/capstan-test.md`.
 
-| File | Material | Time | Filament |
-|---|---|---|---|
-| SK_CAPSTAN_A_FRAME.gcode | PETG | ~14.5 h | ~7.5 oz (213 g) |
-| SK_CAPSTAN_B_DRUMS.gcode | PETG | ~11.6 h | ~5.3 oz (150 g) |
-| SK_CAPSTAN_C_LEVER_BRAKE.gcode | PETG | ~7.1 h | ~3.4 oz (95 g) |
+One part (or one small set) per file, so a failed print wastes little. Print them in this order: the small parts first, so you can check the bearing fits before the long frame.
 
-PETG settings as above, with 40% gyroid (30% for the frame) because the drums and lever carry the joint load. No supports: horizontal holes have pointed tops. Checked: every move inside the bed, max Z matches the tallest part (4.1 in frame), heaters off at the end, header filled in, every part on a plate at least 0.2 in from its neighbors.
+| File | Part | Time | Filament |
+|---|---|---|---|
+| SK_CAP_1_IN_DRUM.gcode | input drum + lock disc (`C-CP104`) | ~2.9 h | ~1.3 oz (37 g) |
+| SK_CAP_2_CARRIERS.gcode | 2 bearing carriers (`C-CP105`) | ~1.0 h | ~0.4 oz (12 g) |
+| SK_CAP_3_SLIDER_CAPS.gcode | brake slider + 2 axle caps (`C-CP108`, `C-CP109`) | ~19 min | ~0.1 oz (3 g) |
+| SK_CAP_4_CRANK.gcode | crank / servo coupler (`C-CP106`) | ~48 min | ~0.4 oz (10 g) |
+| SK_CAP_5_OUT_DRUM.gcode | output drum (`C-CP102`) | ~6.4 h | ~3.1 oz (88 g) |
+| SK_CAP_6_LEVER.gcode | 6 in lever (`C-CP103`) | ~2.7 h | ~1.2 oz (35 g) |
+| SK_CAP_7_BRAKE_BAR.gcode | brake tower + wire bar (`C-CP107`) | ~4.4 h | ~2.1 oz (60 g) |
+| SK_CAP_8_FRAME.gcode | frame: base + both cheeks (`C-CP101`) | ~14.5 h | ~7.5 oz (213 g) |
+
+PETG settings as above, with 40% gyroid (30% for the frame) because the drums and lever carry the joint load. No supports: horizontal holes have pointed tops. Checked: every move inside the bed, max Z matches the tallest part (4.1 in frame), heaters off at the end, header filled in, small sets spaced at least 0.47 in apart.
 
 ## Arm worm-drive test + wheel pad cap
 See `docs/arm-test.md`.
