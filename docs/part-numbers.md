@@ -4,7 +4,7 @@ Every COMET part has its own number, like a UPC for the robot.
 
 **Format:** `C-LG101-A` = version · group + number · revision.
 - **Version:** C = COMET body and built-in parts, S = swappable module or shared part (see [limb port](limb-port.md))
-- **Group:** LP limb port, LG legs and wheels, AR arms, VT valve and segment tests, DK dock (more groups as the design grows)
+- **Group:** LP limb port, LG legs and wheels, AR arms, VT valve and segment tests, DK dock, CP capstan test joint (more groups as the design grows)
 - **Revision:** A is the first version; the letter goes up each time the part's shape changes
 - **Bought parts:** C-B0001 and up, in the parts list order (never stamped)
 
@@ -67,6 +67,20 @@ Every COMET part has its own number, like a UPC for the robot.
 | `C-DK401-A` | Dock port test: COMET side | PETG | Yes, 0.20 in letters |
 | `C-DK402-A` | Dock port test: dock side (nozzles) | PETG | Yes, 0.20 in letters |
 | `C-DK403-A` | Dock nozzle face ring | TPU | No (too small or no flat face) |
+
+## Capstan test joint
+
+| Part # | Part | Material | Stamped |
+|---|---|---|---|
+| `C-CP101-A` | Capstan test: frame (base + cheeks) | PETG | Yes, 0.20 in letters |
+| `C-CP102-A` | Capstan test: output drum, 5:1 (608ZZ hub, rope anchors) | PETG | Yes, 0.20 in letters |
+| `C-CP103-A` | Capstan test: 6 in lever | PETG | Yes, 0.20 in letters |
+| `C-CP104-A` | Capstan test: input drum + lock disc | PETG | Yes, 0.20 in letters |
+| `C-CP105-A` | Capstan test: sliding bearing carrier (print 2) | PETG | Yes, 0.12 in letters |
+| `C-CP106-A` | Capstan test: crank / servo horn coupler | PETG | Yes, 0.16 in letters |
+| `C-CP107-A` | Capstan test: brake tower + nitinol wire bar | PETG | Yes, 0.20 in letters |
+| `C-CP108-A` | Capstan test: brake pin slider | PETG | No (too small or no flat face) |
+| `C-CP109-A` | Capstan test: output axle cap (print 2) | PETG | No (too small or no flat face) |
 
 ## Bought parts
 
@@ -132,7 +146,6 @@ Same numbers as the Part # column in the [parts list](../app/parts.html).
 | `C-B0056` | Plumbed module: John Guest 5/16 in check valve |
 | `C-B0057` | Plumbed module: float overflow switch |
 | `C-B0058` | Tower arms: steel worm set 20:1, module 1.5, 20T |
-| `C-B0059` | Tower arms: GT2 20T/60T pulley + belt kit (3:1) |
 | `C-B0060` | Tower arms: carbon-fiber tube set (upper arm + 3 telescoping stages) |
 | `C-B0061` | Tower arms: DSSERVO DS3218MG 20 kg·cm servo |
 | `C-B0095` | Adafruit round force-sensitive resistor, 1/2 in (#166): fingertip touch |
@@ -140,14 +153,29 @@ Same numbers as the Part # column in the [parts list](../app/parts.html).
 | `C-B0097` | SparkFun load cell, 5 kg straight bar (TAL220B, SEN-14729): tower arm wrist |
 | `C-B0098` | SparkFun HX711 load cell amplifier (SEN-13879) |
 | `C-B0099` | 6061-T6 aluminum tube, 1/2 in OD × 0.049 in wall, 24 in |
-| `C-B0100` | Phidgets GT2 pulley, 16 teeth, 5 mm bore (TRM4100) |
-| `C-B0101` | Phidgets GT2 pulley, 80 teeth, 8 mm bore |
-| `C-B0102` | Phidgets GT2 pulley, 22 teeth, 8 mm bore (TRM4102) |
-| `C-B0103` | Phidgets GT2 pulley, 44 teeth, 8 mm bore (TRM4104) |
-| `C-B0104` | Phidgets GT2 closed belt, 6 mm |
+| `C-B0108` | Dyneema SK99 rope, 1.5 mm (Marlow Kiteline Race), 98 ft |
+| `C-B0109` | SparkFun Muscle Wire (nitinol), 0.012 in, 1 ft (COM-11900) |
+| `C-B0110` | Adafruit MOSFET driver, STEMMA JST PH (#5648) |
+| `C-B0111` | Adafruit 16-channel PWM driver, I2C (PCA9685, #815) |
+| `C-B0112` | VXB 688ZZ ball bearings, 8 × 16 × 5 mm, 10 pack |
 | `C-B0105` | Uxcell 608ZZ ball bearings, 8 × 22 × 7 mm, 10 pack |
 | `C-B0106` | AndyMark F608ZZ flanged bearing, 8 mm bore (am-4457) |
-| `C-B0107` | 8 mm steel axles / dowel pins, assorted |
+| `C-B0107` | 8 mm steel rod (mild steel, not hardened), 3 ft |
+| `C-B0113` | Steel compression springs, small assortment (brake pins) |
+| `C-B0114` | 3 mm × 16 mm steel dowel pins, pack |
+
+## Retired numbers
+
+Dropped parts keep their numbers, which are never reused.
+
+| Part # | Was | Why |
+|---|---|---|
+| `C-B0059` | Tower arms: GT2 20T/60T pulley + belt kit (3:1) | Dec 18, 2026: belts can't carry the joint torque; replaced by capstan drives (see strength.md) |
+| `C-B0100` | Phidgets GT2 pulley, 16 teeth | Dec 18, 2026: belts can't carry the joint torque; replaced by capstan drives (see strength.md) |
+| `C-B0101` | Phidgets GT2 pulley, 80 teeth | Dec 18, 2026: belts can't carry the joint torque; replaced by capstan drives (see strength.md) |
+| `C-B0102` | Phidgets GT2 pulley, 22 teeth | Dec 18, 2026: belts can't carry the joint torque; replaced by capstan drives (see strength.md) |
+| `C-B0103` | Phidgets GT2 pulley, 44 teeth | Dec 18, 2026: belts can't carry the joint torque; replaced by capstan drives (see strength.md) |
+| `C-B0104` | Phidgets GT2 closed belt, 6 mm | Dec 18, 2026: belts can't carry the joint torque; replaced by capstan drives (see strength.md) |
 
 ## Bought parts for attachments
 

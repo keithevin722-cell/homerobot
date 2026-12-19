@@ -31,7 +31,7 @@ Everything on hand for COMET: filament, electronics, tools and printed parts. Th
 |---|---|---|---|---|---|
 | Wheel-hand wheel (PETG) | `C-LG104` | 1 | Assembled | Tire fitted. | 2026-12-11 |
 | Wheel-hand tire (TPU) | `C-LG105` | 1 | Assembled | On the wheel; snug and even. | 2026-12-11 |
-| Hip bracket (PETG) | `C-LG101` | 1 | On hand | Printed before part-number stamps. Belt/gearbox redesign will replace it. | 2026-12-13 |
+| Hip bracket (PETG) | `C-LG101` | 1 | On hand | Printed before part-number stamps. Capstan redesign will replace it. | 2026-12-13 |
 | Femur with knee-servo cradle (PETG) | `C-LG102` | 1 | On hand | Snap hooks printed clean. Tube-clamp femur will replace it. | 2026-12-13 |
 
 ## Printed: dock

@@ -46,6 +46,15 @@ PARTS = {
     "shared/port_cap":    ("S-LP103-A", "Limb port blank cap", "PETG"),
     "shared/port_lockpin": ("S-LP104-A", "Limb port lock pin", "PETG"),
     "dock/face_ring_TPU": ("C-DK403-A", "Dock nozzle face ring", "TPU"),
+    "capstan/frame":     ("C-CP101-A", "Capstan test: frame (base + cheeks)", "PETG"),
+    "capstan/out_drum":  ("C-CP102-A", "Capstan test: output drum, 5:1 (608ZZ hub, rope anchors)", "PETG"),
+    "capstan/lever":     ("C-CP103-A", "Capstan test: 6 in lever", "PETG"),
+    "capstan/in_drum":   ("C-CP104-A", "Capstan test: input drum + lock disc", "PETG"),
+    "capstan/carrier":   ("C-CP105-A", "Capstan test: sliding bearing carrier (print 2)", "PETG"),
+    "capstan/crank":     ("C-CP106-A", "Capstan test: crank / servo horn coupler", "PETG"),
+    "capstan/brake_bar": ("C-CP107-A", "Capstan test: brake tower + nitinol wire bar", "PETG"),
+    "capstan/slider":    ("C-CP108-A", "Capstan test: brake pin slider", "PETG"),
+    "capstan/axle_cap":  ("C-CP109-A", "Capstan test: output axle cap (print 2)", "PETG"),
 }
 STAMPED = {}   # key -> text size in mm, or None if no room (filled in as parts are stamped)
 import json, os

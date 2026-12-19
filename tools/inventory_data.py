@@ -10,7 +10,7 @@ INVENTORY = [
  ("Tools", "Creality CR-6 SE 3D printer", "", 1, "each", "In use", "Bed 235 × 235 mm (9.25 in). Hotend re-secured Dec 13.", ""),
  ("Printed: test leg", "Wheel-hand wheel (PETG)", "C-LG104", 1, "each", "Assembled", "Tire fitted.", "2026-12-11"),
  ("Printed: test leg", "Wheel-hand tire (TPU)", "C-LG105", 1, "each", "Assembled", "On the wheel; snug and even.", "2026-12-11"),
- ("Printed: test leg", "Hip bracket (PETG)", "C-LG101", 1, "each", "On hand", "Printed before part-number stamps. Belt/gearbox redesign will replace it.", "2026-12-13"),
+ ("Printed: test leg", "Hip bracket (PETG)", "C-LG101", 1, "each", "On hand", "Printed before part-number stamps. Capstan redesign will replace it.", "2026-12-13"),
  ("Printed: test leg", "Femur with knee-servo cradle (PETG)", "C-LG102", 1, "each", "On hand", "Snap hooks printed clean. Tube-clamp femur will replace it.", "2026-12-13"),
  ("Printed: dock", "Dock port test, COMET side (PETG)", "C-DK401", 1, "each", "On hand", "", "2026-12-13"),
  ("Printed: dock", "Dock port test, dock side (PETG)", "C-DK402", 1, "each", "On hand", "", "2026-12-13"),

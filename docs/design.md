@@ -32,9 +32,9 @@ Comet cleans every floor in the house, not just the stairs: all rooms, hallways,
 
 ## Limb layout v6 + tower arm (current)
 - **Six identical limbs, all on the base:** mounted evenly around the bottom ring, 60° apart, all at the same height. Each folds flat into its own fitted pocket in the ring and tucks under in shell mode. No limbs ride on the rings, so nothing has to route through moving parts.
-- **Any limb can be a leg or an arm.** The controller assigns roles: drive on wheels, walk, brace, or hold a tool. He can scuttle in any direction without turning, and on stairs he always keeps at least four feet planted going down (three going up), rests his belly shroud on the step while he moves a leg, and settles onto his belly if the power cuts ([strength.md](strength.md)).
+- **Any limb can be a leg or an arm.** The controller assigns roles: drive on wheels, walk, brace, or hold a tool. He can scuttle in any direction without turning, and on stairs he always keeps at least four feet planted going down (three going up), rests his belly shroud on the step while he moves a leg, and locks his joints with the nitinol brakes if the power cuts ([strength.md](strength.md)).
 - Each limb: hip yaw + pitch, knee, wrist, telescoping forearm, and a wheel-hand (below).
-  - **Strong enough for stairs, fully loaded (about 22 lb):** any one leg can lift his full weight by itself. The hip pitch runs through a **10:1 GT2 belt drive in two stages** (234 lb·in) and the knee through a **5:1 belt** (124 lb·in), both on 608 ball bearings and 8 mm steel axles. Hip yaw and wrist stay direct. Each femur and tibia has a **1/2 in aluminum tube** inside, and the printed parts clamp onto it. The tube can carry the leg's air channel inside. The full math is in [strength.md](strength.md).
+  - **Strong enough for stairs, fully loaded (about 26 lb):** any one leg can lift his full weight by itself. Every hip and knee runs through a **5:1 capstan drive** (1.5 mm Dyneema rope on printed drums: no teeth to strip, no play). The hip pitch has **two servos** sharing one capstan (247 lb·in) and the knee has one (124 lb·in), on 608 and 688 ball bearings and 8 mm steel axles. Each hip and knee has a **nitinol brake**: a spring pushes a steel pin into a lock disc so the joint holds with the power off, and two thin nitinol muscle wires pull the pin out to move. On floors he drives with the brakes locked, so the leg servos rest. Hip yaw and wrist stay direct. Each femur and tibia has a **1/2 in aluminum tube** inside, and the printed parts clamp onto it with a cross bolt. The tube can carry the leg's air channel inside. The full math is in [strength.md](strength.md).
 - **Tower arms (counters, tables, dishes): a matched pair.** Two identical articulated arms fold flat into grooves on the left and right of the top deck (like desk lamps folding down), with the sensor dome and control panel between them, and rise with the rings.
   - **Why two:** one hand holds a plate or glass while the other wipes, sprays or scrubs it; one holds the dishwasher rack or door while the other loads; both hands together lift about 4 lb (a stack of plates, a pot, a full tray); each hand carries its own item, so a table takes about half the trips. When only one hand is needed, the other stays folded.
   - **No collisions:** the arms share one workspace map, and the planner keeps their links apart and hands over items hand to hand when needed.
@@ -53,8 +53,8 @@ Comet cleans every floor in the house, not just the stairs: all rooms, hallways,
     | Joint | Drive | Holds (continuous, about) |
     |---|---|---|
     | Shoulder lift | STS3215 through a 20:1 worm drive (steel worm, printed wheel) | ~1,100 oz·in; the worm is self-locking, so a plate can't drop if power cuts. A flanged ball bearing (F608ZZ) at each end of the worm takes the ~105 lb sideways push, so the servo only turns it |
-    | Shoulder swivel | STS3215 through a 3:1 belt | ~400 oz·in |
-    | Elbow | STS3215 through a 4:1 belt | ~550 oz·in (needs ~530) |
+    | Shoulder swivel | STS3215 through a 3:1 capstan (Dyneema rope), nitinol brake | ~400 oz·in; holds with the power off |
+    | Elbow | STS3215 through a 4:1 capstan (Dyneema rope), nitinol brake | ~550 oz·in (needs ~530); holds with the power off |
     | Wrist tilt | STS3215, direct | ~140 oz·in (needs ~100) |
     | Wrist twist | STS3215, direct | keeps glasses level |
     | Fingers | standard-size 20 kg·cm (280 oz·in) digital servo in the wrist housing, pulling the tendons | firm grip on a glass |

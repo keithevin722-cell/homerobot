@@ -43,6 +43,17 @@ Checks that COMET's base ports seal on the dock and don't drip when he leaves; s
 
 PLA fit-check version: `pla/PLA_DOCK_PORT.gcode`.
 
+## Capstan test joint
+One knee-size 5:1 capstan (Dyneema rope) with its nitinol brake and a 6 in lever; see `docs/capstan-test.md`.
+
+| File | Material | Time | Filament |
+|---|---|---|---|
+| SK_CAPSTAN_A_FRAME.gcode | PETG | ~14.5 h | ~7.5 oz (213 g) |
+| SK_CAPSTAN_B_DRUMS.gcode | PETG | ~11.6 h | ~5.3 oz (150 g) |
+| SK_CAPSTAN_C_LEVER_BRAKE.gcode | PETG | ~7.1 h | ~3.4 oz (95 g) |
+
+PETG settings as above, with 40% gyroid (30% for the frame) because the drums and lever carry the joint load. No supports: horizontal holes have pointed tops. Checked: every move inside the bed, max Z matches the tallest part (4.1 in frame), heaters off at the end, header filled in, every part on a plate at least 0.2 in from its neighbors.
+
 ## Arm worm-drive test + wheel pad cap
 See `docs/arm-test.md`.
 

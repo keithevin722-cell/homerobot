@@ -6,7 +6,7 @@ ws = load_workbook("docs/COMET_parts_list.xlsx")["Parts"]
 rows, buy, full = [], 0.0, 0.0
 for r in range(5, ws.max_row + 1):
     name = ws.cell(r, 1).value
-    if not name or ws.cell(r, 4).value is None:
+    if not name or ws.cell(r, 4).value is None or str(name).startswith("Retired"):
         continue
     b, q, p = ws.cell(r, 2).value or 0, ws.cell(r, 3).value or 0, float(ws.cell(r, 4).value)
     link = ws.cell(r, 7).hyperlink.target if ws.cell(r, 7).hyperlink else None
