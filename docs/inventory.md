@@ -2,7 +2,7 @@
 
 Everything on hand for COMET: filament, electronics, tools and printed parts. The same list is the Inventory tab of the [parts list](COMET_parts_list.xlsx). Tell Claude what you buy, print, use up or scrap, and it gets updated here.
 
-**Summary:** 2 sealed, 2 in use, 1 unknown, 5 on hand, 7 assembled, 2 scrap, 1 printing, 2 printed.
+**Summary:** 2 sealed, 2 in use, 1 unknown, 6 on hand, 7 assembled, 2 scrap, 1 printing, 3 printed.
 
 ## Filament
 
@@ -12,6 +12,12 @@ Everything on hand for COMET: filament, electronics, tools and printed parts. Th
 | Inland TPU black, 1 kg spool | `C-B0007` | 1 spool | Sealed | Micro Center, $24.99. Our TPU G-code prints at 225°C. | 2026-12-18 |
 | Creality CR-PETG white, 1 kg spool (on the printer) | `C-B0006` | 1 spool | In use | Box says 230–250°C. About a third to half left judging by the spool window (roughly 300–500 g); weigh it for an exact number. |  |
 | Black TPU spool (used for the tire) | `C-B0007` | 1 spool | Unknown | The only TPU part left from it is the tire. How much is left on the spool: confirm. |  |
+
+## Hardware
+
+| Item | Part # | Qty | Status | Notes | Added |
+|---|---|---|---|---|---|
+| 608-2RS ball bearings, 8 x 22 x 7 mm, rubber sealed (SHKI 20-pack) | `C-B0105` | 20 pcss | On hand | Output drum/pulley bearings: 2 per test joint. Sealed, so dust and water stay out. | 2026-12-19 |
 
 ## Electronics
 
@@ -65,6 +71,7 @@ Everything on hand for COMET: filament, electronics, tools and printed parts. Th
 |---|---|---|---|---|---|
 | Input drum + lock disc (PETG) | `C-CP104` | 1 pc | Printed | SK_CAP_1_IN_DRUM. Clean print (photo 2026-12-19-capstan-in-drum.jpg). | 2026-12-19 |
 | Bearing carriers (PETG) | `C-CP105` | 2 pcss | Printed | SK_CAP_2_CARRIERS. Good first layer after lowering Z offset 0.50 -> 0.40 mm (photo 2026-12-19-capstan-carriers.jpg). | 2026-12-19 |
+| Brake slider + 2 output axle caps (PETG) | `C-CP108 / C-CP109` | 3 pcss | Printed | SK_CAP_3_SLIDER_CAPS (photo 2026-12-19-capstan-slider-caps.jpg). | 2026-12-19 |
 
 ## To confirm
 

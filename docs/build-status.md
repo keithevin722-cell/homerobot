@@ -34,7 +34,7 @@ Test leg assembly is waiting on: `C-LG103` tibia (not printed yet), plus the ser
 - [ ] Valve test, TPU seals (`SK_VALVE_TEST_TPU` v2 + `SK_PINCH_TUBE_TPU`): v1 printed too close together and was thrown out Dec 18; v2 spaces them out
 - [ ] Valve test, PETG parts (`SK_VALVE_TEST_PETG`, 8.0 h): `C-VT301`–`C-VT312`
 - [ ] `C-DK403` Dock nozzle face ring, TPU (`SK_DOCK_PORT_TPU`)
-- [ ] **Capstan test joint** ([capstan-test.md](capstan-test.md)), 8 small PETG files, about 33 h and 1 lb of PETG: `SK_CAP_1_IN_DRUM` → `SK_CAP_8_FRAME`. `SK_CAP_1_IN_DRUM` and `SK_CAP_2_CARRIERS` printed Dec 19. **Next print: `SK_CAP_3_SLIDER_CAPS` (19 min)**
+- [ ] **Capstan test joint** ([capstan-test.md](capstan-test.md)), 8 small PETG files, about 33 h and 1 lb of PETG: `SK_CAP_1_IN_DRUM` → `SK_CAP_8_FRAME`. `SK_CAP_1_IN_DRUM`, `SK_CAP_2_CARRIERS` and `SK_CAP_3_SLIDER_CAPS` printed Dec 19. **Next print: `SK_CAP_4_CRANK` (48 min)**
 - [ ] **Belt test joint** ([belt-test.md](belt-test.md)): the same joint with a Gates 3 mm GT belt (15 mm wide) and keeper plate, to compare with the capstan. 5 PETG files (`SK_BELT_1_IN_COG` → `SK_BELT_5_FRAME`), shares the capstan test's carriers, crank, slider, caps, lever and brake tower.
 
 ## 4. Bought parts
