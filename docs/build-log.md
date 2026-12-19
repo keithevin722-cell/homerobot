@@ -64,3 +64,7 @@ A second test joint to compare with the capstan: a store-bought Gates PowerGrip 
 ## Dec 19, 2026: 608 bearings everywhere
 Keith has a 20-pack of sealed 608-2RS bearings, and they're cheap, so every joint now uses 608s, including the capstan and belt input shafts (the 688ZZ, `C-B0112`, is dropped). The carriers grew to hold them (reprint `SK_CAP_2_CARRIERS`); the frames' windows and the brake tower changed to suit, before either frame was printed. The extra bearing weight brings him to about 27 lb; one leg still lifts it all with a 1.54× margin.
 
+Carriers v2 for 608 bearings printed clean after re-leveling on freshly cleaned glass (Z offset now 0.35 mm). The crank printed too.
+
+![Carriers v2](photos/2026-12-19-capstan-carriers-608.jpg)
+

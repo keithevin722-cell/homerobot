@@ -2,7 +2,7 @@
 
 Everything on hand for COMET: filament, electronics, tools and printed parts. The same list is the Inventory tab of the [parts list](COMET_parts_list.xlsx). Tell Claude what you buy, print, use up or scrap, and it gets updated here.
 
-**Summary:** 2 sealed, 2 in use, 1 unknown, 6 on hand, 7 assembled, 3 scrap, 1 printing, 2 printed.
+**Summary:** 2 sealed, 2 in use, 1 unknown, 6 on hand, 7 assembled, 3 scrap, 1 printing, 3 printed.
 
 ## Filament
 
@@ -72,6 +72,7 @@ Everything on hand for COMET: filament, electronics, tools and printed parts. Th
 | Input drum + lock disc (PETG) | `C-CP104` | 1 pc | Printed | SK_CAP_1_IN_DRUM. Clean print (photo 2026-12-19-capstan-in-drum.jpg). | 2026-12-19 |
 | Bearing carriers (PETG) | `C-CP105` | 2 pcss | Scrap | SK_CAP_2_CARRIERS v1 had 688 pockets; reprint v2 for 608 bearings. Good first layer after lowering Z offset 0.50 -> 0.40 mm (photo 2026-12-19-capstan-carriers.jpg). | 2026-12-19 |
 | Brake slider + 2 output axle caps (PETG) | `C-CP108 / C-CP109` | 3 pcss | Printed | SK_CAP_3_SLIDER_CAPS (photo 2026-12-19-capstan-slider-caps.jpg). | 2026-12-19 |
+| Bearing carriers v2 for 608 bearings (PETG) | `C-CP105` | 2 pcss | Printed | SK_CAP_2_CARRIERS v2. Clean, flat first layer after re-leveling on clean glass (Z offset 0.35 mm). Photos 2026-12-19-capstan-carriers-608*.jpg. | 2026-12-19 |
 
 ## To confirm
 
