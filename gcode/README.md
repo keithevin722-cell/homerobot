@@ -41,7 +41,6 @@ Checks that COMET's base ports seal on the dock and don't drip when he leaves; s
 | SK_DOCK_PORT_PETG.gcode | PETG | ~7.7 h | ~103 g |
 | SK_DOCK_PORT_TPU.gcode | TPU 95A | ~17 min | ~3 g |
 
-PLA fit-check version: `pla/PLA_DOCK_PORT.gcode`.
 
 ## Capstan test joint
 One knee-size 5:1 capstan (Dyneema rope) with its nitinol brake and a 6 in lever; see `docs/capstan-test.md`.

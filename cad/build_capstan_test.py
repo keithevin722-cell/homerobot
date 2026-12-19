@@ -245,11 +245,9 @@ if __name__ == "__main__":
     S = {k: stamp("capstan/" + k, m) for k, m in P.items()}
     def place(m, x, y):
         b = m.bounding_box(); return m.translate((x - (b[0] + b[3]) / 2, y - (b[1] + b[4]) / 2, 0))
-    plates = {
-        "A_frame": [place(S["frame"], 0, 0)],
-        "B_drums": [place(S["out_drum"], -45, 40), place(S["in_drum"], 60, 55), place(S["carrier"], 45, -15), place(S["carrier"], 85, -15),
-                    place(S["crank"], -45, -65), place(S["slider"], 30, -65), place(S["axle_cap"], 55, -65), place(S["axle_cap"], 75, -65)],
-        "C_lever_brake": [place(S["lever"].rotate((0, 0, 90)), -40, 0), place(S["brake_bar"], 40, 0)],
+    plates = {   # one part (or one small set) per G-code file, so a failed print wastes little; the rest print from their own STLs
+        "carriers": [place(S["carrier"], -20, 0), place(S["carrier"], 20, 0)],
+        "small": [place(S["slider"], -25, 0), place(S["axle_cap"], 0, 0), place(S["axle_cap"], 25, 0)],
     }
     for name, ms in plates.items():
         for (i, a), (j, b) in itertools.combinations(enumerate(ms), 2):

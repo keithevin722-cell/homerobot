@@ -61,7 +61,7 @@ Printable test: see "Dock port test" below.
 - The pad dryer never goes above 40 °C.
 
 ## Dock port test (print first)
-This test checks that COMET's ports seal on the dock and stay dry when they separate. Files: `gcode/SK_DOCK_PORT_PETG.gcode` + `gcode/SK_DOCK_PORT_TPU.gcode` (or `gcode/pla/PLA_DOCK_PORT.gcode` for a PLA fit check). CAD: `cad/build_dock_port.py`.
+This test checks that COMET's ports seal on the dock and stay dry when they separate. Files: `gcode/SK_DOCK_PORT_PETG.gcode` + `gcode/SK_DOCK_PORT_TPU.gcode`. CAD: `cad/build_dock_port.py`.
 - **Parts:**
   - **COMET plate:** two cone receptacles, one marked IN (duckbill tip up) and one marked OUT (duckbill tip down), with hose barbs on top
   - **Dock plate:** two nozzles with face-ring grooves, side hose barbs, magnet pockets and pogo-pin pockets

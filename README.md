@@ -61,9 +61,9 @@ To update the parts page after editing the spreadsheet: `python3 tools/build_par
 | `index.html` | Website home page (GitHub Pages) |
 | `app/` | Control app (`index.html`), current 3D model (`comet3d.html`), parts list page (`parts.html`), old concept (`comet3d-old.html`) |
 | `tools/` | Site build helpers |
-| `cad/` | Test-leg models (`build_stl.py`; `test_leg.scad` for reference) valve + duct test (`build_valve_test.py`) and dock port test (`build_dock_port.py`) and arm worm-drive test + pad cap (`build_arm_test.py`), all with manifold3d; shared fit rules in `fits.py` |
+| `cad/` | Test-leg models (`build_stl.py`), valve + duct test (`build_valve_test.py`), dock port test (`build_dock_port.py`), arm worm-drive test + pad cap (`build_arm_test.py`), limb port (`build_limb_port.py`) and capstan test joint (`build_capstan_test.py`), all with manifold3d; shared fit rules in `fits.py` |
 | `stl/` | Print-ready parts: test leg, valve + duct test, dock port test |
-| `gcode/` | Sliced files for the CR-6 SE SD card (PETG/TPU), plus `gcode/pla/` for PLA fit checks |
+| `gcode/` | Sliced files for the CR-6 SE SD card (PETG/TPU) |
 | `firmware/` | ESP32 reflex-brain code (to come) |
 | `ros2/` | Jetson vision, voice and planning nodes (to come) |
 | `docs/` | Design notes, character sheet, test-leg build, parts list (`COMET_parts_list.xlsx`; live version in the Claude Sheet) |

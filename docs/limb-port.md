@@ -49,7 +49,7 @@ Same lugs, slots and contacts as rev A, but the socket gets a lock collar turned
 
 ## Test print
 
-`gcode/SK_LIMB_PORT_TEST.gcode` (PETG, about 6.3 h, 2.9 oz) prints the socket, a plug, a blank cap and the lock pin, all flat with no supports. PLA version: `gcode/pla/PLA_LIMB_PORT_TEST.gcode`.
+`gcode/SK_LIMB_PORT_TEST.gcode` (PETG, about 6.3 h, 2.9 oz) prints the socket, a plug, a blank cap and the lock pin, all flat with no supports.
 
 What to check:
 1. Line up the notches, push the plug in: it should slide in without forcing.

@@ -18,7 +18,7 @@ All parts are sized for after they cool and use the allowances in `docs/fits.md`
 
 **Snap-together (v2):** both servos snap in (the ear screw holes are still there as an optional backup), and the motor snaps in. Only the servo horn screws remain, because they carry the joint torque.
 **Already printed v1 parts?** They still work: hold the servos with M3 self-tapping screws through the ears, and glue or zip-tie the motor.
-To change dimensions, edit `cad/build_stl.py` (manifold3d) and run `cd cad && python3 build_stl.py ../stl`. `cad/test_leg.scad` is the original OpenSCAD reference.
+To change dimensions, edit `cad/build_stl.py` (manifold3d) and run `cd cad && python3 build_stl.py ../stl`.
 
 ## Parts for one leg
 - 2× Feetech STS3215 serial-bus servo (1.78 × 0.97 × 1.38 in) + a bus driver board
