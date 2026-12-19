@@ -68,3 +68,7 @@ Carriers v2 for 608 bearings printed clean after re-leveling on freshly cleaned 
 
 ![Carriers v2](photos/2026-12-19-capstan-carriers-608.jpg)
 
+608 bearings pressed into both carriers: they seat flush, so the 22 mm press fit (fits.py PRESS) works on this printer.
+
+![608s in the carriers](photos/2026-12-19-carriers-608-pressed.jpg)
+

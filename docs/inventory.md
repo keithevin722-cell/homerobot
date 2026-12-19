@@ -17,7 +17,7 @@ Everything on hand for COMET: filament, electronics, tools and printed parts. Th
 
 | Item | Part # | Qty | Status | Notes | Added |
 |---|---|---|---|---|---|
-| 608-2RS ball bearings, 8 x 22 x 7 mm, rubber sealed (SHKI 20-pack) | `C-B0105` | 20 pcss | On hand | Output drum/pulley bearings: 2 per test joint. Sealed, so dust and water stay out. | 2026-12-19 |
+| 608-2RS ball bearings, 8 x 22 x 7 mm, rubber sealed (SHKI 20-pack) | `C-B0105` | 20 pcss | On hand | 2 pressed into the capstan carriers (18 left). Sealed, so dust and water stay out. | 2026-12-19 |
 
 ## Electronics
 
