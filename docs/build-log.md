@@ -49,3 +49,8 @@ The TPU valve test parts from Dec 13 (wiper, pinch tube, duckbill, 2 seal rings)
 ## Dec 18, 2026: legs and arms switch to capstan drives with nitinol brakes
 GT2 belts can't carry COMET's joint torque (the hip belt would see about 20 times its rated pull), so every hip and knee, and each tower arm elbow and swivel, now runs through a 5:1 capstan: 1.5 mm Dyneema rope on printed drums, no teeth to strip and no play. Each hip gets a second servo (40 servos in all). Every one of those joints gets a nitinol brake: a spring pushes a steel pin into a lock disc so the joint holds with the power off, and two thin nitinol muscle wires pull it out to move. With the honest weight of all the axles and bearings he's about 26 lb, and one leg still lifts all of it with a 1.58× margin. The GT2 parts (`C-B0059`, `C-B0100`–`C-B0104`) are dropped. First step: the capstan test joint, 3 PETG plates (see [capstan-test.md](capstan-test.md)).
 
+## Dec 19, 2026: capstan input drum printed
+First capstan test part, `SK_CAP_1_IN_DRUM` (`C-CP104`), printed clean in PETG.
+
+![Capstan input drum](photos/2026-12-19-capstan-in-drum.jpg)
+

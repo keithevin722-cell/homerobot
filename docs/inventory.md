@@ -2,7 +2,7 @@
 
 Everything on hand for COMET: filament, electronics, tools and printed parts. The same list is the Inventory tab of the [parts list](COMET_parts_list.xlsx). Tell Claude what you buy, print, use up or scrap, and it gets updated here.
 
-**Summary:** 2 sealed, 2 in use, 1 unknown, 5 on hand, 7 assembled, 2 scrap, 1 printing.
+**Summary:** 2 sealed, 2 in use, 1 unknown, 5 on hand, 7 assembled, 2 scrap, 1 printing, 1 printed.
 
 ## Filament
 
@@ -58,6 +58,12 @@ Everything on hand for COMET: filament, electronics, tools and printed parts. Th
 | Spacer ring (PETG) | `C-AR205` | 1 | Assembled |  | 2026-12-18 |
 | Snap pin (PETG) | `C-AR206` | 1 | Assembled |  | 2026-12-18 |
 | Arm test v1 (failed print) |  | 1 set | Scrap | Worm printed on its side; spaghetti. | 2026-12-17 |
+
+## Printed: capstan test
+
+| Item | Part # | Qty | Status | Notes | Added |
+|---|---|---|---|---|---|
+| Input drum + lock disc (PETG) | `C-CP104` | 1 pc | Printed | SK_CAP_1_IN_DRUM. Clean print (photo 2026-12-19-capstan-in-drum.jpg). | 2026-12-19 |
 
 ## To confirm
 
