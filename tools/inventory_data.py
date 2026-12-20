@@ -2,9 +2,10 @@
 # status: Sealed, In use, On hand, Assembled, Printing, Unknown (confirm with Keith), Scrap
 INVENTORY = [
  # (category, item, part #, qty, unit, status, notes, date)
- ("Filament", "Inland PETG+ white, 1 kg spool", "C-B0006", 3, "spool", "Sealed", "Micro Center, $13.99 each. Prints with our PETG settings (240°C, 80°C bed).", "2026-12-18"),
+ ("Filament", "Inland PETG+ white, 1 kg spool", "C-B0006", 2, "spool", "Sealed", "Micro Center, $13.99 each. Label: 230–250°C, bed 75–90°C, so our PETG settings fit. A third spool was opened Dec 20 for the frame.", "2026-12-20"),
+    ("Filament", "Inland PETG+ white, 1 kg spool (on the printer)", "C-B0006", 1, "spool", "In use", "Opened Dec 20 for SK_CAP_8_FRAME (209 g).", "2026-12-20"),
  ("Filament", "Inland TPU black, 1 kg spool", "C-B0007", 1, "spool", "Sealed", "Micro Center, $24.99. Our TPU G-code prints at 225°C.", "2026-12-18"),
- ("Filament", "Creality CR-PETG white, 1 kg spool (on the printer)", "C-B0006", 1, "spool", "In use", "Box says 230–250°C. About a third to half left judging by the spool window (roughly 300–500 g); weigh it for an exact number.", ""),
+ ("Filament", "Creality CR-PETG white, 1 kg spool (almost empty)", "C-B0006", 1, "spool", "In use", "Nearly used up after the capstan parts; not enough left for the frame (Dec 20). Keep the rest for small prints.", "2026-12-20"),
  ("Filament", "Black TPU spool (used for the tire)", "C-B0007", 1, "spool", "Unknown", "The only TPU part left from it is the tire. How much is left on the spool: confirm.", ""),
  ("Hardware", "608-2RS ball bearings, 8 x 22 x 7 mm, rubber sealed (SHKI 20-pack)", "C-B0105", 20, "pcs", "On hand", "2 pressed into the capstan carriers and 2 into the output drum (16 left). Sealed, so dust and water stay out.", "2026-12-20"),
     ("Electronics", "Adafruit DRV8833 motor driver", "C-B0004", 1, "each", "On hand", "Micro Center, $5.99. Header pins not soldered yet. For the test leg wheel motor.", "2026-12-18"),

@@ -2,15 +2,16 @@
 
 Everything on hand for COMET: filament, electronics, tools and printed parts. The same list is the Inventory tab of the [parts list](COMET_parts_list.xlsx). Tell Claude what you buy, print, use up or scrap, and it gets updated here.
 
-**Summary:** 2 sealed, 2 in use, 1 unknown, 6 on hand, 7 assembled, 3 scrap, 1 printing, 7 printed.
+**Summary:** 2 sealed, 3 in use, 1 unknown, 6 on hand, 7 assembled, 3 scrap, 1 printing, 7 printed.
 
 ## Filament
 
 | Item | Part # | Qty | Status | Notes | Added |
 |---|---|---|---|---|---|
-| Inland PETG+ white, 1 kg spool | `C-B0006` | 3 spools | Sealed | Micro Center, $13.99 each. Prints with our PETG settings (240°C, 80°C bed). | 2026-12-18 |
+| Inland PETG+ white, 1 kg spool | `C-B0006` | 2 spools | Sealed | Micro Center, $13.99 each. Label: 230–250°C, bed 75–90°C, so our PETG settings fit. A third spool was opened Dec 20 for the frame. | 2026-12-20 |
+| Inland PETG+ white, 1 kg spool (on the printer) | `C-B0006` | 1 spool | In use | Opened Dec 20 for SK_CAP_8_FRAME (209 g). | 2026-12-20 |
 | Inland TPU black, 1 kg spool | `C-B0007` | 1 spool | Sealed | Micro Center, $24.99. Our TPU G-code prints at 225°C. | 2026-12-18 |
-| Creality CR-PETG white, 1 kg spool (on the printer) | `C-B0006` | 1 spool | In use | Box says 230–250°C. About a third to half left judging by the spool window (roughly 300–500 g); weigh it for an exact number. |  |
+| Creality CR-PETG white, 1 kg spool (almost empty) | `C-B0006` | 1 spool | In use | Nearly used up after the capstan parts; not enough left for the frame (Dec 20). Keep the rest for small prints. | 2026-12-20 |
 | Black TPU spool (used for the tire) | `C-B0007` | 1 spool | Unknown | The only TPU part left from it is the tire. How much is left on the spool: confirm. |  |
 
 ## Hardware
