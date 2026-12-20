@@ -99,3 +99,10 @@ To fold flat into the top deck, each tower arm's elbow bends about 170°. The ha
 ## 2026-12-20: Mud shoes and a Mud demo
 
 The wheel-hands gain fold-out mud shoes. In pad mode the wrist turns each wheel flat, and the wheel motor (free to work, since the wheel can't roll) turns a cam ring that swings eight TPU petals out from the wheel face into a ring about 4.2 in across. Standing on three feet, he presses down at about 0.6 psi, like a snowshoe. The new **Mud demo** in the 3D model shows him drive into mud, get stuck, switch to shoes, walk out leaving prints, then fold them and roll on.
+
+## 2026-12-20: Lever printed
+
+`SK_CAP_6_LEVER` came out clean with the resliced settings (235°C, retract on long moves). There's much less stringing than on the drum: just a few hairs in the slots, which pull out. All four bolt holes and the hub hole are open. Next: `SK_CAP_7_BRAKE_BAR`.
+
+![Lever, top](photos/2026-12-20-capstan-lever.jpg)
+![Lever, bed side with part number](photos/2026-12-20-capstan-lever-2.jpg)

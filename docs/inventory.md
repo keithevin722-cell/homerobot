@@ -2,7 +2,7 @@
 
 Everything on hand for COMET: filament, electronics, tools and printed parts. The same list is the Inventory tab of the [parts list](COMET_parts_list.xlsx). Tell Claude what you buy, print, use up or scrap, and it gets updated here.
 
-**Summary:** 2 sealed, 2 in use, 1 unknown, 6 on hand, 7 assembled, 3 scrap, 1 printing, 5 printed.
+**Summary:** 2 sealed, 2 in use, 1 unknown, 6 on hand, 7 assembled, 3 scrap, 1 printing, 6 printed.
 
 ## Filament
 
@@ -74,6 +74,7 @@ Everything on hand for COMET: filament, electronics, tools and printed parts. Th
 | Brake slider + 2 output axle caps (PETG) | `C-CP108 / C-CP109` | 3 pcss | Printed | SK_CAP_3_SLIDER_CAPS (photo 2026-12-19-capstan-slider-caps.jpg). | 2026-12-19 |
 | Bearing carriers v2 for 608 bearings (PETG) | `C-CP105` | 2 pcss | Printed | SK_CAP_2_CARRIERS v2. Clean, flat first layer after re-leveling on clean glass (Z offset 0.35 mm). Photos 2026-12-19-capstan-carriers-608*.jpg. | 2026-12-19 |
 | Output drum, 5:1 (PETG) | `C-CP102` | 1 pc | Printed | SK_CAP_5_OUT_DRUM, 6.4 h. Some PETG stringing in the windows (pulled out); two 608-2RS pressed into the hub (photos 2026-12-20-capstan-out-drum*.jpg). | 2026-12-20 |
+| 6 in lever (PETG) | `C-CP103` | 1 pc | Printed | SK_CAP_6_LEVER (resliced at 235°C). Clean; light stringing in the slots only (photos 2026-12-20-capstan-lever*.jpg). | 2026-12-20 |
 | Crank / servo horn coupler (PETG) | `C-CP106` | 1 pc | Printed | SK_CAP_4_CRANK. | 2026-12-19 |
 
 ## To confirm
