@@ -95,3 +95,7 @@ To fold flat into the top deck, each tower arm's elbow bends about 170°. The ha
 
 ![Output drum with a 608 pressed into the hub](photos/2026-12-20-capstan-out-drum.jpg)
 ![Output drum, other side](photos/2026-12-20-capstan-out-drum-2.jpg)
+
+## 2026-12-20: Mud shoes and a Mud demo
+
+The wheel-hands gain fold-out mud shoes. In pad mode the wrist turns each wheel flat, and the wheel motor (free to work, since the wheel can't roll) turns a cam ring that swings eight TPU petals out from the wheel face into a ring about 4.2 in across. Standing on three feet, he presses down at about 0.6 psi, like a snowshoe. The new **Mud demo** in the 3D model shows him drive into mud, get stuck, switch to shoes, walk out leaving prints, then fold them and roll on.

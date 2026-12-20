@@ -55,7 +55,7 @@ ul{margin:0;padding-left:18px}li{margin:4px 0}
 </div>
 <div class="bar">
   <button id="play">Pause</button>
-  <button id="modeR" class="mode">Routine</button><button id="modeS" class="mode">Stairs demo</button><button id="modeT" class="mode">Steam demo</button><button id="modeC" class="mode">Table demo</button><button id="modeK" class="mode">Dishes demo</button><button id="modeD" class="mode">Dock demo</button><button id="modeB" class="mode">Bed demo</button><button id="modeW" class="mode">Setups demo</button><span id="dockBtns" style="display:none"><button id="dkT" class="mode on">Tank module</button><button id="dkP" class="mode">Plumbed module</button></span>
+  <button id="modeR" class="mode">Routine</button><button id="modeS" class="mode">Stairs demo</button><button id="modeT" class="mode">Steam demo</button><button id="modeC" class="mode">Table demo</button><button id="modeK" class="mode">Dishes demo</button><button id="modeD" class="mode">Dock demo</button><button id="modeB" class="mode">Bed demo</button><button id="modeW" class="mode">Setups demo</button><button id="modeM" class="mode">Mud demo</button><span id="dockBtns" style="display:none"><button id="dkT" class="mode on">Tank module</button><button id="dkP" class="mode">Plumbed module</button></span>
   <span id="routineBtns" style="display:contents">
   <button data-t="0">Shell</button><button data-t="2">Peek</button><button data-t="4.4">Unfold</button>
   <button data-t="5.6">Hello</button><button data-t="7.2">Scuttle</button><button data-t="12.3">Reach test</button>
@@ -75,6 +75,7 @@ ul{margin:0;padding-left:18px}li{margin:4px 0}
       <tr><td>High reach</td><td>Tower arm, body up</td><td class="n">≈ 40 in with the tower arm</td></tr>
       <tr><td>Side reach</td><td>Any limb out along the floor</td><td class="n">≈ 20 in from his rim</td></tr>
     </tbody></table>
+    <p style="color:var(--mute);font-size:14px;margin:10px 0 0"><b>Mud demo:</b> when his wheels slip in mud or deep snow, each wheel-hand turns flat at the wrist and eight soft TPU petals that rest folded over the wheel face swing out into a ring about 4.2 in across, so he presses down about a third as hard. He walks out on them, leaving shoe prints, then folds the petals back and rolls on.</p>
     <p style="color:var(--mute);font-size:14px;margin:10px 0 0"><b>Setups demo:</b> one COMET, many jobs. At his parts rack he twists out his modules and locks in new ones: Home (six legs, two tower arms), Garden day (tracks, mower deck with belly shroud, weed hand, trimmer, spreader in a top port), Snow day (a mini snowblower across both front ports), Light snow (two arms holding a spinning sweeper brush) and Floors only (wheel pods and casters). His tower arms pop out of two top ports too. <b>Headlights:</b> each tower arm hides a headlight in its tip behind a white cover, and two more hide in small slits beside his screen, so he still has lights with his arms off; switch them on to see the scene at night. <b>Mood underglow:</b> a hidden LED strip under his base lights the floor in the same color as his eyes, brightest in the dark. <b>Caution light:</b> a small amber beacon on his top deck blinks yellow whenever he's on the move. More setups: <a href="../setups/">setups page</a>. <b>Dishes demo:</b> at the table he plants all six legs, slides his dish caddy out of his side, and uses both geared tower arms at once to load a plate (suction cup + rim pinch) and a glass (wrapped, kept level), then a fork (fingernails under the handle). He folds up, backs away, carries the caddy low and slow to the sink, stops just short of the cabinet with his front legs tucked (the cabinet goes to the floor) and his side and rear legs spread wide, rises to counter height and sets each piece in the sink. <b>Bed demo:</b> on bed day he picks up his long-reach wand from its stand (30 in collapsed, up to 72 in extended), rolls up to the side of a king bed (shown see-through), and zigzags the flat nozzle under it to the middle (the gold line) and back while driving the whole length of the side. Then he puts the wand back and does the other side. <b>Dock demo:</b> he backs onto his dock; guide rails and magnets line him up over three sealed floor ports. The dock empties his dust bin, draws out his dirty water, rinses and refills his clean water, dries his pads, and charges him. Switch between the <b>tank module</b> (two slide-out jugs) and the <b>plumbed module</b> (water line + drain). <b>Table demo:</b> all six legs swing out as outriggers, 4 rings up, then a tower arm unfolds from his top (he has a matched pair; the second stays folded here) to move the mug aside, mist, scrub, dry, and put the mug back. Counters work the same way from a taller stance. All six walking limbs mount evenly around the bottom ring, 60° apart at the same height, each on a standard limb port, so he can swap legs for wheel pods, track pods or yard tools (see <a href="../setups/">his setups</a>). <b>Steam demo:</b> he finds a stuck-on spot on sealed tile, checks for pets, steams it in short bursts, swaps to the sponge and scrubs it clean. <b>Stairs demo:</b> he cleans top-down, vacuuming each step with one front hand while a spinning sponge in the other lightly scrubs the riser, standing on the steps below the one he's cleaning (10&quot; deep, 7.75&quot; tall steps, to scale). The face sits between the two front limbs. In shell mode his screen goes dark, so his face disappears into the smooth white shell. Concept numbers only.</p>
   </section>
   <section class="card"><h2>Why round?</h2>
@@ -459,7 +460,7 @@ function place(el,obj,op){obj.getWorldPosition(v);v.project(cam);el.style.left=(
 let mode='routine',ts=0,tsm=0,tcm=0,t=0,playing=true,last=performance.now(),wheelRot=0,prevX=0,prevZ=0,shown='';
 const phaseEl=document.getElementById('phase'),sayEl=document.getElementById('say');
 function frame(now){
-  const dt=Math.min(0.05,(now-last)/1000);last=now;if(playing){if(mode==='stairs')ts=(ts+dt)%SLOOP;else if(mode==='steam')tsm=(tsm+dt)%TSL;else if(mode==='counter')tcm=(tcm+dt)%TCT;else if(mode==='dock')tdk=(tdk+dt)%DKL;else if(mode==='dishes')tds=(tds+dt)%DSL;else if(mode==='bed')tbd=(tbd+dt)%BL;else if(mode==='swap')tsw=(tsw+dt)%SWL;else t=(t+dt)%LOOP}
+  const dt=Math.min(0.05,(now-last)/1000);last=now;if(playing){if(mode==='stairs')ts=(ts+dt)%SLOOP;else if(mode==='steam')tsm=(tsm+dt)%TSL;else if(mode==='counter')tcm=(tcm+dt)%TCT;else if(mode==='dock')tdk=(tdk+dt)%DKL;else if(mode==='dishes')tds=(tds+dt)%DSL;else if(mode==='bed')tbd=(tbd+dt)%BL;else if(mode==='swap')tsw=(tsw+dt)%SWL;else if(mode==='mud')tmd=(tmd+dt)%MUDL;else t=(t+dt)%LOOP}
   if(mode==='stairs'){stairsFrame(now,dt);return}
   if(mode==='steam'){steamFrame(now,dt);return}
   if(mode==='counter'){tableFrame(now,dt);return}
@@ -467,6 +468,7 @@ function frame(now){
   if(mode==='dishes'){dishesFrame(now,dt);return}
   if(mode==='bed'){bedFrame(now,dt);return}
   if(mode==='swap'){swapFrame(now,dt);return}
+  if(mode==='mud'){mudFrame(now,dt);return}
   const p=poseAt(t);
   let bounce=0,sway=0;
   if(t>17.6&&t<22.3){bounce=Math.sin(t*Math.PI*4)*0.035*p.arms;sway=Math.sin(t*Math.PI*2)*0.08*p.arms}
@@ -901,11 +903,67 @@ function swapFrame(now,dt){
  if(broomI.visible&&!busy)broomI.userData.spin.rotation.x+=dt*12;
  if(ph!==shown){phaseEl.textContent=ph;sayEl.textContent='\u201c'+say+'\u201d';shown=ph}
  if(ctl)ctl.update();R.render(scene,cam);for(const k2 in tags)tags[k2].style.opacity='0';requestAnimationFrame(frame)}
-window.cometSetupsTime=v=>{tsw=v};   // for testing: jump the setups demo clock
+window.cometSetupsTime=v=>{tsw=v};window.cometMudTime=v=>{tmd=v};   // for testing: jump the setups demo clock
 function swReset(){swClear();limbs.forEach(L=>{L.sh.visible=true;L.sh.position.x=0;L.sh.rotation.x=0});TA.root.visible=TB.root.visible=true;TA.root.position.y=TB.root.position.y=top+0.03;
  bellyG.visible=blowerI.visible=broomI.visible=false;floor.material.color.setHex(0xb9824f);swCur=null}
 
-function setMode(m){mode=m;document.getElementById('modeR').classList.toggle('on',m==='routine');document.getElementById('modeS').classList.toggle('on',m==='stairs');document.getElementById('modeT').classList.toggle('on',m==='steam');document.getElementById('modeC').classList.toggle('on',m==='counter');document.getElementById('modeD').classList.toggle('on',m==='dock');table.visible=m==='counter'||m==='dishes';mug.visible=spill.visible=m==='counter';crumbs.forEach(c=>c.visible=m==='counter');kitchen.visible=m==='dishes';caddy.visible=false;[dPlate,dGlass,dFork].forEach(o=>o.visible=false);document.getElementById('modeK').classList.toggle('on',m==='dishes');document.getElementById('modeB').classList.toggle('on',m==='bed');document.getElementById('modeW').classList.toggle('on',m==='swap');swReset();bedG.visible=m==='bed';dock.visible=m==='dock';document.getElementById('dockBtns').style.display=m==='dock'?'contents':'none';dockStatus=null;mist.forEach(P=>P.m.visible=false);foldTA();tile.visible=stain.visible=m==='steam';steamer.visible=false;puffs.forEach(P=>P.b.visible=false);
+// ---------- mud demo: stuck wheels turn flat into mud shoes and he walks out ----------
+const MUDL=22,MUDZ=0.5,MUDR=1.6;let tmd=0;
+const mudG=new THREE.Group();mudG.visible=false;scene.add(mudG);
+{const mp=new THREE.Mesh(new THREE.CircleGeometry(MUDR,48),M(0x5a3e26,{roughness:0.35,metalness:0.05}));mp.rotation.x=-Math.PI/2;mp.position.set(0,0.004,MUDZ);mp.scale.set(1.15,1,1);mp.receiveShadow=true;mudG.add(mp);
+ for(let k=0;k<7;k++){const a=k*0.9,r=0.4+k*0.17;const pd=new THREE.Mesh(new THREE.CircleGeometry(0.12+0.05*(k%3),20),M(0x3f2a18,{roughness:0.15,metalness:0.1}));pd.rotation.x=-Math.PI/2;pd.position.set(Math.cos(a)*r*1.1,0.005,MUDZ+Math.sin(a)*r);mudG.add(pd)}}
+const printM=M(0x2f1f12,{roughness:0.2}),prints=[];for(let k=0;k<36;k++){const p=new THREE.Mesh(new THREE.CircleGeometry(0.16,20),printM);p.rotation.x=-Math.PI/2;p.visible=false;mudG.add(p);prints.push(p)}let printN=0;
+const dropM=M(0x4a3220,{roughness:0.4}),drops=[];for(let k=0;k<14;k++){const d=new THREE.Mesh(new THREE.SphereGeometry(0.018,8,6),dropM);d.visible=false;mudG.add(d);drops.push({d,v:new THREE.Vector3(),age:9})}
+const shoeM=M(0x2b2d30,{roughness:0.8});
+limbs.forEach(L=>{const shoe=new THREE.Group();shoe.visible=false;L.wheelG.add(shoe);L.petals=[];
+  for(let k=0;k<8;k++){const h=new THREE.Group();h.rotation.x=k*Math.PI/4;shoe.add(h);const pv=new THREE.Group();pv.position.set(-0.038,WR-0.006,0);h.add(pv);
+    const pt=new THREE.Mesh(new THREE.BoxGeometry(0.012,0.075,0.07),shoeM);pt.position.y=0.037;pv.add(pt);L.petals.push(pv)}
+  L.shoe=shoe});
+function setShoes(o){limbs.forEach(L=>{L.shoe.visible=o>0.001;L.petals.forEach(pv=>pv.rotation.z=Math.PI*(1-o))})}   // petals rest folded flat over the wheel's ground-side face and swing out to a ring
+function mudFrame(now,dt){
+  const u=tmd,st=(a,b)=>clamp((u-a)/(b-a),0,1);
+  if(u<dt*1.5){prints.forEach(p=>p.visible=false);printN=0;drops.forEach(q=>{q.age=9;q.d.visible=false})}
+  const shoeK=ss(st(6,7.8))*(1-ss(st(15.5,17.2)));
+  const walkK=st(8,15.5);const walking=u>=8&&u<15.5;
+  const sink=0.05*ss(st(3.5,5))*(1-ss(st(8,9.5)));
+  const z=u<3.5?lerp(-3.2,-0.2,u/3.5):u<6?lerp(-0.2,0,ss(st(3.5,6))):u<8?0:u<15.5?lerp(0,2.8,walkK):u<17.5?2.8:lerp(2.8,4.3,ss(st(17.5,20)));
+  bot.position.set(0,0,z);bot.rotation.y=0;
+  const lowerY=lerp(0.55,0.62,ss(st(6,8))*(1-ss(st(15.5,17.2))))-sink;
+  lowerG.position.y=lowerY;lowerG.rotation.z=walking?Math.sin(u*Math.PI*1.5)*0.025:0;setLift(0.1);foldTA();upperG.rotation.z=0;
+  if(u<3.5||u>17.5)wheelRot+=dt*(u<3.5?0.86:0.6)/WR*(u>20?0:1);else if(u<6)wheelRot+=dt*9;
+  const stuck=u>=3.5&&u<6;
+  face({tuck:0,shut:0,look:stuck?Math.sin(now/300)*0.6:0,happy:u>17?1:walking?0.5:0.2,curious:stuck?1:0.3,wink:0},now,0);
+  const f=0.75,A=0.12;
+  bot.updateMatrixWorld(true);
+  for(const L of limbs){const hipY=lowerY+L.my;
+    const H=new THREE.Vector3(L.hr*Math.sin(L.th),0,L.hr*Math.cos(L.th));
+    let off=0,lift=0;
+    if(walking){const ph=((u-8)*f+(L.i%2)*0.5)%1;
+      if(ph<0.5){off=A*(1-4*ph);if(L.sw){L.sw=false;const fz=z+H.z+0.3*Math.cos(L.th)+off;if(Math.abs(fz-MUDZ)<MUDR-0.1){const p=prints[printN++%prints.length];p.position.set(H.x+0.3*Math.sin(L.th),0.006,fz);p.visible=true}}}
+      else{off=-A+4*A*(ph-0.5);lift=Math.sin((ph-0.5)*2*Math.PI)*0.13;L.sw=true}}
+    const Fx=H.x+0.3*Math.sin(L.th),Fz=H.z+0.3*Math.cos(L.th)+off;
+    const hx=Fx-H.x,hz=Fz-H.z,rd=Math.hypot(hx,hz);
+    const footY=lerp(WR,0.03,shoeK)-sink*(1-shoeK*0.6)+lift;
+    const[a1,a2]=ik(rd,footY-hipY);
+    const yaw=Math.atan2(-hz,hx);
+    L.root.position.copy(H).setY(L.my);L.root.rotation.y=yaw;
+    L.sh.rotation.z=a1;L.kn.rotation.z=a2;L.wr.rotation.z=-(a1+a2);setTele(L.T,0);
+    L.hd=0;L.fingers.scale.setScalar(0.001);L.wheelG.position.set(0,0,0);
+    L.wheelG.rotation.set(0,-yaw*(1-shoeK),shoeK*Math.PI/2);L.spin.rotation.x=shoeK>0.5?0:wheelRot}
+  setShoes(shoeK);
+  // mud flung off the slipping back wheels
+  if(stuck&&Math.random()<dt*14){const q=drops.find(q=>q.age>0.9);if(q){const L=limbs[2+(Math.random()<0.5?0:1)];L.wheelG.getWorldPosition(q.d.position);q.v.set((Math.random()-0.5)*0.6,1.2+Math.random()*0.8,-1.2-Math.random());q.age=0;q.d.visible=true}}
+  drops.forEach(q=>{if(q.age>0.9){q.d.visible=false;return}q.age+=dt;q.v.y-=6*dt;q.d.position.addScaledVector(q.v,dt);if(q.d.position.y<0.01){q.d.position.y=0.01;q.v.set(0,0,0)}});
+  const steps=[[3.5,'Crossing the yard','*hum-hum*'],[6,'Stuck: wheels slipping in the mud','*whirrrrr...*  (Uh oh.)'],[8,'Wheels turn flat: mud shoes fold out','*click-click-click*  (Shoes on.)'],
+    [15.5,'Walking out on his mud shoes','*squelch... squelch...*'],[17.5,'Firm ground: shoes fold, wheels down','*shake-shake*'],[MUDL+1,'Rolling on','*zoom!*  (Need a wash later.)']];
+  const S=steps.find(([e])=>u<e);
+  if(S[1]!==shown){phaseEl.textContent=S[1];sayEl.textContent='\u201c'+S[2]+'\u201d';shown=S[1]}
+  if(ctl){const old=ctl.target.clone();ctl.target.lerp(new THREE.Vector3(0,0.4,z),Math.min(1,dt*2));cam.position.add(ctl.target.clone().sub(old));ctl.update()}
+  R.render(scene,cam);
+  for(const k2 in tags)tags[k2].style.opacity='0';
+  requestAnimationFrame(frame);
+}
+function setMode(m){mode=m;document.getElementById('modeR').classList.toggle('on',m==='routine');document.getElementById('modeS').classList.toggle('on',m==='stairs');document.getElementById('modeT').classList.toggle('on',m==='steam');document.getElementById('modeC').classList.toggle('on',m==='counter');document.getElementById('modeD').classList.toggle('on',m==='dock');table.visible=m==='counter'||m==='dishes';mug.visible=spill.visible=m==='counter';crumbs.forEach(c=>c.visible=m==='counter');kitchen.visible=m==='dishes';caddy.visible=false;[dPlate,dGlass,dFork].forEach(o=>o.visible=false);document.getElementById('modeK').classList.toggle('on',m==='dishes');document.getElementById('modeB').classList.toggle('on',m==='bed');document.getElementById('modeW').classList.toggle('on',m==='swap');document.getElementById('modeM').classList.toggle('on',m==='mud');mudG.visible=m==='mud';setShoes(0);limbs.forEach(L=>{L.root.rotation.y=L.phi;L.wheelG.rotation.set(0,0,0);L.sw=false});swReset();bedG.visible=m==='bed';dock.visible=m==='dock';document.getElementById('dockBtns').style.display=m==='dock'?'contents':'none';dockStatus=null;mist.forEach(P=>P.m.visible=false);foldTA();tile.visible=stain.visible=m==='steam';steamer.visible=false;puffs.forEach(P=>P.b.visible=false);
   document.getElementById('routineBtns').style.display=m==='routine'?'contents':'none';
   stairs.visible=bigFloor.visible=m==='stairs';floor.visible=m!=='stairs'&&m!=='bed';shown='';
   limbs.forEach(L=>{L.fh=undefined;L.hd=0});spongeG.visible=false;suds.forEach(q=>q.b.visible=false);
@@ -913,11 +971,12 @@ function setMode(m){mode=m;document.getElementById('modeR').classList.toggle('on
   else if(m==='counter'){tcm=0;bot.rotation.y=0;cam.position.set(3.3,3.9,-1.1);if(ctl){ctl.target.set(0.3,2.3,1.0);ctl.autoRotate=false}}
   else if(m==='dishes'){tds=0;bot.rotation.y=0;cam.position.set(2.2,5.0,-3.6);if(ctl){ctl.target.set(-2.0,2.2,1.2);ctl.autoRotate=false}}
   else if(m==='swap'){tsw=0;bot.rotation.y=0;cam.position.set(2.4,1.7,2.6);if(ctl){ctl.target.set(0,0.35,0.3);ctl.autoRotate=playing}}
+  else if(m==='mud'){tmd=0;bot.rotation.y=0;cam.position.set(3.4,2.2,-2.6);if(ctl){ctl.target.set(0,0.4,-2.5);ctl.autoRotate=false}}
   else if(m==='bed'){tbd=0;bot.rotation.y=0;cam.position.set(-3.2,4.2,-3.4);if(ctl){ctl.target.set(0.4,0.3,1.8);ctl.autoRotate=false}}
   else if(m==='dock'){tdk=0;bot.rotation.y=0;cam.position.set(2.3,2.5,1.0);if(ctl){ctl.target.set(0,0.25,-1.15);ctl.autoRotate=false}}
   else if(m==='steam'){tsm=0;bot.position.set(0,0,0);bot.rotation.y=0;cam.position.set(2.5,1.5,2.6);if(ctl){ctl.target.set(0.35,0.35,0.6);ctl.autoRotate=false}}
   else{t=0;bot.position.set(0,0,0);bot.rotation.y=0;cam.position.set(2.6,1.9,3.1);if(ctl){ctl.target.set(0,0.5,0);ctl.autoRotate=playing}}}
-document.getElementById('modeR').onclick=()=>setMode('routine');document.getElementById('modeT').onclick=()=>setMode('steam');document.getElementById('modeC').onclick=()=>setMode('counter');document.getElementById('modeS').onclick=()=>setMode('stairs');document.getElementById('modeD').onclick=()=>setMode('dock');document.getElementById('modeK').onclick=()=>setMode('dishes');document.getElementById('modeB').onclick=()=>setMode('bed');document.getElementById('modeW').onclick=()=>setMode('swap');
+document.getElementById('modeR').onclick=()=>setMode('routine');document.getElementById('modeT').onclick=()=>setMode('steam');document.getElementById('modeC').onclick=()=>setMode('counter');document.getElementById('modeS').onclick=()=>setMode('stairs');document.getElementById('modeD').onclick=()=>setMode('dock');document.getElementById('modeK').onclick=()=>setMode('dishes');document.getElementById('modeB').onclick=()=>setMode('bed');document.getElementById('modeW').onclick=()=>setMode('swap');document.getElementById('modeM').onclick=()=>setMode('mud');
 function setDock(k){dockKind=k;tankMod.visible=k==='tanks';plumbMod.visible=k==='plumbed';document.getElementById('dkT').classList.toggle('on',k==='tanks');document.getElementById('dkP').classList.toggle('on',k==='plumbed');tdk=0;shown=''}
 document.getElementById('dkT').onclick=()=>setDock('tanks');document.getElementById('dkP').onclick=()=>setDock('plumbed');
 document.getElementById('modeR').classList.add('on');
