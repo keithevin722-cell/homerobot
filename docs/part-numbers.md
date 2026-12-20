@@ -177,6 +177,7 @@ Same numbers as the Part # column in the [parts list](../app/parts.html).
 | `C-B0117` | Waveshare WS2812B LED strip, IP65, 60 LEDs, 3.3 ft (RGB-5050-5V-IP65-60D-1M) |
 | `C-B0118` | SparkFun FemtoBuck constant-current LED driver (COM-13716): face headlights |
 | `C-B0119` | Adafruit NeoPixel Jewel, 7 × 5050 RGB LEDs (#2226): caution beacon |
+| `C-B0120` | 304 stainless tube, 8 mm OD × 1 mm wall (6 mm bore), 300 mm (Uxcell) |
 
 ## Retired numbers
 

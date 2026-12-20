@@ -127,6 +127,7 @@ Each limb ends in a **wheel-hand**: a motorized wheel that flips up and tucks be
 - **The forearm IS the air duct:** the stages are hollow tubes nested inside each other, like a telescoping vacuum wand. A soft TPU wiper ring at each stage joint seals well enough; small leaks are fine.
 - **Water:** fixed segments carry water in sealed internal channels. Only across the sliding forearm stages does water run in a coiled, spring-style tube (like a phone cord), since a sliding water seal would drip.
 - **Wires:** a coiled cable inside, same as the water line, for the hand's servos and fingertip sensors.
+- **Through the joints:** every hip, knee and tower arm joint pivots on a hollow 8 mm stainless axle with a 6 mm bore, so the wires pass straight through the joint centre. They barely move as the joint turns, instead of flexing around the outside.
 - The stages retract fully before walking, stepping or shell mode (firmware interlock).
 - **First test:** print a pinch-valve + duct test coupon and check that it holds vacuum before printing whole limbs.
 

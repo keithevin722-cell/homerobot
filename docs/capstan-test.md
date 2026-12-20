@@ -29,7 +29,7 @@ About 34 h and 460 g (1 lb) in all. 240°C nozzle, 80°C bed, 0.008 in (0.2 mm) 
 |---|---|---|
 | Dyneema SK99 rope, 1.5 mm | `C-B0108` | about 32 in |
 | 608 bearings (8 × 22 × 7 mm, ZZ or 2RS) | `C-B0105` | 4 (2 in the drum, 2 in the carriers) |
-| 8 mm steel rod | `C-B0107` | 2.4 in (output axle) + 2.9 in (input shaft, with a flat filed along it) |
+| 8 mm steel rod | `C-B0107` | 2.4 in (output axle) + 2.9 in (input shaft, with a flat filed along it). The robot's output axles will be hollow 8 mm tube (`C-B0120`) for wires; solid rod is fine for this test. |
 | Nitinol muscle wire, 0.012 in | `C-B0109` | 2 ft (one 16 in piece) |
 | Adafruit MOSFET driver | `C-B0110` | 1 |
 | Steel compression spring, 3/16 in OD, about 1 in long | `C-B0113` | 1 |

@@ -73,7 +73,7 @@ A capstan is a rope drive: the rope wraps 4 times around a small drum on the ser
 - **One module everywhere.** Knees, hips and tower arm joints all use the same input drum and rope; only the output drum size changes.
 - **Twin-servo hips.** Each hip has two servos, each with its own input drum and rope, both on one wide output sector. Two ropes share the load, so each stays at 62 lb. If one servo fails, the other plus the brake still holds the leg.
 - **The servo never carries the rope pull.** The input drum is keyed to an 8 mm D-shaft that turns in two 608ZZ bearings (the same cheap 608s used everywhere); the servo horn just turns the shaft through a coupler. A servo output shaft can't take a 90 lb side pull.
-- **The output drum is part of the leg bone.** Rope pull turns the drum, and the drum is bolted to the bone's tube clamp, so the joint torque never goes through a printed hub onto an axle. The axle is only a pivot.
+- **The output drum is part of the leg bone.** Rope pull turns the drum, and the drum is bolted to the bone's tube clamp, so the joint torque never goes through a printed hub onto an axle. The axle is only a pivot, so it can be **hollow**: an 8 mm stainless tube with a 6 mm bore lets each joint's servo and sensor wires run straight through the pivot instead of looping around the outside. Thread the bare wires through before crimping the connectors. It still holds the worst stall-plus-full-leg load at 2.1×.
 - **Tension screws:** the input shaft's bearings sit in sliding carriers. Two M3 screws pull them away from the output drum, which tightens both rope runs at once. Check the tension after the first few hours and then now and then.
 - The servo still reads its own load, so touch and weight sensing work, through the 5:1 ratio.
 
@@ -81,7 +81,8 @@ A capstan is a rope drive: the rope wraps 4 times around a small drum on the ser
 
 | Part | Load | Stress / rating | Safety factor |
 |---|---|---|---|
-| Output axle, 8 mm steel, 1 in between bearings | 118 lb (rope pull + preload + leg load) | 9,600 psi (mild steel 50,000) | 5.2× |
+| Output axle, **hollow** 8 mm OD × 1 mm wall 304 stainless tube (6 mm bore), 1 in between bearings | 118 lb (rope pull + preload + leg load) | 14,100 psi (304 annealed yield 30,000) | 2.1× |
+| (Solid 8 mm mild steel rod, for comparison or the test joint) | 118 lb | 9,600 psi (50,000) | 5.2× |
 | Input shaft, 8 mm steel, 0.8 in between bearings | 92 lb | 6,000 psi | 8.4× |
 | 608ZZ (output drum, 2 per joint) | 59 lb each | static rating 308 lb | 5.2× |
 | 608ZZ (input shaft, 2 per drum) | 46 lb each | static rating 308 lb | 6.7× |

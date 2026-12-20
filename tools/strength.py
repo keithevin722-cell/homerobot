@@ -56,6 +56,10 @@ d8 = 8 / IN
 s_out = (F_out * 1.0 / 4) / Zs(d8); s_in = (F_in * 0.8 / 4) / Zs(d8)
 print(f"\noutput axle load {F_out:.0f} lb, 8 mm steel, 1 in span: {s_out:.0f} psi, SF {50000 / s_out:.1f} (mild steel 50 ksi)")
 print(f"input shaft load {F_in:.0f} lb, 0.8 in span: {s_in:.0f} psi, SF {50000 / s_in:.1f}")
+# hollow output axle: 8 mm OD x 1 mm wall 304 stainless tube, 6 mm bore for the servo and sensor wires
+def Zt(D, d): return math.pi * (D ** 4 - d ** 4) / (32 * D)
+s_tube = (F_out * 1.0 / 4) / Zt(8 / IN, 6 / IN)
+print(f"hollow output axle 8x1 mm 304 tube (6 mm bore for wires): {s_tube:.0f} psi, SF {30000 / s_tube:.1f} (304 stainless yield 30 ksi, annealed)")
 print(f"608ZZ static 308 lb: per bearing {F_out / 2:.0f} lb, SF {308 / (F_out / 2):.1f}")
 print(f"608ZZ on the input shaft, static 308 lb: per bearing {F_in / 2:.0f} lb, SF {308 / (F_in / 2):.1f}")
 
