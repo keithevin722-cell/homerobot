@@ -110,3 +110,9 @@ The wheel-hands gain fold-out mud shoes. In pad mode the wrist turns each wheel 
 ## 2026-12-20: Hollow joint axles for wiring
 
 Idea from TQ's RoboDrive whitepaper (hollow joints for cable routing). The output axle of every capstan joint is now a hollow 8 mm OD × 1 mm wall 304 stainless tube with a 6 mm bore, still fitting the 608 bearings, so servo and sensor wires pass through the joint pivot. Strength at worst load (stall plus full leg load) drops from 5.2× with solid rod to 2.1×, which is still fine. Input shafts stay solid (they need the filed flat for the grub screws). Added C-B0120 (5 tubes, about $50, estimate). The capstan test joint can keep its solid rod.
+
+## 2026-12-20: Brake bar printed
+
+`SK_CAP_7_BRAKE_BAR` finished in 6 h 13 min (the slicer estimate was 4.6 h). The tower, channel and screw holes all came out clean. Next is `SK_CAP_8_FRAME` (about 14.6 h), the last part of the capstan test joint.
+
+![Brake bar on the bed](photos/2026-12-20-capstan-brake-bar.jpg)

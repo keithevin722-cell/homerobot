@@ -25,6 +25,7 @@ INVENTORY = [
     ("Printed: capstan test", "Bearing carriers v2 for 608 bearings (PETG)", "C-CP105", 2, "pcs", "Printed", "SK_CAP_2_CARRIERS v2. Clean, flat first layer after re-leveling on clean glass (Z offset 0.35 mm). Photos 2026-12-19-capstan-carriers-608*.jpg.", "2026-12-19"),
     ("Printed: capstan test", "Output drum, 5:1 (PETG)", "C-CP102", 1, "pc", "Printed", "SK_CAP_5_OUT_DRUM, 6.4 h. Some PETG stringing in the windows (pulled out); two 608-2RS pressed into the hub (photos 2026-12-20-capstan-out-drum*.jpg).", "2026-12-20"),
     ("Printed: capstan test", "6 in lever (PETG)", "C-CP103", 1, "pc", "Printed", "SK_CAP_6_LEVER (resliced at 235°C). Clean; light stringing in the slots only (photos 2026-12-20-capstan-lever*.jpg).", "2026-12-20"),
+    ("Printed: capstan test", "Brake bar / tower (PETG)", "C-CP107", 1, "pc", "Printed", "SK_CAP_7_BRAKE_BAR, 6.2 h. Clean (photo 2026-12-20-capstan-brake-bar.jpg).", "2026-12-20"),
     ("Printed: capstan test", "Crank / servo horn coupler (PETG)", "C-CP106", 1, "pc", "Printed", "SK_CAP_4_CRANK.", "2026-12-19"),
  ("Printed: arm test", "Worm wheel with lever (PETG)", "C-AR204", 1, "each", "Assembled", "Mesh good, self-locks under a hard push.", "2026-12-18"),
  ("Printed: arm test", "Spacer ring (PETG)", "C-AR205", 1, "each", "Assembled", "", "2026-12-18"),
