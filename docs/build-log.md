@@ -88,3 +88,10 @@ To fold flat into the top deck, each tower arm's elbow bends about 170°. The ha
 - **Caution light:** an amber dome on the top deck with a NeoPixel Jewel inside (C-B0119) blinks yellow while he moves.
 - All three are in both 3D models (try the Headlights button), the design and character docs, and the parts list (full robot now $4,176.89).
 - Also fixed the parts list's Where-to-buy links from the tower arm servo down: an earlier row delete had left each link one row off (two rows off further down) in the Excel file and the parts page. The Claude Sheet was already right.
+
+## 2026-12-20: Output drum printed
+
+`SK_CAP_5_OUT_DRUM` came off the bed clean, apart from PETG strings in the six windows, which pulled out by hand. The top face has a few rough spots, which are only cosmetic. Two 608-2RS bearings pressed into the hub, one from each side, and they spin freely. Next: `SK_CAP_6_LEVER`, resliced to cut stringing.
+
+![Output drum with a 608 pressed into the hub](photos/2026-12-20-capstan-out-drum.jpg)
+![Output drum, other side](photos/2026-12-20-capstan-out-drum-2.jpg)
