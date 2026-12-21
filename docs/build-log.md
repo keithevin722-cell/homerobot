@@ -120,3 +120,9 @@ Idea from TQ's RoboDrive whitepaper (hollow joints for cable routing). The outpu
 ## 2026-12-20: Frame warped, resliced
 
 The first `SK_CAP_8_FRAME` print lifted almost 1/4 in at a corner of the 6 mm base, about 4 hours in, with the room at 55°F. It was stopped. The frame is resliced with an 8 mm brim, an 85°C bed and less part cooling (30–50%), still about 14.7 h and 211 g. For the reprint: glue stick on the bed, the printer covered with a box to hold heat, and the part left to cool on the bed before it comes off.
+
+## 2026-12-21: Frame printed, all capstan test parts done
+
+The `SK_CAP_8_FRAME` reprint (brim, 85°C bed, 40% part fan, printer covered in a 55°F room) came out flat, with no lifting, in about 20 hours. With the brim trimmed off, the base sits flat. All eight capstan test parts are now printed. Next: dry test-fit of the carriers, drum, lever and brake bar, then full assembly once the rope, muscle wire, spring, dowel pin and 8 mm rod arrive.
+
+![Capstan test frame](photos/2026-12-21-capstan-frame.jpg)
