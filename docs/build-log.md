@@ -116,3 +116,7 @@ Idea from TQ's RoboDrive whitepaper (hollow joints for cable routing). The outpu
 `SK_CAP_7_BRAKE_BAR` finished in 6 h 13 min (the slicer estimate was 4.6 h). The tower, channel and screw holes all came out clean. Next is `SK_CAP_8_FRAME` (about 14.6 h), the last part of the capstan test joint.
 
 ![Brake bar on the bed](photos/2026-12-20-capstan-brake-bar.jpg)
+
+## 2026-12-20: Frame warped, resliced
+
+The first `SK_CAP_8_FRAME` print lifted almost 1/4 in at a corner of the 6 mm base, about 4 hours in, with the room at 55°F. It was stopped. The frame is resliced with an 8 mm brim, an 85°C bed and less part cooling (30–50%), still about 14.7 h and 211 g. For the reprint: glue stick on the bed, the printer covered with a box to hold heat, and the part left to cool on the bed before it comes off.

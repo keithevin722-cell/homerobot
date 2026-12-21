@@ -91,3 +91,6 @@ All files sliced with the first layer pulled in 0.006 in (0.15 mm, `xy_offset_la
 | SK_LIMB_PORT_TEST.gcode | PETG | ~6.3 h | ~2.9 oz (81 g) |
 
 Socket, plug, blank cap and lock pin. See `docs/limb-port.md` for what to check.
+
+
+**Frame reprint (Dec 20):** the first frame warped about 1/4 in at a corner in a 55°F room. `SK_CAP_8_FRAME` is now sliced with an 8 mm brim, an 85°C bed and the part fan capped at 30–50%. Use glue stick on the bed and cover the printer (a cardboard box works) to keep it warm.
