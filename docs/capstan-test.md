@@ -68,3 +68,14 @@ Write down the crank force for test 4 (a luggage scale on the handle works): it 
 ## After the test
 
 Once it passes, the same input drum, rope, carriers and brake go into **test leg rev B**: twin-servo hip and knee capstans on the tube femur and tibia, lifting 27 lb on one leg.
+
+
+## Views
+
+Labeled renders of the assembled test joint (the rope is blue). The long brake bar runs out from the brake-side cheek to hold the 7 in muscle wire strands at full length.
+
+| | |
+|---|---|
+| ![Front 3/4](img/capstan-view-iso_front.png) | ![Back 3/4](img/capstan-view-iso_back.png) |
+| ![Side](img/capstan-view-side.png) | ![End](img/capstan-view-end.png) |
+| ![Top](img/capstan-view-top.png) | ![Exploded](img/capstan-view-exploded.png) |
