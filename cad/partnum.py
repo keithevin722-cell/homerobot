@@ -72,20 +72,23 @@ def _note(key, h):
 
 _FONT = FontProperties(family="DejaVu Sans", weight="bold")
 
-def _text(s, h):
-    """Text as a CrossSection, cap height about h mm, mirrored left-right (read from below)."""
+def _text(s, h, mirror=False):
+    """Text as a CrossSection, cap height about h mm (mirrored left-right only if read from below)."""
     tp = TextPath((0, 0), s, size=h * 1.37, prop=_FONT)
     polys = [p for p in tp.to_polygons(closed_only=True) if len(p) > 2]
-    cs = CrossSection([[(-x, y) for x, y in p] for p in polys], fillrule=FillRule.EvenOdd)
+    cs = CrossSection([[((-x if mirror else x), y) for x, y in p] for p in polys], fillrule=FillRule.EvenOdd)
     b = cs.bounds()
     return cs.translate((-(b[0] + b[2]) / 2, -(b[1] + b[3]) / 2))
 
 def stamp(key, m, depth=0.4):
-    """Drop m onto z=0 and sink its part number into the bed face, if a flat spot fits it."""
+    """Drop m onto z=0 and sink its part number into the TOP face, if a flat spot fits it.
+    (Dec 22: moved off the bed face. Letters cut into the first layer left tiny islands that
+    printed messy and weakened bed grip; on the top face they print as clean shallow pockets.)"""
     b = m.bounding_box()
     m = m.translate((0, 0, -b[2]))
+    top = b[5] - b[2]
     pn = PARTS[key][0]
-    face = m.slice(0.05)                          # the part's footprint on the bed
+    face = m.slice(top - 0.05)                    # the part's flat top face
     if face.area() < 20:
         _note(key, None); return m
     fb = face.bounds()
@@ -110,7 +113,7 @@ def stamp(key, m, depth=0.4):
                     if (box - safe).area() < 1e-3:
                         best = (d, t.translate((x, y)))
         if best:
-            cut = Manifold.extrude(best[1], depth + 0.1).translate((0, 0, -0.1))
+            cut = Manifold.extrude(best[1], depth + 0.1).translate((0, 0, top - depth))
             _note(key, h)
             return m - cut
     _note(key, None)

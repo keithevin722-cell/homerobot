@@ -126,3 +126,11 @@ The first `SK_CAP_8_FRAME` print lifted almost 1/4 in at a corner of the 6 mm ba
 The `SK_CAP_8_FRAME` reprint (brim, 85°C bed, 40% part fan, printer covered in a 55°F room) came out flat, with no lifting, in about 20 hours. With the brim trimmed off, the base sits flat. All eight capstan test parts are now printed. Next: dry test-fit of the carriers, drum, lever and brake bar, then full assembly once the rope, muscle wire, spring, dowel pin and 8 mm rod arrive.
 
 ![Capstan test frame](photos/2026-12-21-capstan-frame.jpg)
+
+## 2026-12-22: Messy bed face on the input drum, fixed
+
+The first input drum's bed face, printed at Z offset 0.50 before re-leveling, came out rough, and the part number letters cut into the first layer were a tangle. Fixes:
+- **Part numbers moved to the top face** (`cad/partnum.py`), so the first layer is one clean solid sheet.
+- **All capstan and belt G-code resliced** with a 5 mm brim, a 15 mm/s first layer, an 85°C bed and a 40% part fan (the same recipe that fixed the frame warping).
+- **Shrink compensation unchanged** (0.3% XY): the 608 press fits and carrier slides came out right, so the mess was first-layer adhesion, not size.
+- Reprint `SK_CAP_1_IN_DRUM` so the lock disc slots are clean for the brake pin.

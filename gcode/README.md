@@ -94,3 +94,5 @@ Socket, plug, blank cap and lock pin. See `docs/limb-port.md` for what to check.
 
 
 **Frame reprint (Dec 20):** the first frame warped about 1/4 in at a corner in a 55°F room. `SK_CAP_8_FRAME` is now sliced with an 8 mm brim, an 85°C bed and the part fan capped at 30–50%. Use glue stick on the bed and cover the printer (a cardboard box works) to keep it warm.
+
+**Cleaner first layers (Dec 22):** part numbers are now cut into each part's **top** face instead of the bed face; letters in the first layer printed messy and cut down bed grip. All capstan and belt G-code is resliced with a 5 mm brim, a slow first layer (15 mm/s), an 85°C bed and the part fan at 40%. Use glue stick on the bed for PETG. Shrink compensation stays at 0.3% XY, since the 608 press fit and carrier slides fit as printed.
